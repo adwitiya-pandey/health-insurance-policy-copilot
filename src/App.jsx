@@ -131,6 +131,8 @@ export default function App() {
         <h1>Cashless Pre-authorisation Clause Assist</h1>
         <div className="status">
           <span>Profile: {health?.active_profile || "loading"}</span>
+          <span>Answer mode: {health?.generator_mode || "loading"}{health?.generator_configured === false ? " (not configured)" : ""}</span>
+          {health?.generator_ready === false && <span className="warning">Generator not ready: {health.generator_readiness_reason}</span>}
           <span className={health?.status === "ok" ? "healthy" : "warning"}>Health: {health?.status || "loading"}</span>
         </div>
       </header>
@@ -138,12 +140,21 @@ export default function App() {
       <main>
         <aside className="left-panel">
           <h2>Mode</h2>
-          <label>
-            <select value={mode} onChange={(event) => setMode(event.target.value)}>
-              <option value="claim_triage">Claim triage</option>
-              <option value="clause_lookup">Clause lookup</option>
-            </select>
-          </label>
+          <div className="mode-switch" role="group" aria-label="Question mode">
+            <button type="button" className={mode === "claim_triage" ? "selected" : ""}
+              aria-pressed={mode === "claim_triage"} onClick={() => setMode("claim_triage")}>
+              Claim triage
+            </button>
+            <button type="button" className={mode === "clause_lookup" ? "selected" : ""}
+              aria-pressed={mode === "clause_lookup"} onClick={() => setMode("clause_lookup")}>
+              Clause lookup
+            </button>
+          </div>
+          <p className="mode-help">
+            {mode === "claim_triage"
+              ? "Claim triage uses the fields below; required fields are marked *."
+              : "Clause lookup needs the exact policy and a specific question only."}
+          </p>
 
           <h2>Exact policy identity</h2>
           <label>Product
