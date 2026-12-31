@@ -1,0 +1,11 @@
+name: dense_only
+parser: {type: pdfplumber_default}
+chunker: {type: hybrid}
+embedder: {type: BAAI/bge-small-en-v1.5, model_id: BAAI/bge-small-en-v1.5, dimension: 384}
+lexical_index: {type: none}
+vector_index: {type: qdrant_hnsw, distance: cosine}
+retrieval: {type: dense_only, dense_top_k: 30, final_top_k: 10}
+reranker: {type: none}
+augmenter: {type: policy_first}
+generator: {type: evidence_only}
+runtime_profile: local_cpu

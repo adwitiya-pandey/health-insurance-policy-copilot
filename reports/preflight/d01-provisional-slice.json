@@ -507,5 +507,5 @@
   ],
   "answering_enabled": false,
   "identity_status": "provisional",
-  "manifest_path": "D:\\projects\\health-insurance-copilot\\artifacts\\corpus\\manifest.json"
+  "manifest_path": "artifacts/corpus/manifest.json"
 }

@@ -1,0 +1,122 @@
+{
+  "config_diffs": [
+    {
+      "run": "reports\\runs\\retrieval_synthetic",
+      "config": {
+        "name": "baseline_pdfplumber_hybrid",
+        "parser": {
+          "type": "pdfplumber_default"
+        },
+        "chunker": {
+          "type": "hybrid",
+          "max_tokens": 512,
+          "overlap": 64,
+          "minimum_chunk_size": 64,
+          "parent_bundle": true,
+          "table_grouping": true,
+          "definition_attachment": true,
+          "header_footer_stripping": true,
+          "devanagari_threshold": 0.2
+        },
+        "embedder": {
+          "type": "BAAI/bge-small-en-v1.5",
+          "model_id": "BAAI/bge-small-en-v1.5",
+          "dimension": 384,
+          "normalize": true,
+          "batch_size": 16,
+          "dtype": "float32",
+          "max_length": 512
+        },
+        "lexical_index": {
+          "type": "qdrant_bm25",
+          "tokenizer": "unicode",
+          "stopwords": false,
+          "stemming": false,
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "vector_index": {
+          "type": "qdrant_hnsw",
+          "distance": "cosine",
+          "hnsw_m": 16,
+          "ef_construct": 100,
+          "ef_search": 50,
+          "quantization": "none"
+        },
+        "retrieval": {
+          "type": "hybrid_rrf",
+          "dense_top_k": 30,
+          "sparse_top_k": 30,
+          "rrf_k": 60,
+          "dense_weight": 1.0,
+          "sparse_weight": 1.0,
+          "final_top_k": 10
+        },
+        "reranker": {
+          "type": "none"
+        },
+        "augmenter": {
+          "type": "policy_first",
+          "context_token_budget": 8192,
+          "policy_evidence_quota": 6,
+          "irdai_evidence_quota": 4,
+          "deduplication": true,
+          "definition_inclusion": true,
+          "table_inclusion": true
+        },
+        "generator": {
+          "type": "evidence_only",
+          "context_size": 8192,
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 512
+        },
+        "runtime_profile": "local_cpu",
+        "seed": 20270101,
+        "output_dir": "reports/runs/baseline_pdfplumber_hybrid"
+      }
+    },
+    {
+      "run": "reports\\runs\\retrieval_sparse",
+      "config": {
+        "name": "sparse_only",
+        "parser": {
+          "type": "pdfplumber_default"
+        },
+        "chunker": {
+          "type": "hybrid"
+        },
+        "embedder": {
+          "type": "BAAI/bge-small-en-v1.5",
+          "model_id": "BAAI/bge-small-en-v1.5",
+          "dimension": 384
+        },
+        "lexical_index": {
+          "type": "qdrant_bm25"
+        },
+        "vector_index": {
+          "type": "numpy_exact"
+        },
+        "retrieval": {
+          "type": "sparse_only",
+          "sparse_top_k": 30,
+          "final_top_k": 10
+        },
+        "reranker": {
+          "type": "none"
+        },
+        "augmenter": {
+          "type": "policy_first"
+        },
+        "generator": {
+          "type": "evidence_only"
+        },
+        "runtime_profile": "local_cpu",
+        "seed": 20270101,
+        "output_dir": "reports/runs"
+      }
+    }
+  ],
+  "metric_diffs": {},
+  "case_results": []
+}

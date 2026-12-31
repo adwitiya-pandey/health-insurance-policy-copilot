@@ -1,6 +1,15 @@
 {
   "date": "2027-01-01",
   "phase": "post-download verification and pipeline build",
+  "switch_ui_checkpoint": {
+    "status": "pass_synthetic_only",
+    "test_count": 82,
+    "frontend_build": "pass",
+    "api_smoke": "pass_via_fastapi_testclient",
+    "real_model_runtime": "blocked",
+    "real_corpus_ingestion": "blocked",
+    "colab": "deferred"
+  },
   "owner_confirmation": "DOWNLOADS COMPLETE",
   "overall_status": "blocked",
   "coding_started": true,
