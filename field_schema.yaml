@@ -1,0 +1,239 @@
+version: 1
+modes:
+  claim_triage:
+    label: Claim triage
+    identity_required: true
+    claim_context_required: true
+  clause_lookup:
+    label: Clause lookup
+    identity_required: true
+    claim_context_required: false
+identity_fields:
+  - id: product
+    label: Product
+    control: searchable_select
+    required: true
+    unknown_allowed: false
+    source: audited_manifest
+  - id: uin
+    label: UIN
+    control: select
+    required: true
+    unknown_allowed: false
+    source: audited_manifest
+    depends_on: product
+  - id: wording_version
+    label: Wording version or effective period
+    control: select
+    required: true
+    unknown_allowed: false
+    source: audited_manifest
+    depends_on: uin
+modifier_fields:
+  - id: plan_variant
+    label: Plan variant
+    control: select
+    required_when_present_in_wording: true
+    unknown_allowed: true
+    source: audited_manifest
+    options_from_manifest: true
+    include_none: true
+  - id: optional_covers
+    label: Optional covers and riders
+    control: repeatable_select
+    required_when_present_in_wording: true
+    unknown_allowed: true
+    source: audited_manifest
+    options_from_manifest: true
+    include_none: true
+claim_context_fields:
+  - id: policy_start_date
+    label: Policy start date
+    control: date
+    required_in_claim_triage: true
+    unknown_allowed: true
+    display_format: DD-MMM-YYYY
+  - id: policy_expiry_date
+    label: Policy expiry date
+    control: date
+    required_in_claim_triage: true
+    unknown_allowed: true
+    display_format: DD-MMM-YYYY
+  - id: current_sum_insured
+    label: Current sum insured
+    control: money_inr
+    required_in_claim_triage: true
+    unknown_allowed: true
+    display_grouping: indian
+  - id: claim_type
+    label: Claim type
+    control: select
+    required_in_claim_triage: true
+    unknown_allowed: false
+    options: [cashless_pre_authorisation, reimbursement, other]
+  - id: claim_stage
+    label: Claim stage
+    control: select
+    required_in_claim_triage: true
+    unknown_allowed: true
+    options: [pre_admission, admitted, discharge_planned, discharged, other]
+  - id: cause_type
+    label: Cause type
+    control: select
+    required_in_claim_triage: true
+    unknown_allowed: true
+    options: [illness, accident, maternity, daycare_procedure, other]
+  - id: admission_date
+    label: Admission date
+    control: date
+    required_in_claim_triage: true
+    unknown_allowed: true
+    display_format: DD-MMM-YYYY
+  - id: diagnosis_or_procedure
+    label: Diagnosis or procedure
+    control: text
+    required_in_claim_triage: true
+    unknown_allowed: true
+    identifier_warning: true
+    max_length: 240
+continuity_fields:
+  - id: date_of_first_inception
+    label: Date of first inception
+    control: date
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_format: DD-MMM-YYYY
+  - id: continuous_coverage
+    label: Continuous coverage
+    control: select
+    required_in_claim_triage: false
+    unknown_allowed: true
+    options: [yes, no]
+  - id: renewal_or_portability_status
+    label: Renewal or portability status
+    control: select
+    required_in_claim_triage: false
+    unknown_allowed: true
+    options: [new_policy, renewal_same_insurer, ported, migrated, other]
+  - id: sum_insured_enhancement_amount
+    label: Sum-insured enhancement amount
+    control: money_inr
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_grouping: indian
+  - id: sum_insured_enhancement_date
+    label: Sum-insured enhancement date
+    control: date
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_format: DD-MMM-YYYY
+  - id: age_at_inception
+    label: Age at inception
+    control: integer
+    required_in_claim_triage: false
+    unknown_allowed: true
+    minimum: 0
+    maximum: 120
+  - id: age_at_admission
+    label: Age at admission
+    control: integer
+    required_in_claim_triage: false
+    unknown_allowed: true
+    minimum: 0
+    maximum: 120
+health_and_event_fields:
+  - id: pre_existing_disease_status
+    label: Pre-existing disease status
+    control: select
+    required_in_claim_triage: false
+    unknown_allowed: true
+    options: [declared, not_declared, none_known]
+  - id: pre_existing_disease_list
+    label: Pre-existing disease list
+    control: text
+    required_in_claim_triage: false
+    unknown_allowed: true
+    identifier_warning: true
+    max_length: 400
+  - id: discharge_date
+    label: Discharge date
+    control: date
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_format: DD-MMM-YYYY
+  - id: hospital
+    label: Hospital
+    control: text
+    required_in_claim_triage: false
+    unknown_allowed: true
+    identifier_warning: true
+    max_length: 160
+  - id: hospital_city
+    label: Hospital city
+    control: text
+    required_in_claim_triage: false
+    unknown_allowed: true
+    max_length: 80
+  - id: hospital_state
+    label: Hospital state
+    control: text
+    required_in_claim_triage: false
+    unknown_allowed: true
+    max_length: 80
+  - id: estimated_amount
+    label: Estimated amount
+    control: money_inr
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_grouping: indian
+  - id: pre_authorisation_status
+    label: Pre-authorisation status
+    control: select
+    required_in_claim_triage: false
+    unknown_allowed: true
+    options: [not_submitted, submitted, query_raised, approved_by_insurer, denied_by_insurer, other]
+cost_sharing_fields:
+  - id: room_category
+    label: Room category
+    control: text
+    required_in_claim_triage: false
+    unknown_allowed: true
+    max_length: 120
+  - id: room_rent
+    label: Room rent
+    control: money_inr
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_grouping: indian
+  - id: zone
+    label: Zone
+    control: text
+    required_in_claim_triage: false
+    unknown_allowed: true
+    max_length: 80
+  - id: co_pay_percent
+    label: Co-pay percent
+    control: percent
+    required_in_claim_triage: false
+    unknown_allowed: true
+    minimum: 0
+    maximum: 100
+  - id: deductible_amount
+    label: Deductible amount
+    control: money_inr
+    required_in_claim_triage: false
+    unknown_allowed: true
+    display_grouping: indian
+state_values:
+  select: Select
+  not_provided: Not provided
+  unknown: Unknown
+validation_rules:
+  - Identity must resolve to exactly one audited, non-quarantined doc_id before chat activation.
+  - Claim triage requires identity plus required claim-context fields, with explicit Unknown only where unknown_allowed is true.
+  - Clause lookup requires identity only and bypasses claim-context activation.
+  - Optional fields default to Select or Not provided and are never silently converted to Unknown.
+  - Bulk mark-remaining-Unknown touches only untouched fields where unknown_allowed is true, after listing affected fields for confirmation.
+  - Direct identifiers are never requested. Free-text fields with identifier_warning use shared client warning patterns and authoritative server screening before storage.
+  - Dates display as DD-MMM-YYYY. Money displays with rupee symbol and Indian grouping.
+  - Schedule values entered by the agent are stated facts, never corpus facts.
