@@ -5,6 +5,50 @@ async function api(path, options) {
   return response.json();
 }
 
+function SelectControl({ field, value, onChange }) {
+  const options = field.options || [];
+  return (
+    <select value={value || "Select"} onChange={(event) => onChange(event.target.value)}>
+      <option value="Select">Select</option>
+      {options.map((option) => (
+        <option key={option} value={option}>{option.replaceAll("_", " ")}</option>
+      ))}
+      {field.unknown_allowed && <option value="Unknown">Unknown</option>}
+      {field.include_none && <option value="None">None</option>}
+    </select>
+  );
+}
+
+function SchemaField({ field, value, onChange, required }) {
+  if (field.control === "select" || field.control === "repeatable_select") {
+    if (field.control === "repeatable_select") {
+      return (
+        <select multiple value={Array.isArray(value) ? value : []} onChange={(event) =>
+          onChange(Array.from(event.currentTarget.selectedOptions, (option) => option.value))
+        }>
+          {field.options_from_manifest
+            ? <><option value="None">None</option><option value="Unknown">Unknown</option></>
+            : (field.options || []).map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
+      );
+    }
+    return <SelectControl field={field} value={value} onChange={onChange} />;
+  }
+  if (field.control === "date") {
+    return <input type="date" value={value || ""} onChange={(event) => onChange(event.target.value)} />;
+  }
+  if (field.control === "integer") {
+    return <input type="number" min={field.minimum ?? 0} max={field.maximum ?? undefined} value={value || ""} onChange={(event) => onChange(event.target.value)} />;
+  }
+  if (field.control === "money_inr") {
+    return <input type="number" min="0" step="1" placeholder="\u20B9" value={value || ""} onChange={(event) => onChange(event.target.value)} />;
+  }
+  if (field.control === "percent") {
+    return <input type="number" min={field.minimum ?? 0} max={field.maximum ?? 100} value={value || ""} onChange={(event) => onChange(event.target.value)} />;
+  }
+  return <input type="text" maxLength={field.max_length} value={value || ""} onChange={(event) => onChange(event.target.value)} />;
+}
+
 export default function App() {
   const [health, setHealth] = useState(null);
   const [documents, setDocuments] = useState([]);
@@ -14,13 +58,16 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [sessionId, setSessionId] = useState("");
   const [debugOpen, setDebugOpen] = useState(false);
-  const [claimContext, setClaimContext] = useState("");
+  const [fieldSchema, setFieldSchema] = useState(null);
+  const [claimContext, setClaimContext] = useState({});
+  const [modifiers, setModifiers] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [debug, setDebug] = useState(null);
 
   useEffect(() => {
     api("/health").then(setHealth);
+    api("/field-schema").then(setFieldSchema);
     api("/documents").then((data) => {
       setDocuments(data.documents || []);
       setDocId(data.documents?.[0]?.doc_id || "");
@@ -36,7 +83,7 @@ export default function App() {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, doc_id: docId, question, mode, claim_context: {text: claimContext} }),
+        body: JSON.stringify({ session_id: sessionId, doc_id: docId, question, mode, claim_context: claimContext }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail?.message || "Backend request failed");
@@ -60,8 +107,21 @@ export default function App() {
     setResult(null);
     setDebug(null);
     setQuestion("");
-    setClaimContext("");
+    setClaimContext({});
+    setModifiers({});
   }
+
+  function updateClaimContext(id, value) {
+    setClaimContext((current) => ({ ...current, [id]: value }));
+  }
+
+  function updateModifier(id, value) {
+    setModifiers((current) => ({ ...current, [id]: value }));
+  }
+
+  const claimTriageMissing = mode === "claim_triage" && fieldSchema?.claim_context_fields?.some((field) =>
+    field.required_in_claim_triage && !claimContext[field.id]
+  );
 
   const selected = documents.find((document) => document.doc_id === docId);
 
@@ -77,6 +137,14 @@ export default function App() {
 
       <main>
         <aside className="left-panel">
+          <h2>Mode</h2>
+          <label>
+            <select value={mode} onChange={(event) => setMode(event.target.value)}>
+              <option value="claim_triage">Claim triage</option>
+              <option value="clause_lookup">Clause lookup</option>
+            </select>
+          </label>
+
           <h2>Exact policy identity</h2>
           <label>Product
             <input value={selected?.product || ""} readOnly />
@@ -98,25 +166,58 @@ export default function App() {
             Audit: {selected?.audit_status || "loading"}; answering {selected?.answering_enabled ? "enabled" : "disabled"}
           </div>
 
-          <h2>Claim context</h2>
-          <label>Context (de-identified)
-            <textarea value={claimContext} onChange={(event) => setClaimContext(event.target.value)} placeholder="Synthetic or de-identified facts only" />
-          </label>
+          {fieldSchema?.modifier_fields?.length > 0 && (
+            <section className="field-group">
+              <h2>Policy modifiers</h2>
+              {fieldSchema.modifier_fields.map((field) => (
+                <label key={field.id}>
+                  {field.label}
+                  {field.control === "repeatable_select" ? (
+                    <select multiple value={Array.isArray(modifiers[field.id]) ? modifiers[field.id] : []}
+                      onChange={(event) => updateModifier(field.id, Array.from(event.currentTarget.selectedOptions, (option) => option.value))}>
+                      <option value="None">None</option>
+                      {field.unknown_allowed && <option value="Unknown">Unknown</option>}
+                    </select>
+                  ) : (
+                    <SchemaField field={field} value={modifiers[field.id]} onChange={(value) => updateModifier(field.id, value)} />
+                  )}
+                </label>
+              ))}
+            </section>
+          )}
+
+          {mode === "claim_triage" && fieldSchema && (
+            <>
+              {[
+                ["claim_context_fields", "Claim context"],
+                ["continuity_fields", "Continuity"],
+                ["health_and_event_fields", "Health and event"],
+                ["cost_sharing_fields", "Cost sharing"],
+              ].map(([group, title]) => (
+                <details className="field-group" open={group === "claim_context_fields"} key={group}>
+                  <summary>{title}</summary>
+                  {(fieldSchema[group] || []).map((field) => (
+                    <label key={field.id}>
+                      {field.label}{field.required_in_claim_triage ? " *" : ""}
+                      {field.identifier_warning && <span className="field-warning">Do not enter direct identifiers.</span>}
+                      <SchemaField field={field} value={claimContext[field.id]} required={field.required_in_claim_triage}
+                        onChange={(value) => updateClaimContext(field.id, value)} />
+                    </label>
+                  ))}
+                </details>
+              ))}
+              {claimTriageMissing && <p className="validation-warning">Complete the required claim-triage fields marked *.</p>}
+            </>
+          )}
           <p className="privacy">Do not enter names, policy numbers, phone, email, Aadhaar, PAN, or other identifiers.</p>
         </aside>
 
         <section className="main-panel">
           <form onSubmit={ask}>
-            <label>Mode
-              <select value={mode} onChange={(event) => setMode(event.target.value)}>
-                <option value="claim_triage">Claim triage</option>
-                <option value="clause_lookup">Clause lookup</option>
-              </select>
-            </label>
             <label>Specific question
               <textarea value={question} onChange={(event) => setQuestion(event.target.value)} required />
             </label>
-            <button type="submit" disabled={!sessionId || !docId}>Ask</button>
+            <button type="submit" disabled={!sessionId || !docId || claimTriageMissing}>Ask</button>
             <button type="button" onClick={clearSession}>Clear session</button>
           </form>
 

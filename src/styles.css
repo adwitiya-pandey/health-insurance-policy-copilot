@@ -9,6 +9,11 @@ h1 { font-size: 20px; } h2 { font-size: 16px; }
 main { display: grid; grid-template-columns: 280px minmax(360px, 1fr) 320px; min-height: calc(100vh - 72px); }
 aside, section { padding: 16px; }
 .left-panel { background: #fff; border-right: 1px solid #dbe3ef; }
+.left-panel { max-height: calc(100vh - 72px); overflow-y: auto; }
+.field-group { display: block; margin: 12px 0; padding: 10px; border: 1px solid #dbe3ef; border-radius: 8px; }
+.field-group summary { cursor: pointer; font-weight: 700; }
+.field-warning { display: block; color: #7a3e00; font-size: 11px; font-weight: 400; }
+.validation-warning { color: #a12b2b; font-size: 12px; }
 .evidence-panel { background: #fff; border-left: 1px solid #dbe3ef; }
 label { display: block; margin: 12px 0; font-weight: 600; }
 input, select, textarea { width: 100%; margin-top: 6px; padding: 9px; border: 1px solid #bcc8d8; border-radius: 6px; }
