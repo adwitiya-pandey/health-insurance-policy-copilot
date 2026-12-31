@@ -23,7 +23,7 @@ D12-D17 are deferred. Do not decide or implement them beyond existing interfaces
 | G2-05 | Implement hybrid RRF retrieval, hard `doc_id` filter, separate IRDAI pool, BGE-reranker-v2-m3 reranking per pool. | in_progress | Synthetic Qdrant retrieval/pipeline smoke | Qwen embedder and BGE reranker runtime deferred to Colab |
 | G2-06 | Wire local llama.cpp generator with exact GGUF, one invocation, structured draft validation, evidence-only fallback. | in_progress | Generator adapter unit test; `src/clause_assist/generation/local_llama.py` | Exact GGUF generation smoke deferred to Colab |
 | G2-07 | Build React console and FastAPI same-origin serving, `/api` routes, session handling, evidence cards, provisional identity warning. | ready_for_review | React/Vite console and FastAPI TestClient smoke implemented; no dev server left running | Real UI/identity audit review remains pending |
-| G2-08 | End-to-end smoke on synthetic questions across selected policy plus IRDAI; record latency, memory, failures, cut list. | ready_for_review | Synthetic Qdrant-backed pipeline smoke and synthetic/evidence-only API smoke; 82 tests passed | Real model-backed Colab smoke and latency/memory measurement remain |
+| G2-08 | End-to-end smoke on synthetic questions across selected policy plus IRDAI; record latency, memory, failures, cut list. | ready_for_review | Adapter matrix, synthetic/evidence-only API smoke, live uvicorn smoke; 89 tests passed | Real model-backed Colab smoke and latency/memory measurement remain |
 | HOLD-01 | D12-D17 owner decisions | blocked | Owner reply | Deferred by owner |
 
 

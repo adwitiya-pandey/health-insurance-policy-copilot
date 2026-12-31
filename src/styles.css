@@ -19,6 +19,8 @@ textarea { min-height: 92px; }
 form button { padding: 10px 18px; border: 0; border-radius: 6px; background: #2457a7; color: #fff; }
 .answer { margin-top: 16px; padding: 16px; border-radius: 8px; border-left: 5px solid #2457a7; background: #fff; }
 .answer.blocked { border-color: #a85b00; background: #fff8df; }
+.answer.backend-error { border-color: #a12b2b; background: #fff0f0; }
+.answer.loading, .answer.empty { border-color: #7a8da8; background: #eef3f8; }
 .answer.evidence_only { border-color: #2457a7; }
 .answer pre { white-space: pre-wrap; background: #edf2f7; padding: 8px; }
 .evidence-card { margin-bottom: 12px; padding: 12px; border: 1px solid #dbe3ef; border-radius: 8px; }

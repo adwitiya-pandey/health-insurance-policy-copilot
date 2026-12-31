@@ -14,6 +14,10 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [sessionId, setSessionId] = useState("");
   const [debugOpen, setDebugOpen] = useState(false);
+  const [claimContext, setClaimContext] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [debug, setDebug] = useState(null);
 
   useEffect(() => {
     api("/health").then(setHealth);
@@ -26,12 +30,37 @@ export default function App() {
 
   async function ask(event) {
     event.preventDefault();
-    const data = await api("/ask", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session_id: sessionId, doc_id: docId, question, mode }),
-    });
-    setResult(data);
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, doc_id: docId, question, mode, claim_context: {text: claimContext} }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail?.message || "Backend request failed");
+      setResult(data);
+      const retrieval = await fetch("/api/retrieve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({session_id: sessionId, doc_id: docId, question}),
+      }).then((item) => item.json());
+      setDebug(retrieval);
+    } catch (caught) {
+      setError(caught.message);
+      setResult(null);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function clearSession() {
+    await api("/session/clear", { method: "POST" });
+    setResult(null);
+    setDebug(null);
+    setQuestion("");
+    setClaimContext("");
   }
 
   const selected = documents.find((document) => document.doc_id === docId);
@@ -71,7 +100,7 @@ export default function App() {
 
           <h2>Claim context</h2>
           <label>Context (de-identified)
-            <textarea placeholder="Synthetic or de-identified facts only" />
+            <textarea value={claimContext} onChange={(event) => setClaimContext(event.target.value)} placeholder="Synthetic or de-identified facts only" />
           </label>
           <p className="privacy">Do not enter names, policy numbers, phone, email, Aadhaar, PAN, or other identifiers.</p>
         </aside>
@@ -88,16 +117,20 @@ export default function App() {
               <textarea value={question} onChange={(event) => setQuestion(event.target.value)} required />
             </label>
             <button type="submit" disabled={!sessionId || !docId}>Ask</button>
+            <button type="button" onClick={clearSession}>Clear session</button>
           </form>
 
+          {loading && <article className="answer loading">Retrieving evidence...</article>}
+          {error && <article className="answer backend-error"><h2>Backend error</h2><p>{error}</p></article>}
+          {!loading && !error && !result && <article className="answer empty"><h2>Ready</h2><p>Enter a specific question to retrieve evidence.</p></article>}
           {result && (
             <article className={`answer ${result.state}`}>
-              <h2>{result.state === "evidence_only" ? "Evidence-only position" : "Blocked"}</h2>
+              <h2>{result.state === "evidence_only" ? "Evidence-only position" : result.state === "blocked" ? "Quarantine blocked" : result.state}</h2>
               <p>{result.answer}</p>
               {result.conditions?.length > 0 && <p><strong>Conditions:</strong> {result.conditions.join("; ")}</p>}
               {result.irdai_position && <p><strong>IRDAI position:</strong> {result.irdai_position}</p>}
               {result.citations?.length > 0 && <p><strong>Citations:</strong> {result.citations.join(", ")}</p>}
-              {result.audit_note && <pre>{result.audit_note}</pre>}
+              {result.audit_note && <><pre>{result.audit_note}</pre><button type="button" onClick={() => navigator.clipboard?.writeText(result.audit_note)}>Copy audit note</button></>}
             </article>
           )}
         </section>
@@ -109,7 +142,8 @@ export default function App() {
                 <article className="evidence-card" key={item.alias}>
                   <strong>{item.alias}</strong>
                   <div>{item.doc_id}</div>
-                  <div>Page {item.page}; clause {item.clause_id}</div>
+                  <div>{item.source_type === "irdai" ? "IRDAI" : "Policy"}; Page {item.page}; clause {item.clause_id || "N/A"}</div>
+                  <div>Retrieval score: {item.dense_score ?? item.score ?? "N/A"}; rerank score: {item.rerank_score ?? "N/A"}</div>
                   <blockquote>{item.excerpt}</blockquote>
                 </article>
               ))
@@ -125,7 +159,10 @@ export default function App() {
           <h2>Debug drawer</h2>
           <p>Profile: local_cpu</p>
           <p>Generator: evidence_only</p>
-          <p>Parser / chunker / embedder / lexical / vector switches are active through the experiment config.</p>
+          <p>Config hash: {debug?.config_hash || "N/A"}</p>
+          <p>Gate reason: {selected?.answering_enabled ? "answering enabled" : "PROVISIONAL_OR_QUARANTINED"}</p>
+          <p>Policy pool: {debug?.policy_pool?.length ?? 0}; IRDAI pool: {debug?.irdai_pool?.length ?? 0}</p>
+          <p>Latency: {JSON.stringify(debug?.latency_ms || {})}</p>
         </aside>
       )}
     </div>
