@@ -2,6 +2,16 @@ data/raw/
 *.pdf
 artifacts/
 .venv/
+node_modules/
+dist/
+frontend/dist/
+*.index/
+models/
+*.gguf
+*.safetensors
+configs/*-local.yaml
+configs/local.override.yaml
+.venv/
 __pycache__/
 .env
 .pytest_cache/

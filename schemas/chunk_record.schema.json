@@ -17,6 +17,21 @@
       "title": "Source Type",
       "type": "string"
     },
+    "audit_status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "audited",
+        "rejected"
+      ],
+      "title": "Audit Status",
+      "type": "string"
+    },
+    "quarantined": {
+      "default": true,
+      "title": "Quarantined",
+      "type": "boolean"
+    },
     "document_role": {
       "title": "Document Role",
       "type": "string"
@@ -104,6 +119,35 @@
       "minLength": 1,
       "title": "Clause Id",
       "type": "string"
+    },
+    "parent_bundle_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Bundle Id"
+    },
+    "extraction_method": {
+      "default": "pdfplumber",
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "extraction_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extraction Version"
     },
     "clause_title": {
       "anyOf": [

@@ -34,3 +34,25 @@ def test_section_window_and_table_chunks_keep_page_provenance() -> None:
     assert len(windows) > 1
     assert all(chunk.pdf_page_start == chunk.pdf_page_end == 11 for chunk in windows)
     assert any(chunk.chunk_type == "table_rule" and chunk.pdf_page_start == 11 for chunk in table_chunks)
+
+
+def test_oversized_bundle_splits_only_at_subclause_boundaries() -> None:
+    page = PageText(
+        3,
+        "BENEFITS\n"
+        "1.1 Hospitalisation\n"
+        "Introductory benefit text.\n"
+        "1.1.1 First rule\n"
+        + ("first rule detail " * 16)
+        + "\n1.1.2 Second rule\n"
+        + ("second rule detail " * 16),
+    )
+
+    chunks = table_aware_rule_chunks([page], max_chars=360)
+
+    assert len(chunks) > 1
+    assert all(len(chunk.excerpt_text) <= 360 for chunk in chunks)
+    assert len({chunk.parent_bundle_id for chunk in chunks}) == 1
+    assert any("1.1.1 First rule" in chunk.excerpt_text for chunk in chunks)
+    assert any("1.1.2 Second rule" in chunk.excerpt_text for chunk in chunks)
+    assert chunks[0].clause_id == "1.1"

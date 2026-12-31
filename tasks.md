@@ -1,5 +1,32 @@
 # tasks.md: Vertical Slice Tracker
 
+## D01-D11 gated build, 1 January 2027
+
+D12-D17 are deferred. Do not decide or implement them beyond existing interfaces and stubs.
+
+### Owner-approved run amendments, 1 January 2027
+
+- D02 keeps pdfplumber as the default and adds an explicit Infinity-Parser3-Preview option at the owner's request. Neither parser silently falls back to the other; Infinity remains model-derived and subject to the same pypdf cross-check/quarantine gate. `requirements.md` remains unchanged.
+- The owner directed coding before local embedder/reranker/generator runtime smokes and will test the full pipeline in Colab. G1 remains blocked until those runtime smokes pass; code is not reported as end-to-end verified before then.
+- D04 supersedes historical SQLite FTS5/index-pointer references below. The active runtime path is Qdrant sparse BM25 plus dense HNSW.
+- Today's scope excludes the React/FastAPI UI, evaluation, and additional guardrail/refinement work. G2-07 is therefore blocked by scope, not by an implementation failure.
+
+| ID | Task | Status | Evidence | Blocker |
+| --- | --- | --- | --- | --- |
+| G0-01 | Inventory laptop only: OS, CPU, RAM, disk, git, Python, uv, Node, npm, Qdrant, Docker optional, llama.cpp, exact GGUF path, corpus paths and counts, ports, Python packages, Hugging Face cache. No installs, no downloads, no coding, no server launch, no model load. | ready_for_review | `reports/preflight/inventory.json` and `DOWNLOAD_REQUEST.md` | Owner download confirmation |
+| G0-02 | Present download request table: item, why needed, exact source, version or revision to pin, estimated size, licence, install location, verification command, blocking or optional. Stop and ask owner to download or explicitly authorise agent downloads. | ready_for_review | `DOWNLOAD_REQUEST.md` | Owner confirmation |
+| G1-01 | After owner confirms downloads are complete, verify every item is usable: versions, imports, Qdrant health, Node build tool, selected parser, embedding files, reranker files, FastEmbed BM25, llama-cli help, GGUF hash and generation smoke. | blocked | `reports/preflight/verification.json` | Infinity, embedder, reranker, and generator model-backed runtime smokes remain unverified and require Colab |
+| G2-01 | Freeze D01 stratified random 20 plus 6 manifest with seed, eligibility reasons, provisional identity labels, hashes, page counts. | ready_for_review | `reports/preflight/d01-provisional-slice.json` | Owner audit still required before answering |
+| G2-02 | Extract PDF pages with pdfplumber by default or explicit Infinity selection; preserve page/layout provenance, boxes, reading order, table HTML and raw parser metadata; cross-check key tokens with pypdf; quarantine defects. | ready_for_review | `src/clause_assist/pdf_loader.py`, `src/clause_assist/infinity_parser.py`, parser tests | No real corpus extraction or Infinity model load; R16 hygiene and table-continuation behaviors remain cut |
+| G2-03 | Build D03 hybrid chunks with parent bundle IDs and provenance. | ready_for_review | `src/clause_assist/chunking.py`; oversize split tests | Definitions/footnote attachment remains cut |
+| G2-04 | Create Qdrant policy and IRDAI collections, payload indexes before ingest, dense HNSW 1024 cosine, sparse BM25 with IDF modifier, ingest D01 slice. | in_progress | Synthetic Qdrant server smoke; `src/clause_assist/vector_store.py` | D01 documents not ingested; awaiting Colab runtime |
+| G2-05 | Implement hybrid RRF retrieval, hard `doc_id` filter, separate IRDAI pool, BGE-reranker-v2-m3 reranking per pool. | in_progress | Synthetic Qdrant retrieval/pipeline smoke | Qwen embedder and BGE reranker runtime deferred to Colab |
+| G2-06 | Wire local llama.cpp generator with exact GGUF, one invocation, structured draft validation, evidence-only fallback. | in_progress | Generator adapter unit test; `src/clause_assist/generation/local_llama.py` | Exact GGUF generation smoke deferred to Colab |
+| G2-07 | Build React console and FastAPI same-origin serving, `/api` routes, session handling, evidence cards, provisional identity warning. | blocked | Explicitly excluded from today's pipeline-only scope | Owner's current scope excludes UI work |
+| G2-08 | End-to-end smoke on synthetic questions across selected policy plus IRDAI; record latency, memory, failures, cut list. | in_progress | Synthetic Qdrant-backed pipeline smoke; 74 tests passed; [D01-D11 pipeline handoff](reports/runs/d01-d11-pipeline-handoff.md) | Real model-backed Colab smoke and latency/memory measurement remain |
+| HOLD-01 | D12-D17 owner decisions | blocked | Owner reply | Deferred by owner |
+
+
 Status values: `todo`, `in_progress`, `ready_for_review`, `blocked`, `done`.
 Autonomous runs mark gate-passing Must tasks `ready_for_review`. Owner review promotes them to `done`.
 
@@ -7,34 +34,33 @@ Autonomous runs mark gate-passing Must tasks `ready_for_review`. Owner review pr
 
 | ID | Task | Requirements | Status | Evidence | Blocker |
 | --- | --- | --- | --- | --- | --- |
-| T0-01 | Verify handover files present and unchanged: design, decision log, AGENTS, tasks, preflight checklist, field schema, evaluation spec, skills, deep diff prompt | R22 | ready_for_review | `reports/runs/run1_handoff.md` | Owner-provided edit to `prompts/run1_coding_agent.md` preserved; no frozen requirements/design changes |
-| T0-02 | Scaffold src layout, pyproject, uv.lock, configs, package modules | R21, R22 | ready_for_review | `pyproject.toml`, `uv.lock`, tests |  |
-| T0-03 | Implement Pydantic contracts and generate schemas under `schemas/` | R06, R07, R13 | ready_for_review | `schemas/`, schema drift test |  |
-| T0-04 | Implement `scripts/preflight_check.py` with bootstrap, retrieval, and acceptance stages | R21, R22 | ready_for_review | `reports/preflight/bootstrap_local_cpu.json` | Retrieval preflight fails safely while no audited chunks exist |
-| VS1-01 | Inventory 98 PDFs, compute SHA-256, page count, text-layer density | R15, R18 | ready_for_review | `reports/corpus/manifest.json` | Count override is 98 (92 HDFC ERGO + 6 IRDAI), +15 from frozen 83 estimate |
-| VS1-02 | Audit document role, line of business, duplicates, quarantine state | R15 | blocked | `reports/corpus/quarantine_report.json` | All 98 remain pending/quarantined until owner verifies identity, role, LOB, applicability, and document relationships |
-| VS1-03 | Run ADR-02 loader spike on 18 to 24 page torture set | R16, R24 | ready_for_review | `reports/spikes/adr-02/run1.json` | `pdfplumber_thin_border` provisional; page fidelity and primary licence-source review remain |
-| VS1-04 | Extract non-quarantined PDFs with reading order, hygiene, boilerplate exclusion, table handling | R16 | blocked | `reports/corpus/extraction.json` | 0 audited non-quarantined inputs; no extraction/chunk content admitted |
-| VS1-05 | Chunk by governing rule with qualified metadata and deterministic reference fields | R17 | blocked | `reports/corpus/extraction.json` | Blocked by VS1-02/VS1-04; all per-doc counts 0 |
-| VS1-06 | Run ADR-03 chunking and lexical spike | R17, R24 | ready_for_review | `reports/spikes/adr-03/run1.json` | `clause_exception_bundle` and SQLite FTS5 provisional; heuristic quality and oversized chunks require review |
-| VS1-07 | Build full SQLite FTS5 lexical index for non-quarantined documents | R03, R18 | blocked | `artifacts/indexes/current_local_cpu.json` | Empty FTS5 index only; 0 audited chunks, retrieval preflight fails |
-| VS1-08 | Build capped vector smoke index on 5 to 8 flagship PDFs plus in-scope IRDAI, maximum 10 minutes, or log `SKIPPED_NOT_CACHED` | R03, R18 | ready_for_review | `reports/runs/vector_smoke_run1.json` | `SKIPPED_NOT_CACHED`; no BAAI/bge-small-en-v1.5 found locally |
-| VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | ready_for_review | `reports/runs/run1_handoff.md` |  |
+| T0-01 | Verify handover files present and unchanged: design, decision log, AGENTS, tasks, preflight checklist, field schema, evaluation spec, skills, deep diff prompt | R22 | todo | Run 1 handoff |  |
+| T0-02 | Scaffold src layout, pyproject, uv.lock, configs, package modules | R21, R22 | todo | Tests |  |
+| T0-03 | Implement Pydantic contracts and generate schemas under `schemas/` | R06, R07, R13 | todo | Schema drift test |  |
+| T0-04 | Implement `scripts/preflight_check.py` with bootstrap, retrieval, and acceptance stages | R21, R22 | todo | Bootstrap preflight JSON |  |
+| VS1-01 | Inventory 83 PDFs, compute SHA-256, page count, text-layer density | R15, R18 | todo | Manifest report |  |
+| VS1-02 | Audit document role, line of business, duplicates, quarantine state | R15 | todo | Quarantine report |  |
+| VS1-03 | Run ADR-02 loader spike on 18 to 24 page torture set | R16, R24 | todo | `reports/spikes/adr-02/` |  |
+| VS1-04 | Extract non-quarantined PDFs with reading order, hygiene, boilerplate exclusion, table handling | R16 | todo | Extraction report |  |
+| VS1-05 | Chunk by governing rule with qualified metadata and deterministic reference fields | R17 | todo | Chunk report |  |
+| VS1-06 | Run ADR-03 chunking and lexical spike | R17, R24 | todo | `reports/spikes/adr-03/` |  |
+| VS1-07 | Build Qdrant sparse BM25 plus dense HNSW indexes for the D01 slice | R03, R18 | todo | Index pointer |  |
+| VS1-08 | Build capped vector smoke index on 5 to 8 flagship PDFs plus in-scope IRDAI, maximum 10 minutes, or log `SKIPPED_NOT_CACHED` | R03, R18 | todo | Index report |  |
+| VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | todo | Run 1 handoff |  |
 
-Run 1 exit gate: inventory covers 98 of 98 documents and records hashes/status; quarantine review report exists but owner classification is pending; extraction reports 0 admitted documents; ADR spikes are provisional; full-corpus FTS5 is blocked by zero audited chunks; vector smoke is explicitly `SKIPPED_NOT_CACHED`; bootstrap passed, retrieval preflight fails with the audit blocker; tests green; checkpoint commit and handoff remain required. Requirements v1.1 remains unchanged: the Run 1 override is 92 HDFC ERGO + 6 IRDAI (98 total), 15 above the frozen 83-document estimate.
+Run 1 exit gate (historical): manifest coverage and quarantine report complete, extraction and chunk reports written, Qdrant index built for eligible data, vector smoke completed or explicitly skipped, tests green, checkpoint commit created, handoff written before hard stop. D04 supersedes the earlier FTS5 wording in the original run prompt.
 
 ## Run 2: pure-Python contracts after token reset
 
 | ID | Task | Requirements | Status | Evidence | Blocker |
 | --- | --- | --- | --- | --- | --- |
-| RUN2-AUDIT-01 | Build read-only candidate metadata extractor and owner review sheet | R15, R22 | ready_for_review | `reports/corpus/owner_audit_sheet.csv`, `reports/corpus/owner_audit_sheet.json`, `scripts/owner_audit_candidates.py`, `scripts/apply_owner_audit.py` | Candidate signals require explicit owner review; all 98 manifest records remain pending and quarantined |
-| VS2-C01 | SessionStore and ApplicationService contracts with unit tests | R01, R02, R12 | ready_for_review | `src/clause_assist/sessions.py`, `src/clause_assist/application.py`, `tests/test_sessions.py` |  |
-| VS3-C01 | GeneratorDraft and Answer contracts, validator fixtures, deterministic renderer tests | R06, R07, R08, R13 | ready_for_review | `schemas/answer.schema.json`, `schemas/generator_draft.schema.json`, `tests/test_answering.py`, `tests/test_schema_drift.py` |  |
-| VS4-C01 | IRDAI relationship and clear-override gate fixtures | R05, R13 | ready_for_review | `src/clause_assist/regulatory.py`, `tests/test_regulatory.py` |  |
-| VS5-C01 | Routing precedence, clarification, abstention, supersession, guardrail fixtures | R09, R10, R11, R12, R13 | ready_for_review | `src/clause_assist/routing.py`, `src/clause_assist/routing_config.py`, `tests/test_routing.py`, `tests/test_sessions.py` |  |
-| VS6-C01 | Golden intake validator, identity-mapping logic on synthetic manifest, metric unit tests | R23, R24, R25 | ready_for_review | `src/clause_assist/golden.py`, `src/clause_assist/metrics.py`, `tests/test_golden_metrics.py` |  |
-| VS6-C02 | File-based judge export and import schema validation | R23, R25 | ready_for_review | `src/clause_assist/judge_io.py`, `schemas/judge_input.schema.json`, `schemas/judge_output.schema.json`, `tests/test_judge_io.py` |  |
-| RUN2-01 | Write Run 2 handoff report | R22 | ready_for_review | `reports/runs/run2_handoff.md` |  |
+| VS2-C01 | SessionStore and ApplicationService contracts with unit tests | R01, R02, R12 | todo | Unit tests |  |
+| VS3-C01 | GeneratorDraft and Answer contracts, validator fixtures, deterministic renderer tests | R06, R07, R08, R13 | todo | Contract tests |  |
+| VS4-C01 | IRDAI relationship and clear-override gate fixtures | R05, R13 | todo | Gate tests |  |
+| VS5-C01 | Routing precedence, clarification, abstention, supersession, guardrail fixtures | R09, R10, R11, R12, R13 | todo | Routing tests |  |
+| VS6-C01 | Golden intake validator, identity-mapping logic on synthetic manifest, metric unit tests | R23, R24, R25 | todo | Evaluation tests |  |
+| VS6-C02 | File-based judge export and import schema validation | R23, R25 | todo | Judge schema tests |  |
+| RUN2-01 | Write Run 2 handoff report | R22 | todo | Run 2 handoff |  |
 
 Run 2 rules: pure Python only, synthetic fixtures only, zero server launches, zero downloads, zero API calls, zero Colab execution.
 

@@ -1,17 +1,71 @@
 app:
   name: Cashless Pre-authorisation Clause Assist
   corpus_version: corpus-v1.0
-  chunking_version: clause-bundle-v1
+  chunking_version: clause-exception-table-v1
 paths:
   corpus: data/raw
   manifest: artifacts/corpus/manifest.json
-  chunks: artifacts/corpus/chunks.jsonl
-  lexical_index: artifacts/indexes/local_cpu.sqlite
+  slice_manifest: reports/preflight/d01-provisional-slice.json
+  extraction_reports: artifacts/extractions
+  infinity_parser: ${CLAUSE_ASSIST_INFINITY_PARSER_DIR}
+  embedder: ${CLAUSE_ASSIST_MODEL_DIR}
+  reranker: ${CLAUSE_ASSIST_MODEL_DIR}
+  fastembed_cache: ${CLAUSE_ASSIST_MODEL_DIR}
+  qdrant_url: http://127.0.0.1:6333
+  llama_cli: ${CLAUSE_ASSIST_LLAMA_CLI}
+  generator_model: ${CLAUSE_ASSIST_GGUF_PATH}
+parser:
+  type: pdfplumber
+  infinity:
+    model_revision: 099312c6fe487223f707313659643d1e90450c25
+    weights_file: model.safetensors
+    weights_sha256: 5264243c5ba7d5e74e624d3273c62666c7ec8b4ddebf902b5da9029a385a6c79
+    prompt_version: infinity-parser3-page-json-v1
+    device: cpu
+    dtype: auto
+    max_new_tokens: 32768
+    min_pixels: 2048
+    max_pixels: 16777216
+    render_scale: 2
 runtime:
   profile: local_cpu
+  device: cpu
   offline: true
   max_memory_gb: 6
   generation_timeout_seconds: 240
+  threads: 6
+  context_size: 8192
+  max_generation_tokens: 512
+models:
+  embedder:
+    name: Qwen/Qwen3-Embedding-0.6B
+    revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+    dimension: 1024
+    weights_sha256: 0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd
+    query_instruction: Given a health insurance policy clause-assistance question, retrieve relevant passages that answer the question.
+  reranker:
+    name: BAAI/bge-reranker-v2-m3
+    revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+    weights_sha256: d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286
+  sparse:
+    name: Qdrant/bm25
+    revision: 22b8d2af71a76161e18dd432d2cee0eefa66e412
+  generator:
+    name: Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf
+    sha256: E0949E3BB57F790A992B05294C234FA6FC32C74AC139DD5C63E745B4F251EE93
+qdrant:
+  policy_collection: clause_assist_policy
+  regulatory_collection: clause_assist_regulatory
+  dense_dimension: 1024
+  hnsw_m: 16
+  hnsw_ef_construct: 100
 retrieval:
-  lexical_backend: sqlite_fts5
-  max_results: 10
+  lexical_backend: qdrant_sparse_bm25
+  fusion: rrf
+  prefetch_limit: 30
+  max_results_per_pool: 10
+  context_max_chars: 24000
+  context_max_per_pool: 8
+chunking:
+  max_chars: 8192
+  embedding_batch_size: 16

@@ -101,6 +101,8 @@ class ChunkRecord(Contract):
     chunk_id: str
     doc_id: str
     source_type: SourceType
+    audit_status: AuditStatus = "pending"
+    quarantined: bool = True
     document_role: str
     lob_applicability: str | None = None
     product: str | None = None
@@ -111,6 +113,9 @@ class ChunkRecord(Contract):
     policy_type_scope: str | None = None
     section_path: str = Field(min_length=1)
     clause_id: str = Field(min_length=1)
+    parent_bundle_id: str | None = None
+    extraction_method: str = "pdfplumber"
+    extraction_version: str | None = None
     clause_title: str | None = None
     chunk_type: str
     pdf_page_start: int = Field(ge=1)
