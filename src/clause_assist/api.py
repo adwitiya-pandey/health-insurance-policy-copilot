@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+import yaml
 
 from .experiments import PROJECT_ROOT, config_hash, list_components, load_experiment
 from .adapters import (
@@ -20,6 +21,7 @@ from .adapters import (
     augment_evidence,
     hybrid_retrieve,
 )
+from .privacy import IdentifierDetectedError, require_deidentified_text
 
 
 ACTIVE_CONFIG = PROJECT_ROOT / "configs" / "experiments" / "evidence_only.yaml"
@@ -101,6 +103,13 @@ def documents():
     return {"documents": list(DOCUMENTS.values())}
 
 
+@app.get("/api/field-schema")
+def field_schema():
+    schema_path = PROJECT_ROOT / "field_schema.yaml"
+    with schema_path.open("r", encoding="utf-8") as stream:
+        return yaml.safe_load(stream) or {}
+
+
 @app.post("/api/session")
 def create_session():
     session_id = str(uuid4())
@@ -163,6 +172,25 @@ def ask(request: AskRequest):
     document = DOCUMENTS.get(request.doc_id)
     if not document:
         raise HTTPException(status_code=404, detail={"code": "UNKNOWN_DOC_ID", "message": "Exact document not found"})
+    for key, value in request.claim_context.items():
+        if isinstance(value, (str, int, float)):
+            try:
+                require_deidentified_text(str(value))
+            except IdentifierDetectedError as exc:
+                raise HTTPException(status_code=400, detail={"code": "IDENTIFIER_DETECTED", "message": str(exc)}) from exc
+    if request.mode == "claim_triage":
+        with (PROJECT_ROOT / "field_schema.yaml").open("r", encoding="utf-8") as stream:
+            schema = yaml.safe_load(stream) or {}
+        missing = [
+            field["id"] for field in schema.get("claim_context_fields", [])
+            if field.get("required_in_claim_triage") and not request.claim_context.get(field["id"])
+        ]
+        if missing:
+            raise HTTPException(status_code=400, detail={
+                "code": "CLAIM_CONTEXT_INCOMPLETE",
+                "message": "Complete all required claim-triage fields.",
+                "missing_fields": missing,
+            })
     if not document["answering_enabled"]:
         return {
             "state": "blocked",
