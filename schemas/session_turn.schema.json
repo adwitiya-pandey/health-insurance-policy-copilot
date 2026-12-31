@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "turn_id": {
+      "title": "Turn Id",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "agent",
+        "assistant"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    }
+  },
+  "required": [
+    "turn_id",
+    "role",
+    "text",
+    "created_at"
+  ],
+  "title": "SessionTurn",
+  "type": "object"
+}

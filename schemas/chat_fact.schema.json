@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "fact_id": {
+      "title": "Fact Id",
+      "type": "string"
+    },
+    "field_name": {
+      "title": "Field Name",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "string"
+    },
+    "source_turn_id": {
+      "title": "Source Turn Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fact_id",
+    "field_name",
+    "value",
+    "source_turn_id"
+  ],
+  "title": "ChatFact",
+  "type": "object"
+}

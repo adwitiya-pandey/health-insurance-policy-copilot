@@ -89,6 +89,8 @@ Options matrix:
 
 Decision: constrained `GeneratorDraft`, alias-only citations, deterministic rendering, validator pipeline, evidence-only fallback, structured arithmetic, and metadata-gated IRDAI override. Local runtime prefers native Windows `llama-cli.exe` subprocess with verified reasoning-off flag. Colab runtime is selected by measured quality, latency, memory, and structured-output reliability.
 
+Run 2 contract checkpoint: `regulatory_tag` is constrained to the four values `IRDAI_CLEAR_OVERRIDE`, `IRDAI_POTENTIAL_CONFLICT`, `IRDAI_APPLICABLE_NO_CONFLICT`, and `NO_APPLICABLE_IRDAI_PROVISION_RETRIEVED`. The contract currently uses `CLAUSE_POSITION_SUPPORTED`, `CONDITIONALLY_SUPPORTED`, `POLICY_SILENCE`, and `NOT_ASSESSED` for `clause_position`. Requirements v1.1 and the frozen design name the field but do not enumerate its values; this clause-position set is an implementation proposal pending owner confirmation, not a scope change.
+
 Interview Defense: the LLM proposes language and relationships; deterministic code owns identity, citations, excerpts, arithmetic results, regulatory banner, and final display. False clear override is prevented by construction on authority, scope, and dates.
 
 ## ADR-06: UI framework, console interaction, and session implementation

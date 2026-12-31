@@ -1,7 +1,7 @@
 {
   "profile": "local_cpu",
   "stage": "bootstrap",
-  "generated_at": "2026-12-31T15:43:26.888012+00:00",
+  "generated_at": "2026-12-31T17:57:21.308268+00:00",
   "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
   "branch": "feat/vs1-corpus-foundation",
   "corpus_root": "D:\\projects\\health-insurance-copilot\\data\\raw",
@@ -102,7 +102,7 @@
       "expected": "uv lock --check --offline exits 0",
       "observed": {
         "returncode": 0,
-        "output": "Resolved 25 packages in 4ms\n"
+        "output": "Resolved 25 packages in 3ms\n"
       },
       "blocking": true
     },
@@ -142,7 +142,7 @@
       "expected": "host memory recorded",
       "observed": {
         "total_bytes": 8500912128,
-        "available_bytes": 1517375488
+        "available_bytes": 574365696
       },
       "blocking": false
     },
@@ -162,7 +162,7 @@
       "expected": "free disk space recorded",
       "observed": {
         "total_bytes": 241171427328,
-        "free_bytes": 151022845952
+        "free_bytes": 151021412352
       },
       "blocking": false
     },

@@ -1,0 +1,332 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "policy",
+        "regulatory"
+      ],
+      "title": "Source Type",
+      "type": "string"
+    },
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "candidate_product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Product"
+    },
+    "candidate_uins": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Uins",
+      "type": "array"
+    },
+    "candidate_duplicate_uins": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Duplicate Uins",
+      "type": "array"
+    },
+    "candidate_uin_scope": {
+      "default": "none_or_unknown",
+      "enum": [
+        "retail_ip",
+        "group_gp",
+        "both",
+        "none_or_unknown"
+      ],
+      "title": "Candidate Uin Scope",
+      "type": "string"
+    },
+    "candidate_wording_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Wording Version"
+    },
+    "candidate_effective_period": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Effective Period"
+    },
+    "proposed_document_role": {
+      "anyOf": [
+        {
+          "enum": [
+            "base_retail_health",
+            "standalone_rider_addon",
+            "insurer_addendum",
+            "group_policy",
+            "non_health_out_of_scope"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposed Document Role"
+    },
+    "proposed_lob": {
+      "default": "unknown",
+      "enum": [
+        "health",
+        "life",
+        "general",
+        "unknown"
+      ],
+      "title": "Proposed Lob",
+      "type": "string"
+    },
+    "blank_page_numbers": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Blank Page Numbers",
+      "type": "array"
+    },
+    "evidence_pages_scanned": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Evidence Pages Scanned",
+      "type": "array"
+    },
+    "candidate_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Notes",
+      "type": "array"
+    },
+    "owner_reviewed": {
+      "default": false,
+      "title": "Owner Reviewed",
+      "type": "boolean"
+    },
+    "owner_confirmed_doc_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Doc Id"
+    },
+    "owner_confirmed_product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Product"
+    },
+    "owner_confirmed_uin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Uin"
+    },
+    "owner_confirmed_wording_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Wording Version"
+    },
+    "owner_confirmed_effective_period": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Effective Period"
+    },
+    "owner_confirmed_document_role": {
+      "anyOf": [
+        {
+          "enum": [
+            "base_retail_health",
+            "standalone_rider_addon",
+            "insurer_addendum",
+            "group_policy",
+            "non_health_out_of_scope"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Document Role"
+    },
+    "owner_confirmed_line_of_business": {
+      "anyOf": [
+        {
+          "enum": [
+            "health",
+            "life",
+            "general",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Line Of Business"
+    },
+    "owner_confirmed_policy_type_scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Policy Type Scope"
+    },
+    "owner_confirmed_lob_applicability": {
+      "anyOf": [
+        {
+          "enum": [
+            "health",
+            "common",
+            "life_out_of_scope",
+            "general_property_out_of_scope",
+            "outsourcing_sandbox_out_of_scope"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Lob Applicability"
+    },
+    "owner_confirmed_authority_tier": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Authority Tier"
+    },
+    "owner_confirmed_mandatory_language": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Mandatory Language"
+    },
+    "owner_confirmed_audit_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "pending",
+            "audited",
+            "rejected"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Audit Status"
+    },
+    "owner_confirmed_quarantined": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Confirmed Quarantined"
+    }
+  },
+  "required": [
+    "doc_id",
+    "source_type",
+    "filename",
+    "sha256"
+  ],
+  "title": "OwnerAuditCandidate",
+  "type": "object"
+}

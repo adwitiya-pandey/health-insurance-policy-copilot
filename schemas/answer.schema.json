@@ -60,6 +60,67 @@
       ],
       "title": "EvidenceReference",
       "type": "object"
+    },
+    "SubAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "behavior": {
+          "enum": [
+            "ANSWERED",
+            "CLARIFY",
+            "ABSTAIN",
+            "EVIDENCE_ONLY",
+            "DECLINE",
+            "REDIRECT",
+            "SAFE_ERROR"
+          ],
+          "title": "Behavior",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "short_answer": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Short Answer",
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "citation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citation Ids",
+          "type": "array"
+        },
+        "stated_fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stated Fact Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "question",
+        "behavior",
+        "reason_code"
+      ],
+      "title": "SubAnswer",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -91,6 +152,12 @@
     "clause_position": {
       "anyOf": [
         {
+          "enum": [
+            "CLAUSE_POSITION_SUPPORTED",
+            "CONDITIONALLY_SUPPORTED",
+            "POLICY_SILENCE",
+            "NOT_ASSESSED"
+          ],
           "type": "string"
         },
         {
@@ -126,6 +193,13 @@
       "title": "Conditions",
       "type": "array"
     },
+    "stated_fact_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Stated Fact Ids",
+      "type": "array"
+    },
     "stated_facts_used": {
       "items": {
         "type": "string"
@@ -156,10 +230,7 @@
     },
     "sub_answers": {
       "items": {
-        "additionalProperties": {
-          "type": "string"
-        },
-        "type": "object"
+        "$ref": "#/$defs/SubAnswer"
       },
       "title": "Sub Answers",
       "type": "array"
@@ -181,6 +252,11 @@
       ],
       "default": null,
       "title": "Regulatory Tag"
+    },
+    "human_review_required": {
+      "default": false,
+      "title": "Human Review Required",
+      "type": "boolean"
     },
     "footer": {
       "title": "Footer",

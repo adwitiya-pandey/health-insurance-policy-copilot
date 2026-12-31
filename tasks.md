@@ -27,13 +27,14 @@ Run 1 exit gate: inventory covers 98 of 98 documents and records hashes/status; 
 
 | ID | Task | Requirements | Status | Evidence | Blocker |
 | --- | --- | --- | --- | --- | --- |
-| VS2-C01 | SessionStore and ApplicationService contracts with unit tests | R01, R02, R12 | todo | Unit tests |  |
-| VS3-C01 | GeneratorDraft and Answer contracts, validator fixtures, deterministic renderer tests | R06, R07, R08, R13 | todo | Contract tests |  |
-| VS4-C01 | IRDAI relationship and clear-override gate fixtures | R05, R13 | todo | Gate tests |  |
-| VS5-C01 | Routing precedence, clarification, abstention, supersession, guardrail fixtures | R09, R10, R11, R12, R13 | todo | Routing tests |  |
-| VS6-C01 | Golden intake validator, identity-mapping logic on synthetic manifest, metric unit tests | R23, R24, R25 | todo | Evaluation tests |  |
-| VS6-C02 | File-based judge export and import schema validation | R23, R25 | todo | Judge schema tests |  |
-| RUN2-01 | Write Run 2 handoff report | R22 | todo | Run 2 handoff |  |
+| RUN2-AUDIT-01 | Build read-only candidate metadata extractor and owner review sheet | R15, R22 | ready_for_review | `reports/corpus/owner_audit_sheet.csv`, `reports/corpus/owner_audit_sheet.json`, `scripts/owner_audit_candidates.py`, `scripts/apply_owner_audit.py` | Candidate signals require explicit owner review; all 98 manifest records remain pending and quarantined |
+| VS2-C01 | SessionStore and ApplicationService contracts with unit tests | R01, R02, R12 | ready_for_review | `src/clause_assist/sessions.py`, `src/clause_assist/application.py`, `tests/test_sessions.py` |  |
+| VS3-C01 | GeneratorDraft and Answer contracts, validator fixtures, deterministic renderer tests | R06, R07, R08, R13 | ready_for_review | `schemas/answer.schema.json`, `schemas/generator_draft.schema.json`, `tests/test_answering.py`, `tests/test_schema_drift.py` |  |
+| VS4-C01 | IRDAI relationship and clear-override gate fixtures | R05, R13 | ready_for_review | `src/clause_assist/regulatory.py`, `tests/test_regulatory.py` |  |
+| VS5-C01 | Routing precedence, clarification, abstention, supersession, guardrail fixtures | R09, R10, R11, R12, R13 | ready_for_review | `src/clause_assist/routing.py`, `src/clause_assist/routing_config.py`, `tests/test_routing.py`, `tests/test_sessions.py` |  |
+| VS6-C01 | Golden intake validator, identity-mapping logic on synthetic manifest, metric unit tests | R23, R24, R25 | ready_for_review | `src/clause_assist/golden.py`, `src/clause_assist/metrics.py`, `tests/test_golden_metrics.py` |  |
+| VS6-C02 | File-based judge export and import schema validation | R23, R25 | ready_for_review | `src/clause_assist/judge_io.py`, `schemas/judge_input.schema.json`, `schemas/judge_output.schema.json`, `tests/test_judge_io.py` |  |
+| RUN2-01 | Write Run 2 handoff report | R22 | in_progress | `reports/runs/run2_handoff.md` | Awaiting candidate scan final counts and checkpoint hash |
 
 Run 2 rules: pure Python only, synthetic fixtures only, zero server launches, zero downloads, zero API calls, zero Colab execution.
 

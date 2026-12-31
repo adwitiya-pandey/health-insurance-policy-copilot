@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "input_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "case_payload": {
+      "additionalProperties": true,
+      "title": "Case Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "case_id",
+    "input_hash",
+    "case_payload"
+  ],
+  "title": "JudgeInput",
+  "type": "object"
+}
