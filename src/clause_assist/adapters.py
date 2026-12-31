@@ -4,6 +4,8 @@ import hashlib
 import importlib
 import json
 import os
+import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -11,6 +13,14 @@ from typing import Any, Iterable, Mapping, Sequence
 
 
 class AdapterError(RuntimeError):
+    pass
+
+
+class GeneratorNotReadyError(AdapterError):
+    pass
+
+
+class GenerationFailedError(AdapterError):
     pass
 
 
@@ -484,29 +494,73 @@ class LlamaCppGenerator(GeneratorAdapter):
         cli = os.environ.get("CLAUSE_ASSIST_LLAMA_CLI", options.get("llama_cli", "llama-cli"))
         model = os.environ.get(self.profile["environment"], options.get("model_path", "")) if self.profile["environment"] else ""
         if not model:
-            raise AdapterError(f"Missing model path for {self.profile_name}; set {self.profile['environment']} or model_path.")
+            raise GeneratorNotReadyError(f"Missing model path for {self.profile_name}; set {self.profile['environment']} or model_path.")
         command = [cli, "--model", model, "--file", str(prompt_file), "--ctx-size", str(options.get("context_size", 8192)),
                    "--n-predict", str(options.get("max_tokens", 512)), "--threads", str(options.get("threads", 6)),
                    "--temp", str(options.get("temperature", 0.0)), "--top-p", str(options.get("top_p", 1.0)),
                    "--reasoning", str(options.get("reasoning", "off")), "--no-display-prompt"]
+        cli_path = Path(cli)
+        if cli_path.is_absolute() and not cli_path.is_file():
+            raise GeneratorNotReadyError(f"llama.cpp CLI does not exist: {cli_path}")
+        if not cli_path.is_absolute() and shutil.which(cli) is None:
+            raise GeneratorNotReadyError(f"llama.cpp CLI was not found on PATH: {cli}")
+        model_path = Path(model)
+        if not model_path.is_file():
+            raise GeneratorNotReadyError(f"GGUF model does not exist: {model_path}")
+        available = _lazy("psutil").virtual_memory().available
+        safety_margin = int(options.get("memory_safety_margin_gb", 1.0) * (1024**3))
+        required = model_path.stat().st_size + safety_margin
+        if available < required:
+            raise GeneratorNotReadyError(
+                f"Insufficient available memory for {self.profile_name}: "
+                f"need about {required / (1024**3):.2f} GiB, have {available / (1024**3):.2f} GiB."
+            )
         if options.get("kv_cache_type"):
             command.extend(["--cache-type-k", str(options["kv_cache_type"]), "--cache-type-v", str(options["kv_cache_type"])])
+        schema_path = options.get("json_schema_file")
+        if schema_path:
+            command.extend(["--json-schema-file", str(schema_path)])
         return command
+
+    @staticmethod
+    def _parse_structured_output(output: str) -> dict[str, Any]:
+        decoder = json.JSONDecoder()
+        for match in re.finditer(r"\{", output):
+            try:
+                parsed, _ = decoder.raw_decode(output[match.start():])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(parsed, dict):
+                return parsed
+        raise GenerationFailedError("llama.cpp returned no valid JSON object.")
 
     def generate(self, prompt: str, options: Mapping[str, Any]) -> dict[str, Any]:
         if options.get("mock", False):
             return {"state": "evidence_only", "answer": "Mocked llama.cpp result", "citations": ["P1", "R1"]}
         with tempfile.TemporaryDirectory() as directory:
             prompt_file = Path(directory) / "prompt.txt"
+            schema_file = Path(directory) / "draft.schema.json"
             prompt_file.write_text(prompt, encoding="utf-8")
-            command = self.build_command(prompt_file, options)
+            schema_file.write_text(json.dumps({
+                "type": "object",
+                "properties": {
+                    "answer": {"type": "string"},
+                    "conditions": {"type": "array", "items": {"type": "string"}},
+                    "exceptions": {"type": "array", "items": {"type": "string"}},
+                    "citations": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["answer", "conditions", "exceptions", "citations"],
+                "additionalProperties": False,
+            }), encoding="utf-8")
+            command_options = dict(options, json_schema_file=schema_file)
+            command = self.build_command(prompt_file, command_options)
             try:
                 completed = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=int(options.get("timeout_seconds", 240)), check=True)
             except subprocess.TimeoutExpired as exc:
-                raise AdapterError("llama.cpp generation timed out.") from exc
+                raise GenerationFailedError("llama.cpp generation timed out.") from exc
             except subprocess.CalledProcessError as exc:
-                raise AdapterError("llama.cpp generation failed.") from exc
-        return json.loads(completed.stdout)
+                raise GenerationFailedError(f"llama.cpp generation failed (exit code {exc.returncode}).") from exc
+        return self._parse_structured_output(completed.stdout)
 
 
 def create_generator(name: str) -> GeneratorAdapter:

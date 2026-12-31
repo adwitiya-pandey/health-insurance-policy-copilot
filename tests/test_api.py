@@ -73,3 +73,53 @@ def test_claim_triage_requires_schema_fields_and_rejects_identifiers():
         })
         assert identifier.status_code == 400
         assert identifier.json()["detail"]["code"] == "IDENTIFIER_DETECTED"
+
+
+def test_generator_switch_dispatches_and_missing_model_is_explicit(monkeypatch):
+    monkeypatch.setenv("CLAUSE_ASSIST_GENERATOR", "mock")
+    with TestClient(app) as client:
+        health = client.get("/api/health").json()
+        assert health["generator_mode"] == "mock"
+        assert health["generator_configured"] is True
+        session = client.post("/api/session").json()["session_id"]
+        response = client.post("/api/ask", json={
+            "session_id": session,
+            "doc_id": "policy:synthetic-audited-001",
+            "question": "What are the conditions?",
+        })
+        assert response.status_code == 200
+        assert response.json()["generator_mode"] == "mock"
+        assert response.json()["citations"] == ["P1", "R1"]
+
+
+def test_llama_generator_missing_model_returns_structured_error(monkeypatch):
+    monkeypatch.setenv("CLAUSE_ASSIST_GENERATOR", "exact_sompoa_gguf")
+    monkeypatch.delenv("CLAUSE_ASSIST_GGUF_PATH", raising=False)
+    with TestClient(app) as client:
+        session = client.post("/api/session").json()["session_id"]
+        response = client.post("/api/ask", json={
+            "session_id": session,
+            "doc_id": "policy:synthetic-audited-001",
+            "question": "What are the conditions?",
+        })
+        assert response.status_code == 503
+        assert response.json()["detail"]["code"] == "GENERATOR_NOT_READY"
+
+
+def test_health_reports_generator_not_ready_when_model_missing(monkeypatch):
+    monkeypatch.setenv("CLAUSE_ASSIST_GENERATOR", "exact_sompoa_gguf")
+    monkeypatch.delenv("CLAUSE_ASSIST_GGUF_PATH", raising=False)
+    with TestClient(app) as client:
+        health = client.get("/api/health").json()
+        assert health["generator_configured"] is False
+        assert health["generator_ready"] is False
+        assert health["generator_readiness_reason"] == "model_path_missing"
+
+
+def test_active_config_uses_selected_generator_without_exposing_model_paths(monkeypatch):
+    monkeypatch.setenv("CLAUSE_ASSIST_GENERATOR", "mock")
+    with TestClient(app) as client:
+        config = client.get("/api/config/active")
+        assert config.status_code == 200
+        assert config.json()["resolved"]["generator"]["type"] == "mock"
+        assert "model_path" not in config.json()["resolved"]["generator"]

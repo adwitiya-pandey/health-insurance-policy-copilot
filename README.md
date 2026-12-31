@@ -21,3 +21,15 @@ Invoke-RestMethod http://127.0.0.1:8000/api/documents
 ```
 
 Do not enter patient identifiers or patient data into the console. The server retains only ephemeral in-memory session state.
+The left panel has a prominent **Claim triage / Clause lookup** mode switch. Claim triage expands schema-defined fields; clause lookup requires only policy identity and a question.
+
+The default experiment is deliberately `evidence_only`; it does not invoke an LLM. To enable the local llama.cpp model, set the verified local paths before starting FastAPI:
+
+```powershell
+$env:CLAUSE_ASSIST_GENERATOR = "exact_sompoa_gguf"
+$env:CLAUSE_ASSIST_LLAMA_CLI = "C:\path\to\llama-cli.exe"
+$env:CLAUSE_ASSIST_GGUF_PATH = "C:\path\to\Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf"
+& .\.venv\Scripts\python.exe -m uvicorn clause_assist.api:app --host 127.0.0.1 --port 8000
+```
+
+The app reports the selected generator in the header and health endpoint. If the path is missing or the memory guard blocks loading, `/api/ask` returns a structured error; it never silently switches to evidence-only.

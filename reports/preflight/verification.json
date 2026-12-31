@@ -2,11 +2,12 @@
   "date": "2027-01-01",
   "phase": "post-download verification and pipeline build",
   "switch_ui_checkpoint": {
-    "status": "ready_synthetic_only",
-    "test_count": 91,
+    "status": "mode_and_generator_wiring_verified; local_model_memory_blocked",
+    "test_count": 97,
     "frontend_build": "pass",
     "api_smoke": "pass_via_fastapi_testclient_and_live_uvicorn",
     "adapter_matrix": "implemented_with_optional_heavy_model_dependencies",
+    "generator_live_readiness": "exact GGUF and llama-cli present; 0.81 GiB available memory; guard reports insufficient_memory",
     "real_model_runtime": "blocked",
     "real_corpus_ingestion": "blocked",
     "colab": "deferred"

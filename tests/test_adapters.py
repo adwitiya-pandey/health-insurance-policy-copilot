@@ -1,6 +1,8 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+import clause_assist.adapters as adapters
 
 from clause_assist.adapters import (
     EMBEDDING_PROFILES,
@@ -80,6 +82,52 @@ def test_generator_profiles_and_mock_dispatch():
         if hasattr(generator, "generate"):
             result = generator.generate("prompt", {"mock": True}) if name in {"exact_sompoa_gguf", "stock_qwen35_gguf", "smaller_qwen_gguf"} else generator.generate("prompt", {})
             assert "state" in result
+
+
+def test_llama_command_uses_profile_settings_and_parses_structured_output(tmp_path, monkeypatch):
+    model = tmp_path / "model.gguf"
+    cli = tmp_path / "llama-cli.exe"
+    model.write_bytes(b"synthetic model fixture")
+    cli.write_bytes(b"synthetic executable fixture")
+    monkeypatch.setattr(adapters._lazy("psutil"), "virtual_memory", lambda: SimpleNamespace(available=8 * 1024**3))
+    calls = {}
+
+    def fake_run(command, **kwargs):
+        calls["command"] = command
+        calls["kwargs"] = kwargs
+        return SimpleNamespace(stdout='diagnostics\\n{"answer":"Position","conditions":[],"exceptions":[],"citations":["P1"]}')
+
+    monkeypatch.setattr(adapters.subprocess, "run", fake_run)
+    monkeypatch.setenv("CLAUSE_ASSIST_LLAMA_CLI", str(cli))
+    monkeypatch.setenv("CLAUSE_ASSIST_GGUF_PATH", str(model))
+    result = adapters.create_generator("exact_sompoa_gguf").generate("synthetic prompt", {
+        "context_size": 4096,
+        "temperature": 0.1,
+        "top_p": 0.9,
+        "max_tokens": 128,
+        "threads": 2,
+        "kv_cache_type": "f16",
+    })
+    command = calls["command"]
+    assert result["answer"] == "Position"
+    assert str(model) in command
+    assert "--ctx-size" in command and "4096" in command
+    assert "--json-schema-file" in command
+    assert "--cache-type-k" in command
+    assert calls["kwargs"]["stdin"] is adapters.subprocess.DEVNULL
+    assert calls["kwargs"]["timeout"] == 240
+
+
+def test_llama_generator_rejects_insufficient_memory(tmp_path, monkeypatch):
+    model = tmp_path / "model.gguf"
+    model.write_bytes(b"x" * 100)
+    cli = tmp_path / "llama-cli.exe"
+    cli.write_bytes(b"x")
+    monkeypatch.setattr(adapters._lazy("psutil"), "virtual_memory", lambda: SimpleNamespace(available=1))
+    monkeypatch.setenv("CLAUSE_ASSIST_LLAMA_CLI", str(cli))
+    monkeypatch.setenv("CLAUSE_ASSIST_GGUF_PATH", str(model))
+    with pytest.raises(adapters.AdapterError, match="Insufficient available memory"):
+        adapters.create_generator("exact_sompoa_gguf").generate("prompt", {})
 
 
 def test_mock_parsers_dispatch(tmp_path: Path):
