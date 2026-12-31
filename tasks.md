@@ -34,7 +34,7 @@ Run 1 exit gate: inventory covers 98 of 98 documents and records hashes/status; 
 | VS5-C01 | Routing precedence, clarification, abstention, supersession, guardrail fixtures | R09, R10, R11, R12, R13 | ready_for_review | `src/clause_assist/routing.py`, `src/clause_assist/routing_config.py`, `tests/test_routing.py`, `tests/test_sessions.py` |  |
 | VS6-C01 | Golden intake validator, identity-mapping logic on synthetic manifest, metric unit tests | R23, R24, R25 | ready_for_review | `src/clause_assist/golden.py`, `src/clause_assist/metrics.py`, `tests/test_golden_metrics.py` |  |
 | VS6-C02 | File-based judge export and import schema validation | R23, R25 | ready_for_review | `src/clause_assist/judge_io.py`, `schemas/judge_input.schema.json`, `schemas/judge_output.schema.json`, `tests/test_judge_io.py` |  |
-| RUN2-01 | Write Run 2 handoff report | R22 | in_progress | `reports/runs/run2_handoff.md` | Awaiting candidate scan final counts and checkpoint hash |
+| RUN2-01 | Write Run 2 handoff report | R22 | ready_for_review | `reports/runs/run2_handoff.md` |  |
 
 Run 2 rules: pure Python only, synthetic fixtures only, zero server launches, zero downloads, zero API calls, zero Colab execution.
 
