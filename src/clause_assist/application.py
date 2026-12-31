@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Literal, Mapping
 
 from clause_assist.contracts import Answer, ChatFact, SessionAnswer, SessionState, SessionTurn
