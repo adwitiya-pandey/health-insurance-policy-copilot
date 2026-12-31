@@ -51,6 +51,31 @@ function SchemaField({ field, value, onChange, required }) {
   return <input type="text" maxLength={field.max_length} value={value || ""} onChange={(event) => onChange(event.target.value)} />;
 }
 
+function runtimeLabel(profile) {
+  if (profile === "local_cpu" || profile === "local_safe") return "On this computer";
+  if (profile === "colab_t4") return "On Colab";
+  return "Checking";
+}
+
+function replyStatus(health) {
+  if (!health) return { title: "Checking", detail: "Preparing the answer service" };
+  if (health.generator_ready === false) {
+    const reason = health.generator_readiness_reason === "insufficient_memory"
+      ? "Not enough available memory for AI drafting"
+      : health.generator_readiness_reason === "model_path_missing"
+        ? "AI drafting is not configured"
+        : "AI drafting is unavailable";
+    return { title: "AI drafting unavailable", detail: reason };
+  }
+  if (health.generator_mode === "evidence_only") {
+    return { title: "Cited evidence", detail: "AI drafting is off" };
+  }
+  if (health.generator_mode === "mock") {
+    return { title: "Test response", detail: "Synthetic generator is active" };
+  }
+  return { title: "AI-assisted draft", detail: "Grounded in retrieved evidence" };
+}
+
 export default function App() {
   const [health, setHealth] = useState(null);
   const [documents, setDocuments] = useState([]);
@@ -126,16 +151,26 @@ export default function App() {
   );
 
   const selected = documents.find((document) => document.doc_id === docId);
+  const replies = replyStatus(health);
 
   return (
     <div className="app">
       <header>
         <h1>Cashless Pre-authorisation Clause Assist</h1>
         <div className="status">
-          <span>Profile: {health?.active_profile || "loading"}</span>
-          <span>Answer mode: {health?.generator_mode || "loading"}{health?.generator_configured === false ? " (not configured)" : ""}</span>
-          {health?.generator_ready === false && <span className="warning">Generator not ready: {health.generator_readiness_reason}</span>}
-          <span className={health?.status === "ok" ? "healthy" : "warning"}>Health: {health?.status || "loading"}</span>
+          <div className="status-card">
+            <span className="status-label">Runs</span>
+            <strong>{runtimeLabel(health?.active_profile)}</strong>
+          </div>
+          <div className={`status-card ${health?.generator_ready === false ? "attention" : ""}`}>
+            <span className="status-label">Answers</span>
+            <strong>{replies.title}</strong>
+            <span className="status-detail">{replies.detail}</span>
+          </div>
+          <div className={`status-card ${health?.status !== "ok" ? "attention" : "healthy"}`}>
+            <span className="status-label">App</span>
+            <strong>{health?.status === "ok" ? "Ready" : "Checking"}</strong>
+          </div>
         </div>
       </header>
 
