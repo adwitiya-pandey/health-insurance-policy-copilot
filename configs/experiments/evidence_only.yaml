@@ -1,0 +1,11 @@
+name: evidence_only
+parser: {type: pdfplumber_default}
+chunker: {type: hybrid}
+embedder: {type: BAAI/bge-small-en-v1.5, model_id: BAAI/bge-small-en-v1.5, dimension: 384}
+lexical_index: {type: qdrant_bm25}
+vector_index: {type: qdrant_hnsw}
+retrieval: {type: hybrid_rrf}
+reranker: {type: none}
+augmenter: {type: policy_first}
+generator: {type: evidence_only}
+runtime_profile: local_cpu

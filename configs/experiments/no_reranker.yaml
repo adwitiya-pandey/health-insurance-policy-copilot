@@ -1,0 +1,11 @@
+name: no_reranker
+parser: {type: pypdf}
+chunker: {type: clause_boundary}
+embedder: {type: BAAI/bge-small-en-v1.5, model_id: BAAI/bge-small-en-v1.5, dimension: 384}
+lexical_index: {type: rank_bm25_okapi}
+vector_index: {type: numpy_exact}
+retrieval: {type: hybrid_weighted, dense_top_k: 30, sparse_top_k: 30, dense_weight: 0.5, sparse_weight: 0.5, final_top_k: 10}
+reranker: {type: none}
+augmenter: {type: score_order}
+generator: {type: mock}
+runtime_profile: local_cpu

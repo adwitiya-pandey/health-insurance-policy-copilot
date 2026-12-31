@@ -1,0 +1,1 @@
+{"case_id":"case-001","doc_id":"policy:synthetic-audited-001","question":"What are the pre-authorisation conditions?","relevant_chunk_ids":["synthetic:policy:P1"],"relevant_clause_ids":["3.1"],"relevant_pages":[12],"candidate_chunk_id":"synthetic:policy:P1","expected_behaviour":"evidence_only"}
