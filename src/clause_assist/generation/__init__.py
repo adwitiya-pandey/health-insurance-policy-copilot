@@ -1,0 +1,1 @@
+"""Local generator adapters."""

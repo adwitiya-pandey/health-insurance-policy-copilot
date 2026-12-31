@@ -1,0 +1,185 @@
+{
+  "profile": "local_cpu",
+  "stage": "bootstrap",
+  "generated_at": "2026-12-31T17:57:21.308268+00:00",
+  "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "branch": "feat/vs1-corpus-foundation",
+  "corpus_root": "D:\\projects\\health-insurance-copilot\\data\\raw",
+  "checks": [
+    {
+      "check_id": "git_feature_branch",
+      "status": "pass",
+      "expected": "not main",
+      "observed": "feat/vs1-corpus-foundation",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_pythonutf8",
+      "status": "pass",
+      "expected": "1",
+      "observed": "1",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_git_pager",
+      "status": "pass",
+      "expected": "cat",
+      "observed": "cat",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_hf_hub_offline",
+      "status": "pass",
+      "expected": "1",
+      "observed": "1",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_transformers_offline",
+      "status": "pass",
+      "expected": "1",
+      "observed": "1",
+      "blocking": true
+    },
+    {
+      "check_id": "utf8_smoke",
+      "status": "pass",
+      "expected": "round trip",
+      "observed": "₹ ✓ √ देवनागरी",
+      "blocking": true
+    },
+    {
+      "check_id": "sqlite_fts5",
+      "status": "pass",
+      "expected": "create and query FTS5",
+      "observed": [
+        "clause evidence"
+      ],
+      "blocking": true
+    },
+    {
+      "check_id": "corpus_pdf_split",
+      "status": "pass",
+      "expected": {
+        "hdfc_ergo": 92,
+        "irdai": 6,
+        "total": 98
+      },
+      "observed": {
+        "hdfc_ergo": 92,
+        "irdai": 6,
+        "total": 98
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "corpus_count_delta_from_frozen_baseline",
+      "status": "advisory",
+      "expected": "original baseline 83; launch override 98",
+      "observed": "98 expected by Run 1 override; requirements.md remains unchanged",
+      "blocking": false
+    },
+    {
+      "check_id": "skill_frontmatter",
+      "status": "pass",
+      "expected": "both skill files with YAML frontmatter",
+      "observed": [
+        ".agents\\skills\\code-review\\SKILL.md",
+        ".agents\\skills\\evaluation\\SKILL.md"
+      ],
+      "blocking": true
+    },
+    {
+      "check_id": "uv_lock_present",
+      "status": "pass",
+      "expected": "uv.lock exists",
+      "observed": true,
+      "blocking": true
+    },
+    {
+      "check_id": "uv_lock_consistency",
+      "status": "pass",
+      "expected": "uv lock --check --offline exits 0",
+      "observed": {
+        "returncode": 0,
+        "output": "Resolved 25 packages in 3ms\n"
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "profile_configs",
+      "status": "pass",
+      "expected": "valid base and profile YAML",
+      "observed": [
+        "configs\\base.yaml",
+        "configs\\local_cpu.yaml"
+      ],
+      "blocking": true
+    },
+    {
+      "check_id": "platform",
+      "status": "pass",
+      "expected": "native Windows",
+      "observed": {
+        "platform": "Windows-10-10.0.19045-SP0",
+        "windows_version": "10.0.19045"
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "python",
+      "status": "pass",
+      "expected": "supported Python",
+      "observed": {
+        "version": "3.12.14",
+        "executable": "D:\\projects\\health-insurance-copilot\\.venv\\Scripts\\python.exe"
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "memory",
+      "status": "pass",
+      "expected": "host memory recorded",
+      "observed": {
+        "total_bytes": 8500912128,
+        "available_bytes": 574365696
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "cpu",
+      "status": "pass",
+      "expected": "physical and logical core count",
+      "observed": {
+        "physical": 4,
+        "logical": 8
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "disk_space",
+      "status": "pass",
+      "expected": "free disk space recorded",
+      "observed": {
+        "total_bytes": 241171427328,
+        "free_bytes": 151021412352
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "avx2",
+      "status": "advisory",
+      "expected": "detected without adding dependency or unknown",
+      "observed": "not probed; no supported built-in Windows API in this script",
+      "blocking": false
+    },
+    {
+      "check_id": "ide_hosted_agent_cli",
+      "status": "advisory",
+      "expected": "inspect only if explicitly configured",
+      "observed": "No CLAUSE_ASSIST_AGENT_CLI configured; IDE-hosted agent",
+      "blocking": false
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,322 @@
+{
+  "inventory_date": "2027-01-01",
+  "phase": "G0-01 and G0-02 only",
+  "coding_started": false,
+  "downloads_or_installs_performed": false,
+  "servers_started": false,
+  "models_loaded": false,
+  "git": {
+    "version": "2.56.1.windows.2",
+    "branch": "feat/vs1-corpus-foundation",
+    "branch_is_main": false,
+    "separate_feature_branch_already_exists": true,
+    "working_tree": "dirty before this inventory; existing changes preserved; only G0 status rows in tasks.md were updated",
+    "existing_modified_files": [
+      "AGENTS.md",
+      "PREFLIGHT_CHECKLIST.md",
+      "decision_log.md",
+      "design.md",
+      "tasks.md"
+    ],
+    "existing_untracked_files": [
+      "DOWNLOAD_CONFIRMATION_GATE.md",
+      "prompts/coding_agent_d01_d11.md"
+    ]
+  },
+  "machine": {
+    "os": {
+      "name": "Microsoft Windows 10 Home",
+      "version": "10.0.19045",
+      "build": "19045",
+      "architecture": "64-bit"
+    },
+    "cpu": {
+      "model": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+      "physical_cores": 4,
+      "logical_processors": 8
+    },
+    "memory_gib": {
+      "total": 7.92,
+      "available_at_inventory": 1.36
+    },
+    "drives": [
+      {
+        "drive": "C:",
+        "size_gib": 240.57,
+        "free_gib": 125.15,
+        "role": "Windows and default user cache location"
+      },
+      {
+        "drive": "D:",
+        "size_gib": 224.61,
+        "free_gib": 140.65,
+        "role": "repository drive and proposed model drive"
+      }
+    ],
+    "proposed_model_location": "D:\\models (does not currently exist)",
+    "dedicated_model_drive": false
+  },
+  "tooling": {
+    "python_default": {
+      "path": "C:\\Users\\subha\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+      "version": "3.15.2",
+      "project_compatibility": "outside pyproject.toml range >=3.12,<3.14"
+    },
+    "python_project_venv": {
+      "path": "D:\\projects\\health-insurance-copilot\\.venv\\Scripts\\python.exe",
+      "version": "3.12.14",
+      "project_compatibility": "inside pyproject.toml range >=3.12,<3.14"
+    },
+    "other_python_runtimes": [
+      "3.14",
+      "3.12.14",
+      "3.13.15"
+    ],
+    "uv": {
+      "path": "C:\\Users\\subha\\.local\\bin\\uv.exe",
+      "version": "0.13.11"
+    },
+    "pip": {
+      "path": "C:\\Users\\subha\\AppData\\Local\\Python\\bin\\pip.exe",
+      "version": "26.3.1"
+    },
+    "node": {
+      "status": "missing",
+      "version": null
+    },
+    "npm": {
+      "status": "missing",
+      "version": null
+    },
+    "react_vite_repo_or_global_cache": {
+      "status": "missing",
+      "evidence": "No package.json or node_modules found in the repository; Node/npm and npm cache are absent; no global Node installation was found."
+    },
+    "qdrant": {
+      "executable": "not found in PATH or searched roots (D:\\, C:\\Users\\subha, C:\\Program Files, C:\\Program Files (x86))",
+      "running_process": false,
+      "docker": "unavailable",
+      "qdrant_client_import": "missing"
+    },
+    "llama_cpp": {
+      "llama_cli_or_server": "not found in PATH or searched roots (D:\\, C:\\Users\\subha, C:\\Program Files, C:\\Program Files (x86))",
+      "help_or_version": "not available; no executable found",
+      "generation_smoke": "not run"
+    }
+  },
+  "python_packages_project_venv": {
+    "fastapi": "missing",
+    "uvicorn": "missing",
+    "pydantic": "installed; 2.14.4",
+    "qdrant-client": "missing",
+    "fastembed": "missing",
+    "sentence-transformers": "missing",
+    "transformers": "missing",
+    "torch": "missing",
+    "torchvision": "missing",
+    "qwen-vl-utils": "missing",
+    "Pillow": "installed; 13.0.0",
+    "pypdfium2": "installed; 4.30.0",
+    "pypdf": "installed; 6.21.4",
+    "pdfplumber": "installed; 0.11.9",
+    "psutil": "installed; 7.2.2"
+  },
+  "qdrant": {
+    "binary_path": null,
+    "service_running": false,
+    "docker_available": false,
+    "python_package": "not importable in project venv",
+    "ports": {
+      "6333": "available",
+      "6334": "available"
+    }
+  },
+  "generator": {
+    "owner_reported_filename": "Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+    "located_path": "C:\\ai\\models\\Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+    "status": "owner supplied path after initial search; file size and SHA-256 verified",
+    "size_bytes": 2707514784,
+    "sha256": "E0949E3BB57F790A992B05294C234FA6FC32C74AC139DD5C63E745B4F251EE93",
+    "llama_cpp_cli": {
+      "path": "C:\\ai\\llama\\llama-cli.exe",
+      "version": "1.1.1-dev (build 12977, commit 1579b0254)",
+      "size_bytes": 9728,
+      "sha256": "FB47A9511AB159D0C930F4B293B602D15682B325FE8A70FF066F23051B0D42C6",
+      "help_flags": "required thread, context, reasoning-off, JSON schema/grammar, and prediction flags identified"
+    },
+    "generation_smoke": "deferred by owner to Colab full-pipeline smoke",
+    "download_requested": false
+  },
+  "hugging_face_cache": {
+    "default_cache_path": "C:\\Users\\subha\\.cache\\huggingface\\hub",
+    "default_cache_path_exists": false,
+    "HF_HOME": "unset",
+    "model_repositories": {
+      "infly/Infinity-Parser3-Preview": {
+        "status": "not found",
+        "cached_paths": [],
+        "size_bytes": null,
+        "revision": null
+      },
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "status": "not found",
+        "cached_paths": [],
+        "size_bytes": null,
+        "revision": null
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "status": "not found",
+        "cached_paths": [],
+        "size_bytes": null,
+        "revision": null
+      },
+      "Qdrant/bm25": {
+        "status": "not found",
+        "cached_paths": [],
+        "size_bytes": null,
+        "revision": null
+      }
+    },
+    "search_scope": [
+      "default Hugging Face cache path",
+      "D: drive",
+      "C:\\Users\\subha"
+    ]
+  },
+  "corpus": {
+    "repository_root": "D:\\projects\\health-insurance-copilot",
+    "folders": [
+      {
+        "kind": "HDFC ERGO",
+        "path": "D:\\projects\\health-insurance-copilot\\data\\raw\\hdfc-ergo",
+        "pdf_count": 92,
+        "total_bytes": 50912717,
+        "total_mib": 48.55
+      },
+      {
+        "kind": "IRDAI",
+        "path": "D:\\projects\\health-insurance-copilot\\data\\raw\\irdai",
+        "pdf_count": 6,
+        "total_bytes": 11568799,
+        "total_mib": 11.03
+      }
+    ],
+    "total_pdf_count": 98,
+    "total_bytes": 62481516,
+    "total_mib": 59.59,
+    "expected_handover_count": {
+      "hdfc_ergo": 77,
+      "irdai": 6,
+      "total": 83
+    },
+    "observed_discrepancy": "Repository has 15 more HDFC ERGO PDFs than the expected 77 (92 observed). The 6 IRDAI count matches. No identity or eligibility decision was made during inventory."
+  },
+  "ports": {
+    "8000": "available",
+    "5173": "available",
+    "6333": "available",
+    "6334": "available"
+  },
+  "search_and_safety_notes": [
+    "Only read-only inventory commands were run.",
+    "No package installation, model download, API request, server launch, or model load was performed.",
+    "The existing non-main feature branch was retained; no branch switch or creation was performed.",
+    "Existing owner changes were preserved; only the G0-01 and G0-02 status rows in tasks.md were updated."
+  ],
+  "post_download_recheck": {
+    "date": "2027-01-01",
+    "owner_confirmation_received": "DOWNLOADS COMPLETE",
+    "python_project_venv": {
+      "version": "3.12.14",
+      "imports": {
+        "fastapi": "0.170.9",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "qdrant-client": "1.21.0",
+        "fastembed": "0.10.1",
+        "sentence-transformers": "6.3.0",
+        "transformers": "5.27.1",
+        "torch": "2.16.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "qwen-vl-utils": "0.0.14",
+        "Pillow": "13.0.0",
+        "pypdfium2": "4.30.0",
+        "pypdf": "6.21.4",
+        "pdfplumber": "0.11.9",
+        "psutil": "7.2.2"
+      },
+      "status": "all requested imports passed"
+    },
+    "frontend": {
+      "node": "v24.24.0",
+      "npm": "11.21.3",
+      "react": "19.3.1",
+      "react_dom": "19.3.1",
+      "vite": "8.4.6",
+      "vite_react_plugin": "6.4.0",
+      "status": "local repository packages verified with npm ls and vite --version"
+    },
+    "qdrant": {
+      "path": "D:\\tools\\qdrant\\qdrant.exe",
+      "version": "1.21.0",
+      "status": "health and API configuration smoke passed",
+      "test": "temporary server; dense HNSW 1024 cosine; sparse IDF; five required keyword payload indexes; point upsert/count/delete",
+      "process_stopped": true,
+      "test_collection_deleted": true,
+      "test_data_removed": true,
+      "note": "The first test fixture used an invalid string point ID; the corrected UUID fixture passed."
+    },
+    "fastembed_bm25": {
+      "status": "offline smoke passed",
+      "model": "Qdrant/bm25",
+      "revision": "22b8d2af71a76161e18dd432d2cee0eefa66e412",
+      "result": "synthetic query emitted 6 sparse indices and 6 values",
+      "network_or_download": "HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, local_files_only=True"
+    },
+    "model_checkpoints": {
+      "infly/Infinity-Parser3-Preview": {
+        "path": "D:\\models\\huggingface\\Infinity-Parser3-Preview",
+        "revision": "099312c6fe487223f707313659643d1e90450c25",
+        "weight_file": "model.safetensors",
+        "weight_bytes": 4426558832,
+        "weight_sha256_from_local_huggingface_manifest": "5264243c5ba7d5e74e624d3273c62666c7ec8b4ddebf902b5da9029a385a6c79",
+        "config_and_processor_files_present": true,
+        "model_load_or_page_parse_smoke": "not applicable after owner-approved D02 switch to pdfplumber; cached checkpoint not loaded"
+      },
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "path": "D:\\models\\huggingface\\Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "weight_file": "model.safetensors",
+        "weight_bytes": 1191586416,
+        "weight_sha256_from_local_huggingface_manifest": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "config_hidden_size": 1024,
+        "model_load_or_embedding_smoke": "deferred by owner to Colab full-pipeline smoke"
+      },
+      "BAAI/bge-reranker-v2-m3": {
+        "path": "D:\\models\\huggingface\\bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "weight_file": "model.safetensors",
+        "weight_bytes": 2271071852,
+        "weight_sha256_from_local_huggingface_manifest": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+        "model_load_or_score_smoke": "deferred by owner to Colab full-pipeline smoke"
+      }
+    },
+    "generator": {
+      "required_gguf": "Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+      "gguf_path": null,
+      "gguf_size_bytes": null,
+      "gguf_sha256": null,
+      "llama_cli_path": null,
+      "status": "blocking failure: exact GGUF and llama-cli.exe not found in D:\\, C:\\Users\\subha, C:\\Program Files, or C:\\Program Files (x86)",
+      "generation_smoke": "not run"
+    },
+    "hardware_at_model_check": {
+      "total_ram_gib": 7.92,
+      "available_ram_gib": 2.49,
+      "status": "parser checkpoint no longer used under owner-approved D02; embedder, reranker, and generator runtime smokes deferred to Colab"
+    },
+    "overall_gate": "blocked",
+    "coding_started": false,
+    "next_action": "Proceed with code using pdfplumber under owner-approved D02; G1 remains blocked until embedder, reranker, and generator smokes pass in Colab."
+  }
+}

@@ -1,5 +1,31 @@
 # Design: Cashless Pre-authorisation Clause Assist
 
+## D01-D11 owner lock and 1 January 2027 D02 amendment
+
+This section supersedes conflicting provisional text below for D01-D11 only. D02 keeps pdfplumber as the default parser and, per the owner's later request, permits explicit selection of Infinity-Parser3-Preview. D12-D17 are explicitly deferred by the owner and must not be treated as decided in this run.
+
+| ID | Locked choice | Implementation meaning |
+| --- | --- | --- |
+| D01 | B, stratified random subset | Stratified random 20 eligible retail-health HDFC ERGO policy wordings plus all 6 IRDAI documents for tonight's slice. Eligibility uses filename and manifest hints only to exclude obvious group, rider-only, claim-form, and non-health files. Identity remains provisional until audit; UI labels must say provisional. Remaining documents stay quarantined from this slice. |
+| D02 | pdfplumber default; explicit Infinity option | `parser.type` or `--parser-type` selects pdfplumber or Infinity Parser3; pdfplumber remains the default. Infinity renders one PDF page at a time and records raw output, layout elements, normalized boxes, reading order, model revision, and prompt version. Both paths use the pypdf key-token cross-check; defects and pages without a usable text-layer cross-check remain quarantined. No automatic parser fallback. |
+| D03 | A, hybrid chunking | Clause plus exception bundle, table-aware rule chunks, definitions and footnotes attached where governing, oversize split only at sub-clause boundaries with parent bundle ID retained. |
+| D04 | Qdrant lexical search | Qdrant sparse BM25 vectors generated with FastEmbed `Qdrant/bm25`, sparse config uses IDF modifier. SQLite FTS5 is removed from the locked retrieval path. |
+| D05 | Qdrant plus HNSW | Qdrant server mode, not local exact mode, with dense HNSW index, cosine distance, payload indexes created before ingest for `doc_id`, `source_type`, `document_role`, `variant_applicability`, and `audit_status`. Separate collections for policy chunks and IRDAI chunks. |
+| D06 | D, `Qwen/Qwen3-Embedding-0.6B` | 1024-dimensional dense embeddings, 32K model context, query instruction recorded in config, document text embedded without query instruction unless model card verification proves otherwise. |
+| D07 | D, large reranker resolved as `BAAI/bge-reranker-v2-m3` | D bundled two large rerankers. This pack resolves it to BGE-reranker-v2-m3 because it is a standard cross-encoder. The download-confirmation gate must surface this exact model; owner may swap to Qwen3-Reranker-0.6B before confirming downloads. No reranker download before that confirmation. |
+| D08 | A, hybrid RRF with hard filter | Dense HNSW plus sparse BM25 prefetches fused with RRF inside Qdrant, hard payload filter to selected `doc_id` for policy pool, separate IRDAI collection and pool, then reranking per pool. |
+| D09 | `Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf` already downloaded | Generator runs locally through llama.cpp. Coding agent must locate the exact file, record size and SHA-256, verify `llama-cli` help flags, and smoke it only after download-confirmation gate. No generator download. |
+| D10 | React.js | React frontend. Vite is the assumed build tool and must be confirmed at the download gate if Node or Vite is missing. |
+| D11 | FastAPI | FastAPI backend serves the built React app same-origin for demo, API under `/api`, SQLite-backed ephemeral sessions unless existing SessionStore contract proves a safer equivalent. Vite dev server is development-only. |
+
+### Frozen-requirement amendments created by D01-D11
+- Corpus count in the handover artifacts is 77 HDFC ERGO PDFs plus 6 IRDAI PDFs. Any earlier 92 plus 6 count is superseded unless inventory proves otherwise.
+- D01 creates a scoped provisional-identity override for tonight's 20 plus 6 slice only. It does not declare the corpus audited and does not unquarantine the remaining documents.
+- D02 owner amendment: pdfplumber remains the default and Infinity-Parser3-Preview is available only through an explicit parser selector. The Infinity path is model-derived and preserves page-level raw output/layout metadata; it is not automatically verbatim. Pages without a usable pypdf text-layer cross-check, extraction failures, and key-token mismatches are quarantined.
+- D04 and D05 replace SQLite FTS5 and exact NumPy vector search in the locked path with Qdrant sparse BM25 plus dense HNSW.
+- D10 and D11 replace the NiceGUI provisional UI and React rejection. React plus FastAPI is now locked.
+- D12 evaluation framework, D13 clause_position enum, D14 routing materiality, D15 IRDAI authority tags, D16 download policy beyond this run's confirmation gate, and D17 logging policy remain deferred. Existing provisional text may be used only as interface context, not as owner-locked scope.
+
 Status: Frozen, Sections 1 to 12 locked.
 Requirements baseline: `requirements.md` v1.1.
 Demo milestone: 7 January 2027 interview.
@@ -25,16 +51,16 @@ Corpus starts with 77 HDFC ERGO policy PDFs and 6 IRDAI PDFs. Every document rec
 
 Duplicate files, revised wordings, and same-UIN versions remain separate until audit resolves identity. Unresolved duplicates, non-health products, and group policies are quarantined from the retail cashless dropdown. Standalone riders and insurer addenda link to target base policies. The scanned IRDAI Protection of Policyholders' Interests Regulations, 2017 file is quarantined unless audit proves a usable digital text layer.
 
-Extraction uses column-aware reading order, margin and header stripping, text-hygiene normalisation, boilerplate exclusion, cross-page stitching, table continuation, symbol normalisation, and definition-table parsing. Scanned pages, image-only tables, column scrambling, and extraction defects are flagged. Phase 1 does not silently OCR into the corpus.
+Extraction defaults to pdfplumber page-by-page text and table extraction, preserving source page numbers, text, word/character bounding boxes, and table structure. An explicit `parser.type: infinity` selection (or CLI `--parser-type infinity`) renders one page at a time for Infinity-Parser3-Preview and records model-derived layout, raw output, normalized bounding boxes, reading order, model revision, and prompt version. pypdf independently cross-checks clause IDs and numeric/date tokens for either path. Pages without a usable text-layer cross-check, extraction errors, and token mismatches are flagged or quarantined.
 
-ADR-02 compares pdfplumber thin-border baseline, pdfplumber default, pypdf, and pypdfium2 locally on an 18 to 24 page torture set. Heavy loader installs are deferred unless local candidates fail gates.
+D02 keeps pdfplumber as the default parser. Infinity is an explicit alternate, never an automatic fallback; its extraction is model-derived and its revision/prompt are recorded. Both parser paths use the same fail-closed page cross-check before chunks can be indexed. Complex tables, multi-column reading order, headers, and footnotes may be imperfect and require review; pypdf is a cross-check only, never a fallback extraction path.
 
 ## 4. Chunking and index
 Chunks follow governing rules. Clause, condition, exception, and footnote stay together where they form one rule. Every chunk carries `chunk_id`, `doc_id`, source type, document role, line-of-business applicability, product, UIN, wording version, variant applicability, optional cover, policy-type scope, qualified `section_path`, `clause_id`, clause title, chunk type, PDF page range, printed page where audited, explicit clause references, modifies-clause reference, defined terms present, topic tags, standard code, excerpt hash, corpus version, and chunking version.
 
 Regulatory chunks also carry authority tier, mandatory-language flag, effective period, superseded-by link, applicability, and transitional rule where audited.
 
-ADR-03 compares four pure-Python chunking variants: clause-boundary chunks, clause plus exception bundle chunks, section-window chunks with clause metadata, and table-aware rule chunks. Lexical comparison is SQLite FTS5 versus rank_bm25. Index pointers are profile-scoped: `current_local_cpu.json` and `current_colab_t4.json`.
+ADR-03 compares four pure-Python chunking variants: clause-boundary chunks, clause plus exception bundle chunks, section-window chunks with clause metadata, and table-aware rule chunks. D04 locks Qdrant sparse BM25. SQLite FTS5 and rank_bm25 are not in the locked path. Index pointers are profile-scoped: `current_local_cpu.json` and `current_colab_t4.json`.
 
 ## 5. Retrieval and context packing
 Policy retrieval hard-filters to the selected `doc_id`. No other policy wording may enter policy evidence or packed context. Variant and optional-cover selections expand retrieval to linked modifier clauses and boost applicable evidence without excluding base clauses. Diagnosis, dates, sum insured, hospital, amount, and similar facts support query expansion, conditional checks, and arithmetic. They are not hard chunk filters. Topic tags and standard codes are soft signals only.
@@ -70,7 +96,7 @@ Policy-silence wording is: No governing clause was retrieved from the selected w
 ADR-05 selects generator and runtime. Permissive licence gate eliminates Llama and Gemma class models at desk-check. Local path prefers native Windows `llama-cli.exe` subprocess. Reasoning off is mandatory for Qwen thinking models and must be verified from installed help.
 
 ## 8. UI console and interaction
-ADR-06 baseline is NiceGUI provisional with Streamlit fallback, decided by a 60-minute hard-gate spike. Hard gates are zero external network requests offline, live Colab interaction over port serving, identity modal cancel revert, grouped clarification, progress timer, cancel acknowledgement within 2 seconds, superseded banner, audit-note copy fallback, debug drawer, keyboard access, and usable layout at 1366 x 768 and 200 percent zoom.
+D10 locks React.js and D11 locks FastAPI. NiceGUI and Streamlit are no longer the locked UI path. Hard gates are zero external network requests offline, live Colab interaction over port serving, identity modal cancel revert, grouped clarification, progress timer, cancel acknowledgement within 2 seconds, superseded banner, audit-note copy fallback, debug drawer, keyboard access, and usable layout at 1366 x 768 and 200 percent zoom.
 
 First screen is the working console. Header shows identity, mode, profile, corpus version, session time, reset actions, synthetic notice, and debug toggle where config allows. Left panel holds identity, modifiers, claim fields, chat-fact chips, and activation checklist. Main panel holds conversation, answer cards, clarification cards, evidence, follow-up chips, progress, and sticky input.
 

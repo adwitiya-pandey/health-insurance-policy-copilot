@@ -1,0 +1,243 @@
+{
+  "date": "2027-01-01",
+  "phase": "post-download verification and pipeline build",
+  "owner_confirmation": "DOWNLOADS COMPLETE",
+  "overall_status": "blocked",
+  "coding_started": true,
+  "downloads_performed_by_agent": false,
+  "network_model_requests": false,
+  "environment": {
+    "git_branch": "feat/vs1-corpus-foundation",
+    "implementation_branch": "feat/d01-d11-pipeline-20270101",
+    "project_python": {
+      "path": "D:\\projects\\health-insurance-copilot\\.venv\\Scripts\\python.exe",
+      "version": "3.12.14",
+      "status": "pass"
+    },
+    "hardware": {
+      "total_ram_gib": 7.92,
+      "available_ram_gib_at_model_check": 2.49,
+      "free_disk_c_gib": 125.15,
+      "free_disk_d_gib": 140.65
+    }
+  },
+  "frontend": {
+    "status": "pass",
+    "node": {
+      "version": "24.24.0",
+      "path": "C:\\Program Files\\nodejs\\node.exe"
+    },
+    "npm": {
+      "version": "11.21.3",
+      "path": "C:\\Program Files\\nodejs\\npm.ps1"
+    },
+    "packages": {
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "vite": "8.4.6",
+      "@vitejs/plugin-react": "6.4.0"
+    },
+    "verification": [
+      "npm ls react react-dom vite @vitejs/plugin-react --depth=0",
+      "node_modules/.bin/vite.cmd --version"
+    ]
+  },
+  "python_imports": {
+    "status": "pass",
+    "packages": {
+      "fastapi": "0.170.9",
+      "uvicorn": "0.58.0",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.21.0",
+      "fastembed": "0.10.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.27.1",
+      "torch": "2.16.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "qwen-vl-utils": "0.0.14",
+      "Pillow": "13.0.0",
+      "pypdfium2": "4.30.0",
+      "pypdf": "6.21.4",
+      "pdfplumber": "0.11.9",
+      "psutil": "7.2.2"
+    },
+    "verification": "Import check completed using the project Python 3.12.14 virtual environment."
+  },
+  "qdrant_server": {
+    "status": "pass",
+    "binary": "D:\\tools\\qdrant\\qdrant.exe",
+    "version": "1.21.0",
+    "health_endpoint": "http://127.0.0.1:6333/healthz",
+    "health_check": "pass",
+    "collection_smoke": {
+      "dense_vector": {
+        "dimension": 1024,
+        "distance": "cosine",
+        "index": "HNSW",
+        "status": "pass"
+      },
+      "sparse_vector": {
+        "modifier": "IDF",
+        "status": "pass"
+      },
+      "payload_indexes": {
+        "fields": [
+          "doc_id",
+          "source_type",
+          "document_role",
+          "variant_applicability",
+          "audit_status"
+        ],
+        "status": "pass"
+      },
+      "point_upsert_count_delete": "pass"
+    },
+    "test_process_stopped": true,
+    "test_collection_deleted": true,
+    "temporary_test_data_removed": true,
+    "test_harness_note": "An initial attempt used a non-UUID string point ID, which Qdrant correctly rejected. The corrected test used a UUID and passed.",
+    "pipeline_adapter_smoke": {
+      "status": "pass",
+      "temporary_server_stopped": true,
+      "temporary_data_removed": true,
+      "synthetic_chunks_indexed": 4,
+      "selected_policy_hits": 1,
+      "regulatory_hits": 1,
+      "citation_aliases": ["P1", "R1"],
+      "generator_calls": 1,
+      "config": "separate policy/regulatory collections; dense 1024 cosine HNSW m=16 ef_construct=100; sparse IDF; required payload indexes"
+    }
+  },
+  "fastembed_bm25": {
+    "status": "pass",
+    "model": "Qdrant/bm25",
+    "revision": "22b8d2af71a76161e18dd432d2cee0eefa66e412",
+    "model_cache_path": "D:\\models\\fastembed\\models--Qdrant--bm25\\snapshots\\22b8d2af71a76161e18dd432d2cee0eefa66e412",
+    "verification": "Offline synthetic query returned 6 sparse indices and 6 associated values; the new adapter returned 4 sparse indices.",
+    "adapter_smoke": {
+      "status": "pass",
+      "query_sparse_indices": 4,
+      "query_sparse_values": 4,
+      "offline_mode": true
+    },
+    "offline_mode": true
+  },
+  "model_checkpoints": {
+    "infly/Infinity-Parser3-Preview": {
+      "status": "cached; optional explicit parser backend; not loaded",
+      "path": "D:\\models\\huggingface\\Infinity-Parser3-Preview",
+      "revision": "099312c6fe487223f707313659643d1e90450c25",
+      "main_weight_file": "model.safetensors",
+      "main_weight_size_bytes": 4426558832,
+      "main_weight_sha256_from_local_manifest": "5264243c5ba7d5e74e624d3273c62666c7ec8b4ddebf902b5da9029a385a6c79",
+      "config_and_processor_files_present": true,
+      "runtime_test": "synthetic parser adapter tests pass; actual model load was blocked by the local memory guard and remains unverified"
+    },
+    "Qwen/Qwen3-Embedding-0.6B": {
+      "status": "checkpoint files present; runtime smoke not run",
+      "path": "D:\\models\\huggingface\\Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "main_weight_file": "model.safetensors",
+      "main_weight_size_bytes": 1191586416,
+      "main_weight_sha256_from_local_manifest": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "configured_hidden_size": 1024,
+      "runtime_test": "deferred by owner to the Colab full-pipeline smoke"
+    },
+    "BAAI/bge-reranker-v2-m3": {
+      "status": "checkpoint files present; runtime smoke not run",
+      "path": "D:\\models\\huggingface\\bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "main_weight_file": "model.safetensors",
+      "main_weight_size_bytes": 2271071852,
+      "main_weight_sha256_from_local_manifest": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "runtime_test": "deferred by owner to the Colab full-pipeline smoke"
+    }
+  },
+  "generator": {
+    "status": "files, hashes, version, and help flags pass; generation smoke not run",
+    "required_gguf": "Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+    "gguf_path": "C:\\ai\\models\\Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+    "gguf_size_bytes": 2707514784,
+    "gguf_sha256": "E0949E3BB57F790A992B05294C234FA6FC32C74AC139DD5C63E745B4F251EE93",
+    "llama_cli_path": "C:\\ai\\llama\\llama-cli.exe",
+    "llama_cli_size_bytes": 9728,
+    "llama_cli_sha256": "FB47A9511AB159D0C930F4B293B602D15682B325FE8A70FF066F23051B0D42C6",
+    "version_output": "1.1.1-dev (build 12977, commit 1579b0254), Windows x86_64",
+    "help_flags_verified": [
+      "--threads",
+      "--ctx-size",
+      "--predict / --n-predict",
+      "--json-schema-file",
+      "--grammar-file",
+      "--reasoning [on|off|auto]",
+      "--no-display-prompt"
+    ],
+    "generation_smoke": "not run because current RAM headroom is insufficient for safe model loading",
+    "adapter_test": "pass: mocked subprocess verified one invocation, closed stdin, prompt file, and generated JSON schema; this is not a real GGUF generation smoke"
+  },
+  "pipeline_code_smoke": {
+    "status": "synthetic pipeline path pass; model-backed end-to-end remains blocked",
+    "pdf_loader": "synthetic blank-page fixture recorded no_text_layer and was quarantined; no real corpus PDF was ingested",
+    "chunking": "clause/exception and table-aware candidate tests passed; oversize split retained the parent bundle ID",
+    "qdrant": "temporary Qdrant server smoke passed with synthetic selected-policy isolation and separate IRDAI retrieval",
+    "retrieval_and_augmentation": "synthetic RRF result pools passed through pool-specific stub reranking and context packing",
+    "generator": "stubbed end-to-end generator invoked once; actual llama.cpp generation was not run",
+    "identity_gate": "pending/quarantined documents remain non-retrievable and answering is disabled",
+    "slice_manifest": {
+      "path": "reports/preflight/d01-provisional-slice.json",
+      "seed": 20270101,
+      "eligible_policy_count": 59,
+      "selected_policy_count": 20,
+      "selected_regulatory_count": 6,
+      "all_provisional_and_quarantined": true
+    },
+    "full_suite": "74 tests passed",
+    "cli_smoke": "run_pipeline.py --help and build_corpus.py --help passed",
+    "pylance": "No error diagnostics in changed pipeline files; modified chunker signature compatibility check passed for 7 call sites.",
+    "diff_check": "git diff --check passed; Git reported only existing line-ending normalization warnings."
+  },
+  "parser_switch": {
+    "default": "pdfplumber",
+    "options": ["pdfplumber", "infinity"],
+    "selection": "parser.type in config or --parser-type on scripts/run_pipeline.py ingest",
+    "infinity_checkpoint": {
+      "path": "D:\\models\\huggingface\\Infinity-Parser3-Preview",
+      "revision": "099312c6fe487223f707313659643d1e90450c25",
+      "weights_file": "model.safetensors",
+      "weights_size_bytes": 4426558832,
+      "weights_sha256": "5264243c5ba7d5e74e624d3273c62666c7ec8b4ddebf902b5da9029a385a6c79",
+      "license": "Apache-2.0"
+    },
+    "adapter": "Transformers AutoModelForImageTextToText + AutoProcessor, qwen-vl-utils, and pypdfium2; local_files_only=true; no automatic fallback",
+    "synthetic_tests": "Parser config default, layout-array/object decoding, bounds/category validation, PDF page dispatch/provenance, and mocked local-only Transformers invocation pass.",
+    "model_runtime": "not run; local available system RAM was below checkpoint weight size, and the explicit guard stopped before model loading. Model-backed parsing remains unverified for Colab."
+  },
+  "owner_supplied_paths": {
+    "confirmation": "Path and checkpoint metadata supplied by owner, then verified against local filesystem.",
+    "parser_path": "D:\\models\\huggingface\\Infinity-Parser3-Preview",
+    "embedder_path": "D:\\models\\huggingface\\Qwen3-Embedding-0.6B",
+    "reranker_path": "D:\\models\\huggingface\\bge-reranker-v2-m3",
+    "fastembed_cache": "D:\\models\\fastembed",
+    "qdrant_binary": "D:\\tools\\qdrant\\qdrant.exe",
+    "llama_cli": "C:\\ai\\llama\\llama-cli.exe",
+    "generator_gguf": "C:\\ai\\models\\Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf"
+  },
+  "unverified_or_blocking_checks": [
+    {
+      "check": "D09 generator smoke",
+      "status": "not run",
+      "reason": "The exact CLI and GGUF were found and their hashes/version/help flags match owner-provided values, but 2.49 GiB available RAM is less than the 2.52 GiB GGUF file before runtime overhead."
+    },
+    {
+      "check": "D06 embedding smoke",
+      "status": "not run",
+      "reason": "Checkpoint files and configured dimension are present, but runtime load and output dimension are deferred by the owner to the Colab full-pipeline smoke."
+    },
+    {
+      "check": "D07 reranker score smoke",
+      "status": "not run",
+      "reason": "Checkpoint files are present, but runtime load and query-document score are deferred by the owner to the Colab full-pipeline smoke."
+    }
+  ],
+  "next_action": "On Colab, start a Linux Qdrant server, choose pdfplumber or explicitly select Infinity Parser3, run the selected parser plus Qwen embedder, BGE reranker, and exact-GGUF llama.cpp runtime smokes, then ingest the provisional 20+6 slice. Keep answering disabled until policy and IRDAI documents receive owner audit."
+}

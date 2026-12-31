@@ -1,0 +1,343 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "policy",
+        "regulatory"
+      ],
+      "title": "Source Type",
+      "type": "string"
+    },
+    "audit_status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "audited",
+        "rejected"
+      ],
+      "title": "Audit Status",
+      "type": "string"
+    },
+    "quarantined": {
+      "default": true,
+      "title": "Quarantined",
+      "type": "boolean"
+    },
+    "document_role": {
+      "title": "Document Role",
+      "type": "string"
+    },
+    "lob_applicability": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lob Applicability"
+    },
+    "product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Product"
+    },
+    "uin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uin"
+    },
+    "wording_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wording Version"
+    },
+    "variant_applicability": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Variant Applicability",
+      "type": "array"
+    },
+    "optional_cover": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Optional Cover",
+      "type": "array"
+    },
+    "policy_type_scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Policy Type Scope"
+    },
+    "section_path": {
+      "minLength": 1,
+      "title": "Section Path",
+      "type": "string"
+    },
+    "clause_id": {
+      "minLength": 1,
+      "title": "Clause Id",
+      "type": "string"
+    },
+    "parent_bundle_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Bundle Id"
+    },
+    "extraction_method": {
+      "default": "pdfplumber",
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "extraction_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extraction Version"
+    },
+    "clause_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clause Title"
+    },
+    "chunk_type": {
+      "title": "Chunk Type",
+      "type": "string"
+    },
+    "pdf_page_start": {
+      "minimum": 1,
+      "title": "Pdf Page Start",
+      "type": "integer"
+    },
+    "pdf_page_end": {
+      "minimum": 1,
+      "title": "Pdf Page End",
+      "type": "integer"
+    },
+    "printed_page": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Printed Page"
+    },
+    "explicit_clause_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Explicit Clause Refs",
+      "type": "array"
+    },
+    "modifies_clause_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Modifies Clause Ref"
+    },
+    "defined_terms_present": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Defined Terms Present",
+      "type": "array"
+    },
+    "topic_tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Topic Tags",
+      "type": "array"
+    },
+    "standard_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Standard Code"
+    },
+    "excerpt_text": {
+      "minLength": 1,
+      "title": "Excerpt Text",
+      "type": "string"
+    },
+    "excerpt_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Excerpt Hash",
+      "type": "string"
+    },
+    "authority_tier": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Authority Tier"
+    },
+    "mandatory_language": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mandatory Language"
+    },
+    "effective_period": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Period"
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Superseded By"
+    },
+    "applicability": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Applicability"
+    },
+    "transitional_rule": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transitional Rule"
+    },
+    "corpus_version": {
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "chunking_version": {
+      "title": "Chunking Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "doc_id",
+    "source_type",
+    "document_role",
+    "section_path",
+    "clause_id",
+    "chunk_type",
+    "pdf_page_start",
+    "pdf_page_end",
+    "excerpt_text",
+    "excerpt_hash",
+    "corpus_version",
+    "chunking_version"
+  ],
+  "title": "ChunkRecord",
+  "type": "object"
+}

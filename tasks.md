@@ -1,5 +1,32 @@
 # tasks.md: Vertical Slice Tracker
 
+## D01-D11 gated build, 1 January 2027
+
+D12-D17 are deferred. Do not decide or implement them beyond existing interfaces and stubs.
+
+### Owner-approved run amendments, 1 January 2027
+
+- D02 keeps pdfplumber as the default and adds an explicit Infinity-Parser3-Preview option at the owner's request. Neither parser silently falls back to the other; Infinity remains model-derived and subject to the same pypdf cross-check/quarantine gate. `requirements.md` remains unchanged.
+- The owner directed coding before local embedder/reranker/generator runtime smokes and will test the full pipeline in Colab. G1 remains blocked until those runtime smokes pass; code is not reported as end-to-end verified before then.
+- D04 supersedes historical SQLite FTS5/index-pointer references below. The active runtime path is Qdrant sparse BM25 plus dense HNSW.
+- Today's scope excludes the React/FastAPI UI, evaluation, and additional guardrail/refinement work. G2-07 is therefore blocked by scope, not by an implementation failure.
+
+| ID | Task | Status | Evidence | Blocker |
+| --- | --- | --- | --- | --- |
+| G0-01 | Inventory laptop only: OS, CPU, RAM, disk, git, Python, uv, Node, npm, Qdrant, Docker optional, llama.cpp, exact GGUF path, corpus paths and counts, ports, Python packages, Hugging Face cache. No installs, no downloads, no coding, no server launch, no model load. | ready_for_review | `reports/preflight/inventory.json` and `DOWNLOAD_REQUEST.md` | Owner download confirmation |
+| G0-02 | Present download request table: item, why needed, exact source, version or revision to pin, estimated size, licence, install location, verification command, blocking or optional. Stop and ask owner to download or explicitly authorise agent downloads. | ready_for_review | `DOWNLOAD_REQUEST.md` | Owner confirmation |
+| G1-01 | After owner confirms downloads are complete, verify every item is usable: versions, imports, Qdrant health, Node build tool, selected parser, embedding files, reranker files, FastEmbed BM25, llama-cli help, GGUF hash and generation smoke. | blocked | `reports/preflight/verification.json` | Infinity, embedder, reranker, and generator model-backed runtime smokes remain unverified and require Colab |
+| G2-01 | Freeze D01 stratified random 20 plus 6 manifest with seed, eligibility reasons, provisional identity labels, hashes, page counts. | ready_for_review | `reports/preflight/d01-provisional-slice.json` | Owner audit still required before answering |
+| G2-02 | Extract PDF pages with pdfplumber by default or explicit Infinity selection; preserve page/layout provenance, boxes, reading order, table HTML and raw parser metadata; cross-check key tokens with pypdf; quarantine defects. | ready_for_review | `src/clause_assist/pdf_loader.py`, `src/clause_assist/infinity_parser.py`, parser tests | No real corpus extraction or Infinity model load; R16 hygiene and table-continuation behaviors remain cut |
+| G2-03 | Build D03 hybrid chunks with parent bundle IDs and provenance. | ready_for_review | `src/clause_assist/chunking.py`; oversize split tests | Definitions/footnote attachment remains cut |
+| G2-04 | Create Qdrant policy and IRDAI collections, payload indexes before ingest, dense HNSW 1024 cosine, sparse BM25 with IDF modifier, ingest D01 slice. | in_progress | Synthetic Qdrant server smoke; `src/clause_assist/vector_store.py` | D01 documents not ingested; awaiting Colab runtime |
+| G2-05 | Implement hybrid RRF retrieval, hard `doc_id` filter, separate IRDAI pool, BGE-reranker-v2-m3 reranking per pool. | in_progress | Synthetic Qdrant retrieval/pipeline smoke | Qwen embedder and BGE reranker runtime deferred to Colab |
+| G2-06 | Wire local llama.cpp generator with exact GGUF, one invocation, structured draft validation, evidence-only fallback. | in_progress | Generator adapter unit test; `src/clause_assist/generation/local_llama.py` | Exact GGUF generation smoke deferred to Colab |
+| G2-07 | Build React console and FastAPI same-origin serving, `/api` routes, session handling, evidence cards, provisional identity warning. | blocked | Explicitly excluded from today's pipeline-only scope | Owner's current scope excludes UI work |
+| G2-08 | End-to-end smoke on synthetic questions across selected policy plus IRDAI; record latency, memory, failures, cut list. | in_progress | Synthetic Qdrant-backed pipeline smoke; 74 tests passed; [D01-D11 pipeline handoff](reports/runs/d01-d11-pipeline-handoff.md) | Real model-backed Colab smoke and latency/memory measurement remain |
+| HOLD-01 | D12-D17 owner decisions | blocked | Owner reply | Deferred by owner |
+
+
 Status values: `todo`, `in_progress`, `ready_for_review`, `blocked`, `done`.
 Autonomous runs mark gate-passing Must tasks `ready_for_review`. Owner review promotes them to `done`.
 
@@ -17,11 +44,11 @@ Autonomous runs mark gate-passing Must tasks `ready_for_review`. Owner review pr
 | VS1-04 | Extract non-quarantined PDFs with reading order, hygiene, boilerplate exclusion, table handling | R16 | todo | Extraction report |  |
 | VS1-05 | Chunk by governing rule with qualified metadata and deterministic reference fields | R17 | todo | Chunk report |  |
 | VS1-06 | Run ADR-03 chunking and lexical spike | R17, R24 | todo | `reports/spikes/adr-03/` |  |
-| VS1-07 | Build full SQLite FTS5 lexical index for non-quarantined documents | R03, R18 | todo | Index pointer |  |
+| VS1-07 | Build Qdrant sparse BM25 plus dense HNSW indexes for the D01 slice | R03, R18 | todo | Index pointer |  |
 | VS1-08 | Build capped vector smoke index on 5 to 8 flagship PDFs plus in-scope IRDAI, maximum 10 minutes, or log `SKIPPED_NOT_CACHED` | R03, R18 | todo | Index report |  |
 | VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | todo | Run 1 handoff |  |
 
-Run 1 exit gate: manifest covers 83 of 83 documents, quarantine report complete, extraction and chunk reports written, full FTS5 index built, vector smoke completed or explicitly skipped, tests green, checkpoint commit created, handoff written before hard stop.
+Run 1 exit gate (historical): manifest coverage and quarantine report complete, extraction and chunk reports written, Qdrant index built for eligible data, vector smoke completed or explicitly skipped, tests green, checkpoint commit created, handoff written before hard stop. D04 supersedes the earlier FTS5 wording in the original run prompt.
 
 ## Run 2: pure-Python contracts after token reset
 

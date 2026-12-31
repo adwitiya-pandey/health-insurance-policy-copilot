@@ -1,0 +1,511 @@
+{
+  "slice_version": "d01-provisional-v1",
+  "seed": 20270101,
+  "corpus_version": "corpus-v1.0",
+  "manifest_dataset_hash": "94c475140c21e7f9a72236e84a2c280f048c4320eee5f408980090b8afc8dede",
+  "eligibility_rule": "Filename and manifest hints only; exclude obvious group, rider/addendum, claim-form, and non-health files. Identity remains provisional.",
+  "eligible_policy_count": 59,
+  "excluded_policy_documents": [
+    {
+      "doc_id": "policy:18-group-health-insurance-pw-old-895616208969",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:7-sarv-suraksha-plus-group-pw-old-377468887842",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:8-hdfc-ergo-ghi-old-173571350437",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:arogya-sanjeevani-policy-group-pw-103668459667",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:critical-advantage-rider-pw-cis-515499185500",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:cumulative-bonus-plus-group-1-855251331096",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:excluded-hospital1",
+      "reason": "manifest_hint:possible_non_policy_or_out_of_scope"
+    },
+    {
+      "doc_id": "policy:group-health-insurance-pw-100009864323",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:group-mediclaim-insurance-pw-430387928882",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:group-opd-care-add-on-pw-860894653556",
+      "reason": "manifest_hint:possible_group_policy,possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:hdfc-ergo-group-protect-pw-509160030752",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:hdfc-group-health-insurance-pw-96104533042",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:home-credit-assure-pw-1-351111390728",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-elite-sep-2021-62450688630",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-essential-sep-2021-229434268364",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-premium-sep-2021-225544775475",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-advance-sep-2021-406216828418",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-standard-sep-2021-443358790825",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:ipa-rider-pww-86653459419",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:janata-personal-accident-cis-450481960912",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:list-of-withdrawn-product-1-411527700526",
+      "reason": "manifest_hint:possible_non_policy_or_out_of_scope"
+    },
+    {
+      "doc_id": "policy:mosquito-disease-protection-policy-group-pw-327260039211",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:my-credit-personal-accident-group-pww-623813790410",
+      "reason": "manifest_hint:possible_group_policy,possible_non_health"
+    },
+    {
+      "doc_id": "policy:myhealth-suraksha-hospital-cash-add-on-pw-41725000809",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:optima-wellbeing-add-on-pw-v01-579832232731",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:optimasecureclaimform",
+      "reason": "manifest_hint:possible_non_policy_or_out_of_scope"
+    },
+    {
+      "doc_id": "policy:policywordings-essentialpersonalaccident-246954329116",
+      "reason": "manifest_hint:possible_non_health"
+    },
+    {
+      "doc_id": "policy:policywordings-optimawellbeing-add-on-202041347369",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:policywordings-unlimitedrestore-addon-220558092606",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:protector-rider-sep-2021-706687369885",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:sarv-suraksha-plus-group-pw-101464007196",
+      "reason": "manifest_hint:possible_group_policy"
+    },
+    {
+      "doc_id": "policy:unlimited-restore-add-on-pwv01-273354371763",
+      "reason": "manifest_hint:possible_rider_or_addendum"
+    },
+    {
+      "doc_id": "policy:wellness-corner-group-endorsement-wording-338234546768",
+      "reason": "manifest_hint:possible_group_policy,possible_rider_or_addendum"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "policy:cumulative-bonus-plus-219401572140",
+      "source_type": "policy",
+      "filename": "cumulative-bonus-plus-219401572140.pdf",
+      "relative_pdf_path": "hdfc-ergo/cumulative-bonus-plus-219401572140.pdf",
+      "sha256": "aba9ebaea338a09711d87ff795cb4935ecaebdd7de6dec2fed0818f6c33fbf39",
+      "page_count": 1,
+      "stratum": "cumulative bonus",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:health-suraksha-top-up-pro-policy-wording-760793548770",
+      "source_type": "policy",
+      "filename": "health-suraksha-top-up_pro_policy-wording-760793548770.pdf",
+      "relative_pdf_path": "hdfc-ergo/health-suraksha-top-up_pro_policy-wording-760793548770.pdf",
+      "sha256": "34704194599b2df6b7b7e00902f414227e2ce48f8467af90ee81aa7542596487",
+      "page_count": 33,
+      "stratum": "suraksha top",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:arogya-sanjeevani-policy-retail-pw-570443039657",
+      "source_type": "policy",
+      "filename": "arogya-sanjeevani-policy-retail-pw-570443039657.pdf",
+      "relative_pdf_path": "hdfc-ergo/arogya-sanjeevani-policy-retail-pw-570443039657.pdf",
+      "sha256": "317a5d6e8ce1e72117132779462ec6276b7fd06758767b92a56d5da74b8b0d25",
+      "page_count": 29,
+      "stratum": "arogya sanjeevani",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:day2day-pw-476258543812",
+      "source_type": "policy",
+      "filename": "day2day-pw-476258543812.pdf",
+      "relative_pdf_path": "hdfc-ergo/day2day-pw-476258543812.pdf",
+      "sha256": "d11b96bc9f142291c2784cd9dba00bd3105a9c1463137a26827eb0da972407c1",
+      "page_count": 20,
+      "stratum": "day day",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:critical-illness-policy-wordings-361994503788",
+      "source_type": "policy",
+      "filename": "critical-illness-policy-wordings-361994503788.pdf",
+      "relative_pdf_path": "hdfc-ergo/critical-illness-policy-wordings-361994503788.pdf",
+      "sha256": "ce8681156a1deb176ca95e1d6b1c66e82152c54d0adb12e03ff52d739ce75769",
+      "page_count": 23,
+      "stratum": "critical illness",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:11-easy-health-standard-pw-old-281698166505",
+      "source_type": "policy",
+      "filename": "11.easy-health-(standard)-pw-old-281698166505.pdf",
+      "relative_pdf_path": "hdfc-ergo/11.easy-health-(standard)-pw-old-281698166505.pdf",
+      "sha256": "2dc273640a3f145b20525e27ea90f0ffd8281f52e9105f0a053e933707e6bf6a",
+      "page_count": 29,
+      "stratum": "easy standard",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:abcd-chronic-care-policy-wordings-588300043193",
+      "source_type": "policy",
+      "filename": "abcd-chronic-care---policy-wordings-588300043193.pdf",
+      "relative_pdf_path": "hdfc-ergo/abcd-chronic-care---policy-wordings-588300043193.pdf",
+      "sha256": "83ba2ec09bd78302dc74c4863d67b751b7c5ceb51c4478c93b18eaccca3591dc",
+      "page_count": 2,
+      "stratum": "abcd chronic",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:14-optima-secure-revision-pw-old-645973723462",
+      "source_type": "policy",
+      "filename": "14.optima-secure-revision-pw-old-645973723462.pdf",
+      "relative_pdf_path": "hdfc-ergo/14.optima-secure-revision-pw-old-645973723462.pdf",
+      "sha256": "59936035a37a082c2dc29cd99b394fcc9f2b110adc81dbcf30764b7aff7bdba9",
+      "page_count": 30,
+      "stratum": "optima secure",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:ayushtreatments-914243884484",
+      "source_type": "policy",
+      "filename": "ayushtreatments-914243884484.pdf",
+      "relative_pdf_path": "hdfc-ergo/ayushtreatments-914243884484.pdf",
+      "sha256": "e926757052ea2f6fb71989f10eca64bcbc510050e356ea5f5b41903bc7992f39",
+      "page_count": 1,
+      "stratum": "ayushtreatments",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:equicover-health-cis-pw-108534555408",
+      "source_type": "policy",
+      "filename": "equicover-health-cis-pw-108534555408.pdf",
+      "relative_pdf_path": "hdfc-ergo/equicover-health-cis-pw-108534555408.pdf",
+      "sha256": "e141d02673a86b10330cbdda2aa6287d57f8665360ed6bc5d08d19a10a995064",
+      "page_count": 31,
+      "stratum": "equicover cis",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:23-energy-pw-v04-old-326431062721",
+      "source_type": "policy",
+      "filename": "23.energy-pw-v04-old-326431062721.pdf",
+      "relative_pdf_path": "hdfc-ergo/23.energy-pw-v04-old-326431062721.pdf",
+      "sha256": "c508cd8acb15c282880b900608ce8edead38d6912f700d819733ace66047a5f7",
+      "page_count": 42,
+      "stratum": "energy v",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:12-easy-health-exclusive-pw-old-698355308268",
+      "source_type": "policy",
+      "filename": "12.easy-health-(exclusive)-pw-old-698355308268.pdf",
+      "relative_pdf_path": "hdfc-ergo/12.easy-health-(exclusive)-pw-old-698355308268.pdf",
+      "sha256": "ddc085db40d47373c2a275e64bf5f3334cd7ee45c6b23028ed7e97f1a6ff987a",
+      "page_count": 30,
+      "stratum": "easy exclusive",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:dengue-cis-pw-671855809030",
+      "source_type": "policy",
+      "filename": "dengue-cis-pw-671855809030.pdf",
+      "relative_pdf_path": "hdfc-ergo/dengue-cis-pw-671855809030.pdf",
+      "sha256": "4b68699ec1d6736c47cf0c9d707d36c870503933e2d4c91a8faefb7c4312d913",
+      "page_count": 24,
+      "stratum": "dengue cis",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:17-hdfc-ergo-secure-old-4in1-553237733260",
+      "source_type": "policy",
+      "filename": "17.hdfc-ergo-secure-old-4in1-553237733260.pdf",
+      "relative_pdf_path": "hdfc-ergo/17.hdfc-ergo-secure-old-4in1-553237733260.pdf",
+      "sha256": "0ffc004ab4caed76fddfd2aeb932fdae6f8050ef7634c3f03876c3f0642193db",
+      "page_count": 106,
+      "stratum": "secure in",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:hdfcergosecure4in1-newadd-21-05-2026-pw-962455142325",
+      "source_type": "policy",
+      "filename": "HDFCERGOSecure4in1-NEWADD-21-05-2026-PW-962455142325.pdf",
+      "relative_pdf_path": "hdfc-ergo/HDFCERGOSecure4in1-NEWADD-21-05-2026-PW-962455142325.pdf",
+      "sha256": "69455a324a8c8694550929c5f4903f0237ac27a820c2db0f0503618d4427392e",
+      "page_count": 158,
+      "stratum": "hdfcergosecure in",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:myhealth-critical-suraksha-plus-pw-954531935739",
+      "source_type": "policy",
+      "filename": "myhealth-critical-suraksha-plus-pw-954531935739.pdf",
+      "relative_pdf_path": "hdfc-ergo/myhealth-critical-suraksha-plus-pw-954531935739.pdf",
+      "sha256": "481ff701cb233d7b1291922e35410bb741198d19cfb5fe24694362da43373a26",
+      "page_count": 45,
+      "stratum": "myhealth critical",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:hospital-cash-sep-2021-131167290320",
+      "source_type": "policy",
+      "filename": "hospital-cash-sep-2021-131167290320.pdf",
+      "relative_pdf_path": "hdfc-ergo/hospital-cash-sep-2021-131167290320.pdf",
+      "sha256": "ac8254490fd035c617ccbc9209eaf7be5975d68df098b4d75a352513c3f94fab",
+      "page_count": 25,
+      "stratum": "hospital cash",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:24-easy-health-old-672817731377",
+      "source_type": "policy",
+      "filename": "24.easy-health-old-672817731377.pdf",
+      "relative_pdf_path": "hdfc-ergo/24.easy-health-old-672817731377.pdf",
+      "sha256": "34fc03099a8ce37d8dbd6dafea1400ff5010ccf743dfa82867c23da65820809f",
+      "page_count": 46,
+      "stratum": "easy",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:chomp-pw-433457127673",
+      "source_type": "policy",
+      "filename": "chomp-pw-433457127673.pdf",
+      "relative_pdf_path": "hdfc-ergo/chomp-pw-433457127673.pdf",
+      "sha256": "249fb71deeb579b01e63c7ca41ed3f5730c9f8658b60449d4425998b6694433c",
+      "page_count": 31,
+      "stratum": "chomp",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "policy:energy-combined-pw-cis-919573709506",
+      "source_type": "policy",
+      "filename": "energy-combined-pw-cis-919573709506.pdf",
+      "relative_pdf_path": "hdfc-ergo/energy-combined-pw-cis-919573709506.pdf",
+      "sha256": "aabd73e02e8683ae59ada9f763d372b1ad2fe951eecb69115fc7f94b1a8cd6c4",
+      "page_count": 42,
+      "stratum": "energy combined",
+      "selection_reason": "eligible manifest/filename hints; stratified random sample",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "regulatory:5-master-circular-on-health-insurance-business-2024",
+      "source_type": "regulatory",
+      "filename": "5. Master Circular on Health Insurance Business 2024.pdf",
+      "relative_pdf_path": "irdai/5. Master Circular on Health Insurance Business 2024.pdf",
+      "sha256": "fdc70264ce307e0c0ead2de442881c907a03a638477c03a7aaf473d3cc139134",
+      "page_count": 17,
+      "stratum": "irdai",
+      "selection_reason": "all IRDAI documents included by D01",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "regulatory:consolidated-health-insurance-regulations-2016-with-amendments",
+      "source_type": "regulatory",
+      "filename": "CONSOLIDATED HEALTH INSURANCE REGULATIONS 2016 WITH AMENDMENTS.pdf",
+      "relative_pdf_path": "irdai/CONSOLIDATED HEALTH INSURANCE REGULATIONS 2016 WITH AMENDMENTS.pdf",
+      "sha256": "cac0e6316e19d94d3451f4b1352f956187cdba18bdf9620cfa33e9985fb97600",
+      "page_count": 38,
+      "stratum": "irdai",
+      "selection_reason": "all IRDAI documents included by D01",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "regulatory:irdai-insurance-products-regulations-2024",
+      "source_type": "regulatory",
+      "filename": "IRDAI--Insurance-Products--Regulations--2024.pdf",
+      "relative_pdf_path": "irdai/IRDAI--Insurance-Products--Regulations--2024.pdf",
+      "sha256": "fa6a9e43832d0fe0c4d2b329532efff46485b261cbc7b70b82e8878a5fa2ffa8",
+      "page_count": 18,
+      "stratum": "irdai",
+      "selection_reason": "all IRDAI documents included by D01",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "regulatory:irdai-protection-of-policyholder-s-interests-operations-and-allied-matters-of-insurers-regulations-2024",
+      "source_type": "regulatory",
+      "filename": "IRDAI--Protection-of--Policyholder-s-Interests--operations-and-allied-matters-of-insurers--Regulations--2024.pdf",
+      "relative_pdf_path": "irdai/IRDAI--Protection-of--Policyholder-s-Interests--operations-and-allied-matters-of-insurers--Regulations--2024.pdf",
+      "sha256": "82893c34551fe6d67bcbf6eb72aacb3ccd740c76f6631bcda5cdaa92c54b6386",
+      "page_count": 15,
+      "stratum": "irdai",
+      "selection_reason": "all IRDAI documents included by D01",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "regulatory:irdai-third-party-administrators-health-services-regulations-2016-amended-up-to-30-07-2026",
+      "source_type": "regulatory",
+      "filename": "IRDAI--Third-Party-Administrators--Health-Services--Regulations--2016--amended-up-to-30.07.2026-.pdf",
+      "relative_pdf_path": "irdai/IRDAI--Third-Party-Administrators--Health-Services--Regulations--2016--amended-up-to-30.07.2026-.pdf",
+      "sha256": "1cab54b7515f1877918ee19efc8d28488fce23dc6b4d4be9d24e77fed30d318e",
+      "page_count": 35,
+      "stratum": "irdai",
+      "selection_reason": "all IRDAI documents included by D01",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    },
+    {
+      "doc_id": "regulatory:master-circular-on-protection-of-policyholders-interests-2024",
+      "source_type": "regulatory",
+      "filename": "Master Circular on Protection of Policyholders' interests 2024.pdf",
+      "relative_pdf_path": "irdai/Master Circular on Protection of Policyholders' interests 2024.pdf",
+      "sha256": "5d97b2c7a0d20e4dcf03e74872697c240af694c7ab84a5d7ed006b3bca18ccf5",
+      "page_count": 106,
+      "stratum": "irdai",
+      "selection_reason": "all IRDAI documents included by D01",
+      "audit_status": "pending",
+      "quarantined": true,
+      "identity_label": "PROVISIONAL - NOT OWNER AUDITED",
+      "answering_enabled": false
+    }
+  ],
+  "answering_enabled": false,
+  "identity_status": "provisional",
+  "manifest_path": "D:\\projects\\health-insurance-copilot\\artifacts\\corpus\\manifest.json"
+}

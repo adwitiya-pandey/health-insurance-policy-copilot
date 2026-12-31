@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "identifier_kind": {
+      "enum": [
+        "filename",
+        "uin"
+      ],
+      "title": "Identifier Kind",
+      "type": "string"
+    },
+    "identifier_value": {
+      "minLength": 1,
+      "title": "Identifier Value",
+      "type": "string"
+    },
+    "section_path": {
+      "minLength": 1,
+      "title": "Section Path",
+      "type": "string"
+    },
+    "clause_id": {
+      "minLength": 1,
+      "title": "Clause Id",
+      "type": "string"
+    },
+    "pdf_page": {
+      "minimum": 1,
+      "title": "Pdf Page",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "identifier_kind",
+    "identifier_value",
+    "section_path",
+    "clause_id",
+    "pdf_page"
+  ],
+  "title": "GoldenReference",
+  "type": "object"
+}

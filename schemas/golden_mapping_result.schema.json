@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "mapped",
+        "quarantined_zero_match",
+        "quarantined_multiple_matches",
+        "quarantined_not_audited",
+        "quarantined_reference_missing"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "doc_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Doc Id"
+    },
+    "chunk_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Chunk Ids",
+      "type": "array"
+    },
+    "candidate_doc_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Doc Ids",
+      "type": "array"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "GoldenMappingResult",
+  "type": "object"
+}

@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior": {
+          "enum": [
+            "ANSWERED",
+            "CLARIFY",
+            "ABSTAIN",
+            "EVIDENCE_ONLY",
+            "DECLINE",
+            "REDIRECT",
+            "SAFE_ERROR"
+          ],
+          "title": "Behavior",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "policy_identity": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Policy Identity",
+          "type": "object"
+        },
+        "clause_position": {
+          "anyOf": [
+            {
+              "enum": [
+                "CLAUSE_POSITION_SUPPORTED",
+                "CONDITIONALLY_SUPPORTED",
+                "POLICY_SILENCE",
+                "NOT_ASSESSED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clause Position"
+        },
+        "override_banner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Override Banner"
+        },
+        "short_answer": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Short Answer",
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "stated_fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stated Fact Ids",
+          "type": "array"
+        },
+        "stated_facts_used": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stated Facts Used",
+          "type": "array"
+        },
+        "what_could_change": {
+          "items": {
+            "type": "string"
+          },
+          "title": "What Could Change",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "clarification_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Clarification Fields",
+          "type": "array"
+        },
+        "sub_answers": {
+          "items": {
+            "$ref": "#/$defs/SubAnswer"
+          },
+          "title": "Sub Answers",
+          "type": "array"
+        },
+        "regulatory_tag": {
+          "anyOf": [
+            {
+              "enum": [
+                "IRDAI_CLEAR_OVERRIDE",
+                "IRDAI_POTENTIAL_CONFLICT",
+                "IRDAI_APPLICABLE_NO_CONFLICT",
+                "NO_APPLICABLE_IRDAI_PROVISION_RETRIEVED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulatory Tag"
+        },
+        "human_review_required": {
+          "default": false,
+          "title": "Human Review Required",
+          "type": "boolean"
+        },
+        "footer": {
+          "title": "Footer",
+          "type": "string"
+        },
+        "corpus_version": {
+          "title": "Corpus Version",
+          "type": "string"
+        },
+        "index_version": {
+          "title": "Index Version",
+          "type": "string"
+        },
+        "config_profile": {
+          "enum": [
+            "local_cpu",
+            "colab_t4"
+          ],
+          "title": "Config Profile",
+          "type": "string"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavior",
+        "reason_code",
+        "footer",
+        "corpus_version",
+        "index_version",
+        "config_profile",
+        "timestamp"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "citation_id": {
+          "title": "Citation Id",
+          "type": "string"
+        },
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "policy",
+            "regulatory"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "section_path": {
+          "title": "Section Path",
+          "type": "string"
+        },
+        "clause_id": {
+          "title": "Clause Id",
+          "type": "string"
+        },
+        "pdf_page_start": {
+          "minimum": 1,
+          "title": "Pdf Page Start",
+          "type": "integer"
+        },
+        "pdf_page_end": {
+          "minimum": 1,
+          "title": "Pdf Page End",
+          "type": "integer"
+        },
+        "excerpt_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Excerpt Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "citation_id",
+        "chunk_id",
+        "doc_id",
+        "source_type",
+        "section_path",
+        "clause_id",
+        "pdf_page_start",
+        "pdf_page_end",
+        "excerpt_hash"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "SubAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "behavior": {
+          "enum": [
+            "ANSWERED",
+            "CLARIFY",
+            "ABSTAIN",
+            "EVIDENCE_ONLY",
+            "DECLINE",
+            "REDIRECT",
+            "SAFE_ERROR"
+          ],
+          "title": "Behavior",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "short_answer": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Short Answer",
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "citation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citation Ids",
+          "type": "array"
+        },
+        "stated_fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stated Fact Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "question",
+        "behavior",
+        "reason_code"
+      ],
+      "title": "SubAnswer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "answer_id": {
+      "title": "Answer Id",
+      "type": "string"
+    },
+    "answer": {
+      "$ref": "#/$defs/Answer"
+    },
+    "stated_facts_used": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Stated Facts Used",
+      "type": "object"
+    },
+    "superseded": {
+      "default": false,
+      "title": "Superseded",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "answer_id",
+    "answer"
+  ],
+  "title": "SessionAnswer",
+  "type": "object"
+}
