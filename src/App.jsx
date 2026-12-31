@@ -52,28 +52,28 @@ function SchemaField({ field, value, onChange, required }) {
 }
 
 function runtimeLabel(profile) {
-  if (profile === "local_cpu" || profile === "local_safe") return "On this computer";
-  if (profile === "colab_t4") return "On Colab";
-  return "Checking";
+  if (profile === "local_cpu" || profile === "local_safe") return "Pipeline running on this computer.";
+  if (profile === "colab_t4") return "Pipeline running on Colab.";
+  return "Pipeline status is being checked.";
 }
 
-function replyStatus(health) {
-  if (!health) return { title: "Checking", detail: "Preparing the answer service" };
+function engineStatus(health) {
+  if (!health) return "Answer engine is being checked.";
   if (health.generator_ready === false) {
     const reason = health.generator_readiness_reason === "insufficient_memory"
-      ? "Not enough available memory for AI drafting"
+      ? "there is not enough available memory"
       : health.generator_readiness_reason === "model_path_missing"
-        ? "AI drafting is not configured"
-        : "AI drafting is unavailable";
-    return { title: "AI drafting unavailable", detail: reason };
+        ? "the local LLM is not configured"
+        : "the local LLM is unavailable";
+    return `Answer engine is set to use the local LLM, but ${reason}.`;
   }
   if (health.generator_mode === "evidence_only") {
-    return { title: "Cited evidence", detail: "AI drafting is off" };
+    return "Answer engine is using synthetic evidence; LLM drafting is off.";
   }
   if (health.generator_mode === "mock") {
-    return { title: "Test response", detail: "Synthetic generator is active" };
+    return "Answer engine is using a synthetic test generator.";
   }
-  return { title: "AI-assisted draft", detail: "Grounded in retrieved evidence" };
+  return "Answer engine is using the local LLM with retrieved evidence.";
 }
 
 export default function App() {
@@ -151,28 +151,18 @@ export default function App() {
   );
 
   const selected = documents.find((document) => document.doc_id === docId);
-  const replies = replyStatus(health);
 
   return (
     <div className="app">
       <header>
         <h1>Cashless Pre-authorisation Clause Assist</h1>
-        <div className="status">
-          <div className="status-card">
-            <span className="status-label">Runs</span>
-            <strong>{runtimeLabel(health?.active_profile)}</strong>
-          </div>
-          <div className={`status-card ${health?.generator_ready === false ? "attention" : ""}`}>
-            <span className="status-label">Answers</span>
-            <strong>{replies.title}</strong>
-            <span className="status-detail">{replies.detail}</span>
-          </div>
-          <div className={`status-card ${health?.status !== "ok" ? "attention" : "healthy"}`}>
-            <span className="status-label">App</span>
-            <strong>{health?.status === "ok" ? "Ready" : "Checking"}</strong>
-          </div>
-        </div>
       </header>
+
+      <section className="system-status" aria-label="System status">
+        <p>{runtimeLabel(health?.active_profile)}</p>
+        <p>{engineStatus(health)}</p>
+        <p>{health?.status === "ok" ? "The app is ready." : "The app connection is being checked."}</p>
+      </section>
 
       <main>
         <aside className="left-panel">
