@@ -9,6 +9,17 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .experiments import PROJECT_ROOT, config_hash, list_components, load_experiment
+from .adapters import (
+    create_chunker,
+    create_lexical,
+    create_vector_store,
+    create_generator,
+    create_parser,
+    EmbeddingAdapter,
+    RerankerAdapter,
+    augment_evidence,
+    hybrid_retrieve,
+)
 
 
 ACTIVE_CONFIG = PROJECT_ROOT / "configs" / "experiments" / "evidence_only.yaml"
@@ -103,26 +114,42 @@ def retrieve(request: RetrieveRequest):
     if not document:
         raise HTTPException(status_code=404, detail={"code": "UNKNOWN_DOC_ID", "message": "Exact document not found"})
     policy_allowed = document["answering_enabled"]
-    policy_pool = [{
-        "alias": "P1",
-        "chunk_id": "synthetic:policy:P1",
-        "doc_id": request.doc_id,
-        "page": 12,
-        "clause_id": "3.1",
-        "excerpt": "Synthetic policy evidence for UI smoke testing.",
-        "dense_score": 0.91,
-        "rerank_score": None,
-    }] if policy_allowed else []
-    irdai_pool = [{
-        "alias": "R1",
-        "chunk_id": "synthetic:irdai:R1",
-        "doc_id": "irdai:synthetic-001",
-        "page": 4,
-        "clause_id": "IRDAI-1",
-        "excerpt": "Synthetic regulatory evidence for UI smoke testing.",
-        "dense_score": 0.88,
-        "rerank_score": None,
-    }] if policy_allowed else []
+    policy_pool = []
+    irdai_pool = []
+    if policy_allowed:
+        config = load_experiment(ACTIVE_CONFIG)
+        policy_text = "Clause 3.1. Cashless pre-authorisation requires the exact policy wording and claim context.\n\nException: Emergency cases require follow-up evidence."
+        regulatory_text = "IRDAI rule: policy provisions must be read with applicable regulatory requirements."
+        chunker = create_chunker(config.chunker["type"])
+        policy_chunks = chunker.chunk(policy_text, config.chunker)
+        irdai_chunks = chunker.chunk(regulatory_text, config.chunker)
+        for index, chunk in enumerate(policy_chunks, 1):
+            chunk.update({"source_type": "policy", "doc_id": request.doc_id, "page": 12, "clause_id": "3.1", "excerpt": chunk["text"], "dense_score": 0.91})
+            chunk["chunk_id"] = f"synthetic:policy:P{index}"
+        for index, chunk in enumerate(irdai_chunks, 1):
+            chunk.update({"source_type": "irdai", "doc_id": "irdai:synthetic-001", "page": 4, "clause_id": "IRDAI-1", "excerpt": chunk["text"], "dense_score": 0.88})
+            chunk["chunk_id"] = f"synthetic:irdai:R{index}"
+        embedder = EmbeddingAdapter("BAAI/bge-small-en-v1.5")
+        policy_vectors = embedder.encode([c["text"] for c in policy_chunks], batch_size=16)
+        irdai_vectors = embedder.encode([c["text"] for c in irdai_chunks], batch_size=16)
+        policy_store = create_vector_store("numpy_exact")
+        policy_store.upsert(policy_chunks, policy_vectors, {"namespace": "synthetic-policy"})
+        policy_dense = policy_store.search(policy_vectors[0], {"doc_id": request.doc_id, "top_k": 10})
+        irdai_store = create_vector_store("numpy_exact")
+        irdai_store.upsert(irdai_chunks, irdai_vectors, {"namespace": "synthetic-irdai"})
+        irdai_dense = irdai_store.search(irdai_vectors[0], {"top_k": 10})
+        lexical = create_lexical("qdrant_bm25")
+        policy_sparse = lexical.search(request.question, policy_chunks, {}) if lexical else []
+        irdai_sparse = lexical.search(request.question, irdai_chunks, {}) if lexical else []
+        policy_dense = hybrid_retrieve(policy_dense, policy_sparse, "hybrid_rrf", {"rrf_k": 60, "final_top_k": 10})
+        irdai_dense = hybrid_retrieve(irdai_dense, irdai_sparse, "hybrid_rrf", {"rrf_k": 60, "final_top_k": 10})
+        reranker = RerankerAdapter("none")
+        policy_dense = reranker.rerank(request.question, policy_dense, top_n=10)
+        irdai_dense = reranker.rerank(request.question, irdai_dense, top_n=10)
+        policy_aliases = augment_evidence(policy_dense, [], "policy_first", {})
+        irdai_aliases = augment_evidence([], irdai_dense, "policy_first", {})
+        policy_pool = [dict(item, alias=item["alias"]) for item in policy_aliases]
+        irdai_pool = [dict(item, alias=item["alias"]) for item in irdai_aliases]
     return {
         "policy_pool": policy_pool,
         "irdai_pool": irdai_pool,

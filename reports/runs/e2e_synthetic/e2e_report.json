@@ -1,0 +1,13 @@
+{
+  "config_hash": "7d50d08d4390",
+  "cases": [
+    {
+      "case_id": "case-001",
+      "mode": "evidence_only",
+      "answer": "Evidence-only result",
+      "citations": [],
+      "failure_reason": null
+    }
+  ],
+  "safety_failures": []
+}

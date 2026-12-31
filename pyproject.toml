@@ -24,6 +24,11 @@ dependencies = [
     "transformers>=5.27.1",
     "sentence-transformers>=6.3.0",
     "qwen-vl-utils>=0.0.14",
+    "pymupdf>=2,<3",
+    "faiss-cpu>=1.10,<2",
+    "chromadb>=1.0,<2",
+    "lancedb>=0.20,<1",
+    "psycopg[binary]>=3.2,<4",
 ]
 
 [dependency-groups]

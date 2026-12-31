@@ -12,7 +12,12 @@ npm run build
 & .\.venv\Scripts\python.exe -m uvicorn clause_assist.api:app --host 127.0.0.1 --port 8000
 npm run dev
 & .\.venv\Scripts\python.exe scripts\evaluate_retrieval.py --dataset evaluation\synthetic_retrieval.jsonl --config configs\experiments\baseline_pdfplumber_hybrid.yaml --output reports\runs\retrieval_synthetic
+& .\.venv\Scripts\python.exe scripts\evaluate_e2e.py --dataset evaluation\synthetic_retrieval.jsonl --config configs\experiments\evidence_only.yaml --output reports\runs\e2e_synthetic
+& .\.venv\Scripts\python.exe scripts\build_index.py --config configs\experiments\baseline_pdfplumber_hybrid.yaml --fixture evaluation\synthetic_retrieval.jsonl --output reports\runs\index_synthetic
 & .\.venv\Scripts\python.exe scripts\compare_runs.py reports\runs\run_a reports\runs\run_b --output reports\runs\comparison
+Invoke-RestMethod http://127.0.0.1:8000/api/health
+Invoke-RestMethod http://127.0.0.1:8000/api/components
+Invoke-RestMethod http://127.0.0.1:8000/api/documents
 ```
 
 Do not enter patient identifiers or patient data into the console. The server retains only ephemeral in-memory session state.

@@ -2,10 +2,11 @@
   "date": "2027-01-01",
   "phase": "post-download verification and pipeline build",
   "switch_ui_checkpoint": {
-    "status": "pass_synthetic_only",
-    "test_count": 82,
+    "status": "ready_synthetic_only",
+    "test_count": 89,
     "frontend_build": "pass",
-    "api_smoke": "pass_via_fastapi_testclient",
+    "api_smoke": "pass_via_fastapi_testclient_and_live_uvicorn",
+    "adapter_matrix": "implemented_with_optional_heavy_model_dependencies",
     "real_model_runtime": "blocked",
     "real_corpus_ingestion": "blocked",
     "colab": "deferred"
