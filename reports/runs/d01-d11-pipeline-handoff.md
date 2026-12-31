@@ -58,3 +58,13 @@ The owner requested an explicit switch while retaining pdfplumber as the default
 The optional adapter is [infinity_parser.py](../../src/clause_assist/infinity_parser.py). It uses the cached Apache-2.0 Transformers checkpoint at the configured path, checks the pinned `model.safetensors` SHA-256, renders pages individually, and records raw model output/JSON, layout categories, normalized bounding boxes, reading order, model revision, and prompt version. Generated text remains model-derived; the existing pypdf key-token cross-check must pass or the page stays quarantined.
 
 Synthetic parser dispatch/conversion and mocked adapter tests pass. The actual checkpoint was not loaded: the local guard detects available system RAM below the 4,426,558,832-byte weight file and stops before model loading. Run the model-backed parser smoke on Colab; no successful Infinity generation is claimed here.
+
+## Component-switch and React/FastAPI checkpoint
+
+- Added a shared Pydantic experiment schema and component registry/factory surface.
+- Added nine named experiment configs and thin list, validation, index, retrieval, e2e, and run-comparison scripts.
+- Added FastAPI routes under `/api`, synthetic audited and provisional fixtures, in-memory sessions, and quarantine rejection.
+- Added a working React/Vite console with exact-identity fields, claim context, evidence cards, answer states, and debug drawer.
+- Frontend production build passed.
+- Full Python suite passed with 82 tests.
+- No real corpus PDF, model weight, Qdrant collection, Colab runtime, or generation smoke is claimed.

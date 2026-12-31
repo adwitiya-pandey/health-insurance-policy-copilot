@@ -2,6 +2,11 @@
 
 ## D01-D11 owner lock and 1 January 2027 D02 amendment
 
+### Synthetic switch/UI checkpoint, 1 January 2027
+
+- Component switches, experiment manifests, thin evaluation scripts, React/Vite console, and FastAPI same-origin scaffolding are implemented as synthetic/mock surfaces.
+- This checkpoint does not reclassify any quarantined document, load a real embedder/reranker/generator, ingest the corpus, or claim Colab/G1 verification.
+
 This section supersedes conflicting provisional text below for D01-D11 only. D02 keeps pdfplumber as the default parser and, per the owner's later request, permits explicit selection of Infinity-Parser3-Preview. D12-D17 are explicitly deferred by the owner and must not be treated as decided in this run.
 
 | ID | Locked choice | Implementation meaning |

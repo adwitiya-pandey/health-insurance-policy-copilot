@@ -1,0 +1,23 @@
+{
+  "config_hash": "00b23e32fc3d",
+  "cases": [
+    {
+      "case_id": "case-001",
+      "doc_id": "policy:synthetic-audited-001",
+      "retrieved_ids": [
+        "synthetic:policy:P1"
+      ],
+      "ranks": [
+        1
+      ],
+      "scores": [
+        1.0
+      ],
+      "latency_ms": 0,
+      "hit": true
+    }
+  ],
+  "metrics": {
+    "labeled": false
+  }
+}
