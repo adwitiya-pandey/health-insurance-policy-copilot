@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clause-assist"
+version = "0.1.0"
+description = "Local-first clause assistance for cashless pre-authorisation"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "PyYAML>=6.0,<7",
+    "psutil>=6.0,<8",
+    "pdfplumber>=0.11,<1",
+    "pypdf>=5,<7",
+    "pypdfium2>=4,<5",
+    "rank-bm25>=0.2,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clause_assist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

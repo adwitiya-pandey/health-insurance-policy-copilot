@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "behavior": {
+      "enum": [
+        "ANSWERED",
+        "CLARIFY",
+        "ABSTAIN",
+        "EVIDENCE_ONLY",
+        "DECLINE",
+        "REDIRECT",
+        "SAFE_ERROR"
+      ],
+      "title": "Behavior",
+      "type": "string"
+    },
+    "short_answer": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Short Answer",
+      "type": "array"
+    },
+    "conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "citation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Citation Ids",
+      "type": "array"
+    },
+    "stated_fact_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Stated Fact Ids",
+      "type": "array"
+    },
+    "regulatory_tag": {
+      "anyOf": [
+        {
+          "enum": [
+            "IRDAI_CLEAR_OVERRIDE",
+            "IRDAI_POTENTIAL_CONFLICT",
+            "IRDAI_APPLICABLE_NO_CONFLICT",
+            "NO_APPLICABLE_IRDAI_PROVISION_RETRIEVED"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Regulatory Tag"
+    }
+  },
+  "required": [
+    "behavior"
+  ],
+  "title": "GeneratorDraft",
+  "type": "object"
+}

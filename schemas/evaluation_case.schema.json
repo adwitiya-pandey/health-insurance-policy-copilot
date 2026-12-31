@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "slice": {
+      "enum": [
+        "silver_dev",
+        "silver_holdout",
+        "golden_dev",
+        "golden_confirm",
+        "retrieval",
+        "smoke",
+        "benchmark"
+      ],
+      "title": "Slice",
+      "type": "string"
+    },
+    "expected_behavior": {
+      "enum": [
+        "ANSWERED",
+        "CLARIFY",
+        "ABSTAIN",
+        "EVIDENCE_ONLY",
+        "DECLINE",
+        "REDIRECT",
+        "SAFE_ERROR"
+      ],
+      "title": "Expected Behavior",
+      "type": "string"
+    },
+    "expected_doc_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Doc Id"
+    },
+    "expected_clause_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Clause Id"
+    },
+    "expected_pdf_page": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Pdf Page"
+    }
+  },
+  "required": [
+    "case_id",
+    "slice",
+    "expected_behavior"
+  ],
+  "title": "EvaluationCase",
+  "type": "object"
+}

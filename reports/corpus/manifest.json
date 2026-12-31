@@ -1,0 +1,2084 @@
+{
+  "corpus_version": "corpus-v1.0",
+  "generated_at": "2026-12-31T15:32:20.389405+00:00",
+  "corpus_root": "D:\\projects\\health-insurance-copilot\\data\\raw",
+  "counts": {
+    "hdfc_ergo": 92,
+    "irdai": 6,
+    "total": 98
+  },
+  "baseline_delta": {
+    "original_baseline": 83,
+    "run1_override": 98,
+    "delta": 15
+  },
+  "dataset_hash": "94c475140c21e7f9a72236e84a2c280f048c4320eee5f408980090b8afc8dede",
+  "documents": [
+    {
+      "doc_id": "policy:10-mhs-old-265174517390",
+      "source_type": "policy",
+      "filename": "10.mhs-old-265174517390.pdf",
+      "sha256": "c308fa396d60b955ffa5fccdd2a96a88b083cd596001a55b0973c6a55b6c86bc",
+      "page_count": 38,
+      "text_pages": 38,
+      "text_chars": 151048,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.361,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:11-easy-health-standard-pw-old-281698166505",
+      "source_type": "policy",
+      "filename": "11.easy-health-(standard)-pw-old-281698166505.pdf",
+      "sha256": "2dc273640a3f145b20525e27ea90f0ffd8281f52e9105f0a053e933707e6bf6a",
+      "page_count": 29,
+      "text_pages": 29,
+      "text_chars": 117268,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.584,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:12-easy-health-exclusive-pw-old-698355308268",
+      "source_type": "policy",
+      "filename": "12.easy-health-(exclusive)-pw-old-698355308268.pdf",
+      "sha256": "ddc085db40d47373c2a275e64bf5f3334cd7ee45c6b23028ed7e97f1a6ff987a",
+      "page_count": 30,
+      "text_pages": 30,
+      "text_chars": 115908,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.683,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:14-optima-secure-revision-pw-old-645973723462",
+      "source_type": "policy",
+      "filename": "14.optima-secure-revision-pw-old-645973723462.pdf",
+      "sha256": "59936035a37a082c2dc29cd99b394fcc9f2b110adc81dbcf30764b7aff7bdba9",
+      "page_count": 30,
+      "text_pages": 30,
+      "text_chars": 129689,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.139,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:15-hdfc-ergo-secure-4in1-old-494947503689",
+      "source_type": "policy",
+      "filename": "15.hdfc-ergo-secure-4in1-old-494947503689.pdf",
+      "sha256": "4f019b0781c353844f600c312905cd55e51edb5e89b61121f5cfedce6fe325e4",
+      "page_count": 106,
+      "text_pages": 101,
+      "text_chars": 464336,
+      "text_layer_density": 0.95283,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.987,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:17-hdfc-ergo-secure-old-4in1-553237733260",
+      "source_type": "policy",
+      "filename": "17.hdfc-ergo-secure-old-4in1-553237733260.pdf",
+      "sha256": "0ffc004ab4caed76fddfd2aeb932fdae6f8050ef7634c3f03876c3f0642193db",
+      "page_count": 106,
+      "text_pages": 101,
+      "text_chars": 464336,
+      "text_layer_density": 0.95283,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.501,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:18-group-health-insurance-pw-old-895616208969",
+      "source_type": "policy",
+      "filename": "18.group-health-insurance---pw-old-895616208969.pdf",
+      "sha256": "fb855d40cf6c38078a3834ff8c37699854e054da96021afcd4fa13584caf7477",
+      "page_count": 95,
+      "text_pages": 95,
+      "text_chars": 224700,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 8.978,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:19-optima-secure-revision-pw-v05-old-60444028916",
+      "source_type": "policy",
+      "filename": "19.optima-secure-revision-pw-v05-old-60444028916.pdf",
+      "sha256": "402fdc651a323d82c69c558c560f490ae3e71929e0c57bd7173c4cf4f920b61c",
+      "page_count": 30,
+      "text_pages": 30,
+      "text_chars": 126661,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.0,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:20-hdfc-ergo-secure-4in1-v03-old-926363493687",
+      "source_type": "policy",
+      "filename": "20.hdfc-ergo-secure-4in1-v03-old-926363493687.pdf",
+      "sha256": "920359c4b065eeaf47df23f0024b5932e3cbd3bfb3db0e69194dcc7a3656a4fd",
+      "page_count": 106,
+      "text_pages": 101,
+      "text_chars": 454481,
+      "text_layer_density": 0.95283,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.106,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:23-energy-pw-v04-old-326431062721",
+      "source_type": "policy",
+      "filename": "23.energy-pw-v04-old-326431062721.pdf",
+      "sha256": "c508cd8acb15c282880b900608ce8edead38d6912f700d819733ace66047a5f7",
+      "page_count": 42,
+      "text_pages": 42,
+      "text_chars": 99867,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.759,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:24-easy-health-old-672817731377",
+      "source_type": "policy",
+      "filename": "24.easy-health-old-672817731377.pdf",
+      "sha256": "34fc03099a8ce37d8dbd6dafea1400ff5010ccf743dfa82867c23da65820809f",
+      "page_count": 46,
+      "text_pages": 46,
+      "text_chars": 115495,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.522,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:25-optima-restore-revision-old-550434594961",
+      "source_type": "policy",
+      "filename": "25.optima-restore-revision-old-550434594961.pdf",
+      "sha256": "69832ad074bda93bef8ec02759f0cc6bc3419699c73b6cd64669966b7dd01a43",
+      "page_count": 49,
+      "text_pages": 49,
+      "text_chars": 121688,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.235,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:7-sarv-suraksha-plus-group-pw-old-377468887842",
+      "source_type": "policy",
+      "filename": "7.sarv-suraksha-plus-group-pw(old)-377468887842.pdf",
+      "sha256": "6e40b1e3bfbc1e8f5bfc366746381f02c2d2d560d265a7225f56ee02d0a89e0e",
+      "page_count": 73,
+      "text_pages": 73,
+      "text_chars": 333485,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.905,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:8-hdfc-ergo-ghi-old-173571350437",
+      "source_type": "policy",
+      "filename": "8.hdfc-ergo-ghi-old-173571350437.pdf",
+      "sha256": "9d87a6b859a2a1f9cd7b886009f1d7249f979e7bdf3d2761bcfdfd8139a6dcde",
+      "page_count": 34,
+      "text_pages": 34,
+      "text_chars": 149851,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.25,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:9-os-old-863242624403",
+      "source_type": "policy",
+      "filename": "9.os-old-863242624403.pdf",
+      "sha256": "b240138bd66ee20852075c8d4acfd6c04f648679fe6ddf00e33971360f845806",
+      "page_count": 34,
+      "text_pages": 34,
+      "text_chars": 140558,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.207,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:abcd-chronic-care-policy-wordings-588300043193",
+      "source_type": "policy",
+      "filename": "abcd-chronic-care---policy-wordings-588300043193.pdf",
+      "sha256": "83ba2ec09bd78302dc74c4863d67b751b7c5ceb51c4478c93b18eaccca3591dc",
+      "page_count": 2,
+      "text_pages": 2,
+      "text_chars": 3603,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.118,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:arogya-sanjeevani-policy-group-pw-103668459667",
+      "source_type": "policy",
+      "filename": "arogya-sanjeevani-policy-group-pw-103668459667.pdf",
+      "sha256": "925748e385a3bceff62a26f1be85b775efe2847f0c23abf3f9f17f3a269a7f6e",
+      "page_count": 33,
+      "text_pages": 33,
+      "text_chars": 84665,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.155,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:arogya-sanjeevani-policy-retail-pw-570443039657",
+      "source_type": "policy",
+      "filename": "arogya-sanjeevani-policy-retail-pw-570443039657.pdf",
+      "sha256": "317a5d6e8ce1e72117132779462ec6276b7fd06758767b92a56d5da74b8b0d25",
+      "page_count": 29,
+      "text_pages": 29,
+      "text_chars": 84232,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.964,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:ayushtreatments-914243884484",
+      "source_type": "policy",
+      "filename": "ayushtreatments-914243884484.pdf",
+      "sha256": "e926757052ea2f6fb71989f10eca64bcbc510050e356ea5f5b41903bc7992f39",
+      "page_count": 1,
+      "text_pages": 1,
+      "text_chars": 865,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.025,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:chomp-pw-433457127673",
+      "source_type": "policy",
+      "filename": "chomp-pw-433457127673.pdf",
+      "sha256": "249fb71deeb579b01e63c7ca41ed3f5730c9f8658b60449d4425998b6694433c",
+      "page_count": 31,
+      "text_pages": 31,
+      "text_chars": 76854,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.993,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:critical-advantage-rider-pw-cis-515499185500",
+      "source_type": "policy",
+      "filename": "critical-advantage-rider-pw-cis-515499185500.pdf",
+      "sha256": "fe5f6ce73f6ae9155a60857b8b7f34bfc7d81cd97b1f156591996102ae3b5f7a",
+      "page_count": 19,
+      "text_pages": 19,
+      "text_chars": 47720,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.123,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:critical-illness-policy-wordings-361994503788",
+      "source_type": "policy",
+      "filename": "critical-illness-policy-wordings-361994503788.pdf",
+      "sha256": "ce8681156a1deb176ca95e1d6b1c66e82152c54d0adb12e03ff52d739ce75769",
+      "page_count": 23,
+      "text_pages": 23,
+      "text_chars": 57131,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.289,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:cumulative-bonus-plus-group-1-855251331096",
+      "source_type": "policy",
+      "filename": "cumulative-bonus-plus-(group)(1)-855251331096.pdf",
+      "sha256": "4db276fd69fc2f7c45e98f51e6351adb3dcdcc059497d7b8b6f1a58364709967",
+      "page_count": 1,
+      "text_pages": 1,
+      "text_chars": 1820,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.066,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:cumulative-bonus-plus-219401572140",
+      "source_type": "policy",
+      "filename": "cumulative-bonus-plus-219401572140.pdf",
+      "sha256": "aba9ebaea338a09711d87ff795cb4935ecaebdd7de6dec2fed0818f6c33fbf39",
+      "page_count": 1,
+      "text_pages": 1,
+      "text_chars": 1834,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.052,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:day2day-pw-476258543812",
+      "source_type": "policy",
+      "filename": "day2day-pw-476258543812.pdf",
+      "sha256": "d11b96bc9f142291c2784cd9dba00bd3105a9c1463137a26827eb0da972407c1",
+      "page_count": 20,
+      "text_pages": 20,
+      "text_chars": 54968,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.322,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:dengue-cis-pw-671855809030",
+      "source_type": "policy",
+      "filename": "dengue-cis-pw-671855809030.pdf",
+      "sha256": "4b68699ec1d6736c47cf0c9d707d36c870503933e2d4c91a8faefb7c4312d913",
+      "page_count": 24,
+      "text_pages": 24,
+      "text_chars": 61641,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.621,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:energy-combined-pw-cis-919573709506",
+      "source_type": "policy",
+      "filename": "energy-combined-pw-cis-919573709506.pdf",
+      "sha256": "aabd73e02e8683ae59ada9f763d372b1ad2fe951eecb69115fc7f94b1a8cd6c4",
+      "page_count": 42,
+      "text_pages": 42,
+      "text_chars": 99335,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.493,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:equicover-health-cis-pw-108534555408",
+      "source_type": "policy",
+      "filename": "equicover-health-cis-pw-108534555408.pdf",
+      "sha256": "e141d02673a86b10330cbdda2aa6287d57f8665360ed6bc5d08d19a10a995064",
+      "page_count": 31,
+      "text_pages": 31,
+      "text_chars": 94390,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.245,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:excluded-hospital1",
+      "source_type": "policy",
+      "filename": "excluded-hospital1.pdf",
+      "sha256": "7ecbfa5f4d977896c003071c26b1df468616374a9ce7fd6ce21c51201f00ec0b",
+      "page_count": 113,
+      "text_pages": 113,
+      "text_chars": 248941,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_policy_or_out_of_scope"
+      ],
+      "read_error": null,
+      "inventory_seconds": 9.367,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:group-health-insurance-pw-100009864323",
+      "source_type": "policy",
+      "filename": "group-health-insurance---pw-100009864323.pdf",
+      "sha256": "889519a2ab73436e5e47f6735466bfb0531d1af6b2af9509b1461b8395a54987",
+      "page_count": 87,
+      "text_pages": 87,
+      "text_chars": 229027,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 6.871,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:group-mediclaim-insurance-pw-430387928882",
+      "source_type": "policy",
+      "filename": "group-mediclaim-insurance-pw-430387928882.pdf",
+      "sha256": "5576aeace1e31f5166d1bef6b155583f88e11a457e55762b9998e4b6dc3316fc",
+      "page_count": 54,
+      "text_pages": 54,
+      "text_chars": 141752,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.727,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:group-opd-care-add-on-pw-860894653556",
+      "source_type": "policy",
+      "filename": "group-opd-care-(add-on)-pw-860894653556.pdf",
+      "sha256": "eaebaef1b519cf1edb22e5607be11b95a53db0932a39919ddc4d66068eb9db74",
+      "page_count": 5,
+      "text_pages": 5,
+      "text_chars": 14131,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy",
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.414,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:hdfc-ergo-group-protect-pw-509160030752",
+      "source_type": "policy",
+      "filename": "hdfc-ergo-group-protect-pw-509160030752.pdf",
+      "sha256": "31d2a4107ff0410b8dcbf725f7922fb5d2d68fbd6376d4a1751ee4f293e5555d",
+      "page_count": 44,
+      "text_pages": 44,
+      "text_chars": 128606,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.005,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:hdfc-group-health-insurance-pw-96104533042",
+      "source_type": "policy",
+      "filename": "hdfc-group-health-insurance-pw-96104533042.pdf",
+      "sha256": "2b7582686b6cb00ecff61bd5a3ad70de17d1fb37d0b2e60e4ed7bdb374d6a7f5",
+      "page_count": 41,
+      "text_pages": 41,
+      "text_chars": 106520,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.25,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:hdfcergosecure4in1-newadd-21-05-2026-pw-962455142325",
+      "source_type": "policy",
+      "filename": "HDFCERGOSecure4in1-NEWADD-21-05-2026-PW-962455142325.pdf",
+      "sha256": "69455a324a8c8694550929c5f4903f0237ac27a820c2db0f0503618d4427392e",
+      "page_count": 158,
+      "text_pages": 154,
+      "text_chars": 509016,
+      "text_layer_density": 0.974684,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 13.363,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:health-suraksha-top-up-plus-pw-638815876665",
+      "source_type": "policy",
+      "filename": "health-suraksha-top-up-plus-pw-638815876665.pdf",
+      "sha256": "1f6a397c5e36be7e2227a95bb16e38f1d7282bcf12315a827ba3e9f3f29137bf",
+      "page_count": 31,
+      "text_pages": 31,
+      "text_chars": 85923,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.714,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:health-suraksha-top-up-pro-policy-wording-760793548770",
+      "source_type": "policy",
+      "filename": "health-suraksha-top-up_pro_policy-wording-760793548770.pdf",
+      "sha256": "34704194599b2df6b7b7e00902f414227e2ce48f8467af90ee81aa7542596487",
+      "page_count": 33,
+      "text_pages": 33,
+      "text_chars": 87082,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.614,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:home-credit-assure-pw-1-351111390728",
+      "source_type": "policy",
+      "filename": "home-credit-assure-pw(1)-351111390728.pdf",
+      "sha256": "ea48d8ff4b6d5ad733bda1e1782e1c342395a0128cbb50ce4e394ff20b73df1d",
+      "page_count": 58,
+      "text_pages": 58,
+      "text_chars": 153823,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.704,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:hospital-cash-sep-2021-131167290320",
+      "source_type": "policy",
+      "filename": "hospital-cash-sep-2021-131167290320.pdf",
+      "sha256": "ac8254490fd035c617ccbc9209eaf7be5975d68df098b4d75a352513c3f94fab",
+      "page_count": 25,
+      "text_pages": 25,
+      "text_chars": 66860,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.715,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:hospital-daily-cash-pw-80519085646",
+      "source_type": "policy",
+      "filename": "hospital-daily-cash-pw-80519085646.pdf",
+      "sha256": "c074cb784a012144a2cd1fd562226120d4326c39d6b60861d4cb2f785d19c874",
+      "page_count": 16,
+      "text_pages": 16,
+      "text_chars": 41643,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.898,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:ican-enhance-516743223207",
+      "source_type": "policy",
+      "filename": "ican-enhance-516743223207.pdf",
+      "sha256": "08524a2c6f60636baae4b145dc9f2c497ce3e890dd7da25f0de252b447c64cdc",
+      "page_count": 27,
+      "text_pages": 27,
+      "text_chars": 73226,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.691,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:ican-essential-102186638081",
+      "source_type": "policy",
+      "filename": "ican-essential-102186638081.pdf",
+      "sha256": "d5489bdc30cea652a8c1ca99c9dad613a6083dedf549805e35683265da82edf3",
+      "page_count": 27,
+      "text_pages": 27,
+      "text_chars": 70778,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.612,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-elite-sep-2021-62450688630",
+      "source_type": "policy",
+      "filename": "individual-personal-accident---elite---sep-2021-62450688630.pdf",
+      "sha256": "a8c5d3932527546896878c58bfd5e8697e6b11be4a2a82e4395d9b33c0518da2",
+      "page_count": 35,
+      "text_pages": 35,
+      "text_chars": 96452,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.848,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-essential-sep-2021-229434268364",
+      "source_type": "policy",
+      "filename": "individual-personal-accident---essential--sep-2021-229434268364.pdf",
+      "sha256": "afbb97ad96e2c181cda3c619a54d19a635042b510d63a5361c5e7baf3e0f24d9",
+      "page_count": 31,
+      "text_pages": 31,
+      "text_chars": 82513,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.139,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-premium-sep-2021-225544775475",
+      "source_type": "policy",
+      "filename": "individual-personal-accident---premium--sep-2021-225544775475.pdf",
+      "sha256": "5c5ffdfa6e04f33f84e590440ffdc18ae83260867d8c0cf46030c20fea32d102",
+      "page_count": 29,
+      "text_pages": 29,
+      "text_chars": 80541,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.301,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-advance-sep-2021-406216828418",
+      "source_type": "policy",
+      "filename": "individual-personal-accident--advance---sep-2021-406216828418.pdf",
+      "sha256": "829675b787b84785f5c989818b79563d8c6364ced30d561e06fe9cadbeb681d7",
+      "page_count": 33,
+      "text_pages": 33,
+      "text_chars": 91509,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.036,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:individual-personal-accident-standard-sep-2021-443358790825",
+      "source_type": "policy",
+      "filename": "individual-personal-accident--standard---sep-2021-443358790825.pdf",
+      "sha256": "012b7194952c2c440a07007154c75928041dfa25545ce7251e4c5228432bb525",
+      "page_count": 25,
+      "text_pages": 25,
+      "text_chars": 74509,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.316,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:ipa-rider-pww-86653459419",
+      "source_type": "policy",
+      "filename": "ipa-rider---pww-86653459419.pdf",
+      "sha256": "858994f73356b934c77e87f88d8a305e1a6fb8a568bf95efeb9b03b5b817cce6",
+      "page_count": 17,
+      "text_pages": 17,
+      "text_chars": 44658,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.536,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:janata-personal-accident-cis-450481960912",
+      "source_type": "policy",
+      "filename": "janata-personal-accident-cis-450481960912.pdf",
+      "sha256": "769618a52b6c9e5208511a77cbaed8c834932c6119786ab3862ce735adeae755",
+      "page_count": 22,
+      "text_pages": 22,
+      "text_chars": 63861,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.849,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:limitlessv01-772632346631",
+      "source_type": "policy",
+      "filename": "limitlessV01-772632346631.pdf",
+      "sha256": "51385681fcb4e5d4a4cfc9308e27ba0d8429ab8174056dc2b499922785edd2a4",
+      "page_count": 6,
+      "text_pages": 6,
+      "text_chars": 13337,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.366,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:list-of-withdrawn-product-1-411527700526",
+      "source_type": "policy",
+      "filename": "list-of-withdrawn-product-1-411527700526.pdf",
+      "sha256": "e2560750d02b1d4b61d717b4909988f64fbaa310364cb4b5dc05d7fd8b4e2fb5",
+      "page_count": 24,
+      "text_pages": 24,
+      "text_chars": 35958,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_policy_or_out_of_scope"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.011,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:maxima-pw-cis-418068097035",
+      "source_type": "policy",
+      "filename": "maxima-pw-cis-418068097035.pdf",
+      "sha256": "9b5e71e74e670b1e07fb102c35c631323fef8a6e7ee52f19d51559a867e2bfdf",
+      "page_count": 35,
+      "text_pages": 35,
+      "text_chars": 95976,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.652,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:mosquito-disease-protection-policy-group-pw-327260039211",
+      "source_type": "policy",
+      "filename": "mosquito-disease-protection-policy-group-pw-327260039211.pdf",
+      "sha256": "67071b6516b6cc77df23aa12bd82dfe3dcaf996c0bbac155d2becf34a49ced94",
+      "page_count": 34,
+      "text_pages": 34,
+      "text_chars": 82907,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.176,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:my-credit-personal-accident-group-pww-623813790410",
+      "source_type": "policy",
+      "filename": "my-credit-personal-accident-group---pww-623813790410.pdf",
+      "sha256": "cadabc9ef9b0a7a9902bb0811ba9a50124f8c1107e3f75e23c40f211f9d0fcc1",
+      "page_count": 21,
+      "text_pages": 21,
+      "text_chars": 52958,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy",
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.275,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:my-health-suraksha-old-pws-913598733398",
+      "source_type": "policy",
+      "filename": "my-health-suraksha_old_pws-913598733398.pdf",
+      "sha256": "513c2653bd5ba685ad4dbe91093af68907aee8ba8d8abe381b5dca47fb473825",
+      "page_count": 40,
+      "text_pages": 40,
+      "text_chars": 149643,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.496,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:my-health-women-suraksha-890200567473",
+      "source_type": "policy",
+      "filename": "my_health_Women_Suraksha-890200567473.pdf",
+      "sha256": "945c5389a2dac8b377a2c7b1bfbf698a2ae700f1a75f0345bdbff29c4224cbbe",
+      "page_count": 58,
+      "text_pages": 58,
+      "text_chars": 126191,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.232,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:mycredit-comprehensive-suraksha-pw-215860523300",
+      "source_type": "policy",
+      "filename": "mycredit-comprehensive-suraksha-pw-215860523300.pdf",
+      "sha256": "7ee77d7acf126b29d2ed93be7086e6f07d12b75493081a81ad483f71cc53861e",
+      "page_count": 86,
+      "text_pages": 86,
+      "text_chars": 222687,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 6.227,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:myhealth-critical-illness-pww-593808504989",
+      "source_type": "policy",
+      "filename": "myhealth-critical-illness---pww-593808504989.pdf",
+      "sha256": "9a58cbf56e33117225ce21f69311e25584d2a72d176c6d1cacf4418522867450",
+      "page_count": 35,
+      "text_pages": 35,
+      "text_chars": 103234,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.697,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:myhealth-critical-suraksha-plus-pw-954531935739",
+      "source_type": "policy",
+      "filename": "myhealth-critical-suraksha-plus-pw-954531935739.pdf",
+      "sha256": "481ff701cb233d7b1291922e35410bb741198d19cfb5fe24694362da43373a26",
+      "page_count": 45,
+      "text_pages": 45,
+      "text_chars": 118393,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.849,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:myhealth-koti-suraksha-pw-327779800227",
+      "source_type": "policy",
+      "filename": "myhealth-koti-suraksha-pw-327779800227.pdf",
+      "sha256": "4a1c8e53b46ce285a498dfde4f82240b00b0bb3a1cbfde402a1463b0e1164d8c",
+      "page_count": 74,
+      "text_pages": 74,
+      "text_chars": 195278,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 8.942,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:myhealth-medisure-super-top-up-insurance-569138917326",
+      "source_type": "policy",
+      "filename": "myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+      "sha256": "eb4984bd31cc9b855cbf6772cb8d0e2176f3dbec6604c5b5144df9367d419d6c",
+      "page_count": 35,
+      "text_pages": 35,
+      "text_chars": 93114,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.914,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:myhealth-suraksha-pww-533762769949",
+      "source_type": "policy",
+      "filename": "myhealth-suraksha---pww-533762769949.pdf",
+      "sha256": "379e0c7466a5b0736e91567a62f41cc12f60a62679d489e7d4d2ba71bda7cd8e",
+      "page_count": 34,
+      "text_pages": 34,
+      "text_chars": 138345,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.53,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:myhealth-suraksha-hospital-cash-add-on-pw-41725000809",
+      "source_type": "policy",
+      "filename": "myhealth-suraksha-hospital-cash-add-on-pw-41725000809.pdf",
+      "sha256": "6e8ec3cf2b1ccc42c95af6fbe10d628aa5ca3c4507d586c25139e487161f4dc0",
+      "page_count": 33,
+      "text_pages": 33,
+      "text_chars": 83122,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.773,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:notespertainingtoregulatorychanges2024-892382445782",
+      "source_type": "policy",
+      "filename": "notespertainingtoregulatorychanges2024-892382445782.pdf",
+      "sha256": "9bdf3e5379a494ffe61af7a07496bb0e7333124da45ec72fcf21583435d0352e",
+      "page_count": 4,
+      "text_pages": 4,
+      "text_chars": 3833,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.131,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-cash-policy-wordings-a5-241621764074",
+      "source_type": "policy",
+      "filename": "optima-cash_policy-wordings_a5-241621764074.pdf",
+      "sha256": "6931ad2415bc7a6c6a45a9329eb45fab855f63455fd93860945e1be909692dc0",
+      "page_count": 25,
+      "text_pages": 25,
+      "text_chars": 65873,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.088,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-plus-policy-wordings-579493504477",
+      "source_type": "policy",
+      "filename": "optima-plus-policy-wordings-579493504477.pdf",
+      "sha256": "6c241d17bcbb6fe2996937f980366169e5e9ef207e24454b8c9cf8625e2958b9",
+      "page_count": 29,
+      "text_pages": 29,
+      "text_chars": 77520,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.234,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-secure-revision-pw",
+      "source_type": "policy",
+      "filename": "optima-secure-revision-pw.pdf",
+      "sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+      "page_count": 53,
+      "text_pages": 53,
+      "text_chars": 150027,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.445,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-senior-combined-pw-cis-hegi-757265377962",
+      "source_type": "policy",
+      "filename": "optima-senior-combined-pw-cis-hegi-757265377962.pdf",
+      "sha256": "d503fb5f08662dad357fb9c1a5d0c8139313dfbac52391440eeef86395be8545",
+      "page_count": 32,
+      "text_pages": 32,
+      "text_chars": 78336,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.055,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-super-combined-pw-cis-hegi-503744224757",
+      "source_type": "policy",
+      "filename": "optima-super-combined-pw-cis-hegi-503744224757.pdf",
+      "sha256": "f685db79ca3696ffc904b08cdf002541a3e82681e9aa1e80499a83130af9c1e6",
+      "page_count": 33,
+      "text_pages": 33,
+      "text_chars": 87161,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 4.643,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-vital-oct-2021-983646956725",
+      "source_type": "policy",
+      "filename": "optima-vital---oct-2021-983646956725.pdf",
+      "sha256": "6bf4fa4993690a133fdd5997346c5639b49cff228f31e184d50e68dc3de13119",
+      "page_count": 28,
+      "text_pages": 28,
+      "text_chars": 73557,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.06,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optima-wellbeing-add-on-pw-v01-579832232731",
+      "source_type": "policy",
+      "filename": "optima-wellbeing-(add-on)-pw-V01-579832232731.pdf",
+      "sha256": "7d9f75233611c51a2fa38693737619665cacbc93e9a2ac79ef23f95c72a26cfe",
+      "page_count": 5,
+      "text_pages": 5,
+      "text_chars": 14323,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.478,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:optimasecureclaimform",
+      "source_type": "policy",
+      "filename": "OptimaSecureClaimForm.pdf",
+      "sha256": "ab95319991cb9c68f907dfd015e041d5585087fe18f5cf7527361a821668203e",
+      "page_count": 8,
+      "text_pages": 8,
+      "text_chars": 19889,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_policy_or_out_of_scope"
+      ],
+      "read_error": null,
+      "inventory_seconds": 7.062,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:parenthood-613771733087",
+      "source_type": "policy",
+      "filename": "parenthood-613771733087.pdf",
+      "sha256": "79f7a05830b5428f2ab140a23e7e1b333fd4e225eec36dfcf9b4f592952f723c",
+      "page_count": 4,
+      "text_pages": 4,
+      "text_chars": 9397,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.927,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policy-wordings-hca-shakti-605012200456",
+      "source_type": "policy",
+      "filename": "policy-wordings_hca-shakti-605012200456.pdf",
+      "sha256": "f1560461b5358cf530fb09606ab54f2c6f69b44c62754b1626bdcad89ecbe6ec",
+      "page_count": 110,
+      "text_pages": 110,
+      "text_chars": 276642,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 12.777,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-easyhealth-114935539788",
+      "source_type": "policy",
+      "filename": "PolicyWordings_EasyHealth-114935539788.pdf",
+      "sha256": "8bc1e390905fb2bb29723b0b04f81af8eda98fe35e392be2433fdcae2ecf4760",
+      "page_count": 52,
+      "text_pages": 52,
+      "text_chars": 121653,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 6.957,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-essentialpersonalaccident-246954329116",
+      "source_type": "policy",
+      "filename": "PolicyWordings_EssentialPersonalAccident-246954329116.pdf",
+      "sha256": "bc3b8af57de94d3f207d128dbeb69599091f78e64df296249ea7eb0cb6a964b0",
+      "page_count": 8,
+      "text_pages": 8,
+      "text_chars": 16603,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_non_health"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.73,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-healthwallet-486034103328",
+      "source_type": "policy",
+      "filename": "PolicyWordings_HealthWallet-486034103328.pdf",
+      "sha256": "34e172de00ebb31d441af886d7ecec6c2010512a6a90587fdccc3666b9219404",
+      "page_count": 48,
+      "text_pages": 48,
+      "text_chars": 111499,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.647,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-limitless-727294559278",
+      "source_type": "policy",
+      "filename": "Policywordings_Limitless-727294559278.pdf",
+      "sha256": "f050c2624ce7fafb87743413c17b55ba48dceef3d0e81ca96f70d93094a4d426",
+      "page_count": 5,
+      "text_pages": 5,
+      "text_chars": 13090,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.589,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-myoptimasecure-76673175551",
+      "source_type": "policy",
+      "filename": "PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1",
+      "page_count": 69,
+      "text_pages": 69,
+      "text_chars": 172812,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 5.819,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-optimarestore-811520192624",
+      "source_type": "policy",
+      "filename": "PolicyWordings_OptimaRestore-811520192624.pdf",
+      "sha256": "0058f205f552a171befda30071681626d19b4f8f116baa986d6318b3dae66907",
+      "page_count": 53,
+      "text_pages": 53,
+      "text_chars": 127152,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.957,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-optimawellbeing-add-on-202041347369",
+      "source_type": "policy",
+      "filename": "PolicyWordings_OptimaWellbeing(Add-on)-202041347369.pdf",
+      "sha256": "a58853211f45d9a0cb18112ec3e304ddbaca6b896bf91ac602d9a2425d4c7fe9",
+      "page_count": 8,
+      "text_pages": 8,
+      "text_chars": 15521,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.554,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-seriousillnessbooster-941452609852",
+      "source_type": "policy",
+      "filename": "Policywordings_SeriousIllnessBooster-941452609852.pdf",
+      "sha256": "90c425d992a6029a6704d8fd1b896d3443d4b9157efa1da3a3c7b8ed42da209d",
+      "page_count": 7,
+      "text_pages": 7,
+      "text_chars": 16638,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.575,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:policywordings-unlimitedrestore-addon-220558092606",
+      "source_type": "policy",
+      "filename": "PolicyWordings_UnlimitedRestore(Addon)-220558092606.pdf",
+      "sha256": "39539e8a3fb00ed2665e6b655266ce9f2d41830cc18be0911ec221e49992e318",
+      "page_count": 1,
+      "text_pages": 1,
+      "text_chars": 1980,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.06,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:pradhan-mantri-suraksha-bima-yojana-pmsby-1-443784640034",
+      "source_type": "policy",
+      "filename": "pradhan-mantri-suraksha-bima-yojana-(pmsby)(1)-443784640034.pdf",
+      "sha256": "64430cd94e5906c72a98d8b1b3f45ac0b8a428a962a588f688876a5f0552874b",
+      "page_count": 17,
+      "text_pages": 17,
+      "text_chars": 43047,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.18,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:protector-rider-sep-2021-706687369885",
+      "source_type": "policy",
+      "filename": "protector-rider---sep-2021-706687369885.pdf",
+      "sha256": "383644c03eebf2dd21a6cb5860c24dd1056687bb243658d40767f98f076a4085",
+      "page_count": 17,
+      "text_pages": 17,
+      "text_chars": 45625,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.335,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:revisedproductlist-26-06-2026-931240427032",
+      "source_type": "policy",
+      "filename": "RevisedProductList_26_06_2026-931240427032.pdf",
+      "sha256": "7d2fd05acd1da7440abf4fade53acc295cdac1fc2a91665df1bd7f7edf293825",
+      "page_count": 4,
+      "text_pages": 4,
+      "text_chars": 7186,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.35,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:sarv-suraksha-plus-group-pw-101464007196",
+      "source_type": "policy",
+      "filename": "sarv-suraksha-plus-group-pw-101464007196.pdf",
+      "sha256": "0ac87f39dd6cd1a29642ec9e24e371969dda9e8fd2bc01463693cc9d0c8e99ae",
+      "page_count": 124,
+      "text_pages": 124,
+      "text_chars": 342396,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy"
+      ],
+      "read_error": null,
+      "inventory_seconds": 13.774,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:stay-fit-to-benefit-454777783564",
+      "source_type": "policy",
+      "filename": "stay-fit-to-benefit-454777783564.pdf",
+      "sha256": "eb4c2577ea2813e9a3261ef0949c2a9f1af181667f1d667110303dee01e5d89f",
+      "page_count": 12,
+      "text_pages": 12,
+      "text_chars": 29314,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.828,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:surrogacy-and-oocyte-protect-6557763009",
+      "source_type": "policy",
+      "filename": "surrogacy-and-oocyte-protect-6557763009.pdf",
+      "sha256": "2b38f951d13c4da827e0e3fe5dabcff66ee710a2916e10029c86fbdcc3055757",
+      "page_count": 5,
+      "text_pages": 5,
+      "text_chars": 12052,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.345,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:unlimited-restore-add-on-pwv01-273354371763",
+      "source_type": "policy",
+      "filename": "unlimited-restore-(add-on)---pwV01-273354371763.pdf",
+      "sha256": "7db08765885ee1f74d8d4ba8dad5ddd935de3c1a7bf792e7c1becf6a3ce6e869",
+      "page_count": 1,
+      "text_pages": 1,
+      "text_chars": 1904,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 0.062,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:wellness-corner-group-endorsement-wording-338234546768",
+      "source_type": "policy",
+      "filename": "wellness-corner(group)-endorsement-wording-338234546768.pdf",
+      "sha256": "76b75b7875dee685c371a8ba6da09364cfe3ce3523c10041457cd942b33095fb",
+      "page_count": 17,
+      "text_pages": 17,
+      "text_chars": 41820,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "possible_group_policy",
+        "possible_rider_or_addendum"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.192,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "policy:wellness-corner-endorsment-document-2-171897235418",
+      "source_type": "policy",
+      "filename": "wellness-corner-endorsment-document-(2)-171897235418.pdf",
+      "sha256": "fd8ea7a63186d7fa0f0f198b31efa4165643c836c90ff2a1d46153e043fe498b",
+      "page_count": 18,
+      "text_pages": 18,
+      "text_chars": 41640,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "policy_scope_and_identity_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.196,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "regulatory:5-master-circular-on-health-insurance-business-2024",
+      "source_type": "regulatory",
+      "filename": "5. Master Circular on Health Insurance Business 2024.pdf",
+      "sha256": "fdc70264ce307e0c0ead2de442881c907a03a638477c03a7aaf473d3cc139134",
+      "page_count": 17,
+      "text_pages": 17,
+      "text_chars": 29014,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "regulatory_scope_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.094,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "regulatory:consolidated-health-insurance-regulations-2016-with-amendments",
+      "source_type": "regulatory",
+      "filename": "CONSOLIDATED HEALTH INSURANCE REGULATIONS 2016 WITH AMENDMENTS.pdf",
+      "sha256": "cac0e6316e19d94d3451f4b1352f956187cdba18bdf9620cfa33e9985fb97600",
+      "page_count": 38,
+      "text_pages": 38,
+      "text_chars": 78464,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "regulatory_scope_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 5.625,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "regulatory:irdai-insurance-products-regulations-2024",
+      "source_type": "regulatory",
+      "filename": "IRDAI--Insurance-Products--Regulations--2024.pdf",
+      "sha256": "fa6a9e43832d0fe0c4d2b329532efff46485b261cbc7b70b82e8878a5fa2ffa8",
+      "page_count": 18,
+      "text_pages": 18,
+      "text_chars": 64650,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "regulatory_scope_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 3.023,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "regulatory:irdai-protection-of-policyholder-s-interests-operations-and-allied-matters-of-insurers-regulations-2024",
+      "source_type": "regulatory",
+      "filename": "IRDAI--Protection-of--Policyholder-s-Interests--operations-and-allied-matters-of-insurers--Regulations--2024.pdf",
+      "sha256": "82893c34551fe6d67bcbf6eb72aacb3ccd740c76f6631bcda5cdaa92c54b6386",
+      "page_count": 15,
+      "text_pages": 15,
+      "text_chars": 56355,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "regulatory_scope_review",
+        "scanned_or_text_layer_review_required"
+      ],
+      "read_error": null,
+      "inventory_seconds": 1.572,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "regulatory:irdai-third-party-administrators-health-services-regulations-2016-amended-up-to-30-07-2026",
+      "source_type": "regulatory",
+      "filename": "IRDAI--Third-Party-Administrators--Health-Services--Regulations--2016--amended-up-to-30.07.2026-.pdf",
+      "sha256": "1cab54b7515f1877918ee19efc8d28488fce23dc6b4d4be9d24e77fed30d318e",
+      "page_count": 35,
+      "text_pages": 35,
+      "text_chars": 95989,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "regulatory_scope_review"
+      ],
+      "read_error": null,
+      "inventory_seconds": 2.853,
+      "corpus_version": "corpus-v1.0"
+    },
+    {
+      "doc_id": "regulatory:master-circular-on-protection-of-policyholders-interests-2024",
+      "source_type": "regulatory",
+      "filename": "Master Circular on Protection of Policyholders' interests 2024.pdf",
+      "sha256": "5d97b2c7a0d20e4dcf03e74872697c240af694c7ab84a5d7ed006b3bca18ccf5",
+      "page_count": 106,
+      "text_pages": 106,
+      "text_chars": 295696,
+      "text_layer_density": 1.0,
+      "audit_status": "pending",
+      "quarantined": true,
+      "quarantine_reasons": [
+        "owner_audit_pending"
+      ],
+      "review_hints": [
+        "regulatory_scope_review",
+        "scanned_or_text_layer_review_required"
+      ],
+      "read_error": null,
+      "inventory_seconds": 38.736,
+      "corpus_version": "corpus-v1.0"
+    }
+  ],
+  "duplicate_groups": [],
+  "inventory_errors": [],
+  "audit_note": "Filename signals are review hints only. Every record remains pending and quarantined until owner audit."
+}

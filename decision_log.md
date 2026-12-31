@@ -30,7 +30,9 @@ Options matrix:
 - pypdfium2: fast rendering and text access, layout logic still custom. Empirical candidate.
 - Docling class heavy loader: deferred out of Run 1 due install and runtime weight; reconsider tomorrow only if local candidates fail gates.
 
-Decision rule: select by torture-set extraction quality, defect transparency, runtime, licence, and reproducibility. Record failures with `doc_id` and PDF page.
+Run 1 evidence: the selected 61-page torture set is `day2day-pw-476258543812` (20 pages), `critical-illness-policy-wordings-361994503788` (23 pages), and `irdai-insurance-products-regulations-2024` (18 pages). Dataset SHA-256: `94c475140c21e7f9a72236e84a2c280f048c4320eee5f408980090b8afc8dede`. `pdfplumber` thin-border mode found 41 tables and 487 non-empty cells with zero page errors; `pdfplumber` default found zero tables and zero page errors. pypdf extracted 176,749 characters in 5.099 seconds; pypdfium2 extracted 176,753 characters in 0.830 seconds. Thin-border pdfplumber extracted 172,671 characters in 15.343 seconds. These are mechanics, not correctness labels.
+
+Decision: `pdfplumber_thin_border` is the Run 1 provisional loader baseline because it uniquely preserved table structure in the measured candidates and had no page extraction errors. Status remains `Proposed (Provisional)`; extracted table correctness, column order, and policy clause fidelity require owner page review before approval. Evidence: `reports/spikes/adr-02/run1.json` and `reports/spikes/adr-02/run1.md`. Package versions and installed licence metadata are recorded there; primary licence-source verification remains an owner review item.
 
 Interview Defense: loader choice is proven on pages that break insurance wordings, not on average text volume. Defect flags matter as much as extracted characters because defective governing evidence must abstain.
 
@@ -48,7 +50,9 @@ Options matrix:
 - SQLite FTS5 lexical index: embedded, transactional, profile-scoped pointer, no extra service. Baseline candidate.
 - rank_bm25: simple Python BM25, weaker persistence and filtering integration. Empirical candidate.
 
-Decision rule: select by bundle completeness, citation precision, index build time, query latency, and metadata integrity.
+Run 1 evidence: the same three-document 18-24 page subset yielded 78 clause-boundary chunks, 74 clause-plus-exception bundles, 175 section windows, and 115 table-aware candidates. The clause-plus-exception candidate had 71/74 chunks with a detected clause ID and 68/74 with a detected section path; table-aware produced 71/115 and 68/115. Max chunk lengths reached 55,827 characters, so large/unqualified chunks are not acceptable retrieval evidence and require rule-aware splitting or quarantine. FTS5 and rank_bm25 build/query timings and runtime versions are in `reports/spikes/adr-03/run1.json` and `reports/spikes/adr-03/run1.md`; no independent relevance labels were available.
+
+Decision: `clause_plus_exception_bundle` is the Run 1 provisional chunker because it best aligns with the locked governing-rule completeness unit; oversized, unqualified, and table-only chunks remain excluded until metadata and rule structure are audited. `SQLite FTS5` is the provisional lexical index because it provides embedded persistence and metadata filtering without another service. These are provisional architecture baselines, not measured relevance winners. Status remains `Proposed (Provisional)` pending owner review.
 
 Interview Defense: chunking is a legal-completeness decision disguised as a retrieval parameter. The bundle, not the nearest paragraph, is the unit of safe answering.
 

@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "citation_id": {
+      "title": "Citation Id",
+      "type": "string"
+    },
+    "chunk_id": {
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "policy",
+        "regulatory"
+      ],
+      "title": "Source Type",
+      "type": "string"
+    },
+    "section_path": {
+      "title": "Section Path",
+      "type": "string"
+    },
+    "clause_id": {
+      "title": "Clause Id",
+      "type": "string"
+    },
+    "pdf_page_start": {
+      "minimum": 1,
+      "title": "Pdf Page Start",
+      "type": "integer"
+    },
+    "pdf_page_end": {
+      "minimum": 1,
+      "title": "Pdf Page End",
+      "type": "integer"
+    },
+    "excerpt_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Excerpt Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "citation_id",
+    "chunk_id",
+    "doc_id",
+    "source_type",
+    "section_path",
+    "clause_id",
+    "pdf_page_start",
+    "pdf_page_end",
+    "excerpt_hash"
+  ],
+  "title": "EvidenceReference",
+  "type": "object"
+}

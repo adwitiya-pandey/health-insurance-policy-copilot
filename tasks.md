@@ -7,21 +7,21 @@ Autonomous runs mark gate-passing Must tasks `ready_for_review`. Owner review pr
 
 | ID | Task | Requirements | Status | Evidence | Blocker |
 | --- | --- | --- | --- | --- | --- |
-| T0-01 | Verify handover files present and unchanged: design, decision log, AGENTS, tasks, preflight checklist, field schema, evaluation spec, skills, deep diff prompt | R22 | todo | Run 1 handoff |  |
-| T0-02 | Scaffold src layout, pyproject, uv.lock, configs, package modules | R21, R22 | todo | Tests |  |
-| T0-03 | Implement Pydantic contracts and generate schemas under `schemas/` | R06, R07, R13 | todo | Schema drift test |  |
-| T0-04 | Implement `scripts/preflight_check.py` with bootstrap, retrieval, and acceptance stages | R21, R22 | todo | Bootstrap preflight JSON |  |
-| VS1-01 | Inventory 83 PDFs, compute SHA-256, page count, text-layer density | R15, R18 | todo | Manifest report |  |
-| VS1-02 | Audit document role, line of business, duplicates, quarantine state | R15 | todo | Quarantine report |  |
-| VS1-03 | Run ADR-02 loader spike on 18 to 24 page torture set | R16, R24 | todo | `reports/spikes/adr-02/` |  |
-| VS1-04 | Extract non-quarantined PDFs with reading order, hygiene, boilerplate exclusion, table handling | R16 | todo | Extraction report |  |
-| VS1-05 | Chunk by governing rule with qualified metadata and deterministic reference fields | R17 | todo | Chunk report |  |
-| VS1-06 | Run ADR-03 chunking and lexical spike | R17, R24 | todo | `reports/spikes/adr-03/` |  |
-| VS1-07 | Build full SQLite FTS5 lexical index for non-quarantined documents | R03, R18 | todo | Index pointer |  |
-| VS1-08 | Build capped vector smoke index on 5 to 8 flagship PDFs plus in-scope IRDAI, maximum 10 minutes, or log `SKIPPED_NOT_CACHED` | R03, R18 | todo | Index report |  |
-| VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | todo | Run 1 handoff |  |
+| T0-01 | Verify handover files present and unchanged: design, decision log, AGENTS, tasks, preflight checklist, field schema, evaluation spec, skills, deep diff prompt | R22 | ready_for_review | `reports/runs/run1_handoff.md` | Owner-provided edit to `prompts/run1_coding_agent.md` preserved; no frozen requirements/design changes |
+| T0-02 | Scaffold src layout, pyproject, uv.lock, configs, package modules | R21, R22 | ready_for_review | `pyproject.toml`, `uv.lock`, tests |  |
+| T0-03 | Implement Pydantic contracts and generate schemas under `schemas/` | R06, R07, R13 | ready_for_review | `schemas/`, schema drift test |  |
+| T0-04 | Implement `scripts/preflight_check.py` with bootstrap, retrieval, and acceptance stages | R21, R22 | ready_for_review | `reports/preflight/bootstrap_local_cpu.json` | Retrieval preflight fails safely while no audited chunks exist |
+| VS1-01 | Inventory 98 PDFs, compute SHA-256, page count, text-layer density | R15, R18 | ready_for_review | `reports/corpus/manifest.json` | Count override is 98 (92 HDFC ERGO + 6 IRDAI), +15 from frozen 83 estimate |
+| VS1-02 | Audit document role, line of business, duplicates, quarantine state | R15 | blocked | `reports/corpus/quarantine_report.json` | All 98 remain pending/quarantined until owner verifies identity, role, LOB, applicability, and document relationships |
+| VS1-03 | Run ADR-02 loader spike on 18 to 24 page torture set | R16, R24 | ready_for_review | `reports/spikes/adr-02/run1.json` | `pdfplumber_thin_border` provisional; page fidelity and primary licence-source review remain |
+| VS1-04 | Extract non-quarantined PDFs with reading order, hygiene, boilerplate exclusion, table handling | R16 | blocked | `reports/corpus/extraction.json` | 0 audited non-quarantined inputs; no extraction/chunk content admitted |
+| VS1-05 | Chunk by governing rule with qualified metadata and deterministic reference fields | R17 | blocked | `reports/corpus/extraction.json` | Blocked by VS1-02/VS1-04; all per-doc counts 0 |
+| VS1-06 | Run ADR-03 chunking and lexical spike | R17, R24 | ready_for_review | `reports/spikes/adr-03/run1.json` | `clause_exception_bundle` and SQLite FTS5 provisional; heuristic quality and oversized chunks require review |
+| VS1-07 | Build full SQLite FTS5 lexical index for non-quarantined documents | R03, R18 | blocked | `artifacts/indexes/current_local_cpu.json` | Empty FTS5 index only; 0 audited chunks, retrieval preflight fails |
+| VS1-08 | Build capped vector smoke index on 5 to 8 flagship PDFs plus in-scope IRDAI, maximum 10 minutes, or log `SKIPPED_NOT_CACHED` | R03, R18 | ready_for_review | `reports/runs/vector_smoke_run1.json` | `SKIPPED_NOT_CACHED`; no BAAI/bge-small-en-v1.5 found locally |
+| VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | in_progress | Run 1 handoff | Checkpoint commit and final handoff pending |
 
-Run 1 exit gate: manifest covers 83 of 83 documents, quarantine report complete, extraction and chunk reports written, full FTS5 index built, vector smoke completed or explicitly skipped, tests green, checkpoint commit created, handoff written before hard stop.
+Run 1 exit gate: inventory covers 98 of 98 documents and records hashes/status; quarantine review report exists but owner classification is pending; extraction reports 0 admitted documents; ADR spikes are provisional; full-corpus FTS5 is blocked by zero audited chunks; vector smoke is explicitly `SKIPPED_NOT_CACHED`; bootstrap passed, retrieval preflight fails with the audit blocker; tests green; checkpoint commit and handoff remain required. Requirements v1.1 remains unchanged: the Run 1 override is 92 HDFC ERGO + 6 IRDAI (98 total), 15 above the frozen 83-document estimate.
 
 ## Run 2: pure-Python contracts after token reset
 

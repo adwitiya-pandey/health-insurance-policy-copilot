@@ -1,0 +1,13 @@
+{
+  "task": "VS1-08",
+  "status": "SKIPPED_NOT_CACHED",
+  "profile": "local_cpu",
+  "embedder_candidate": "BAAI/bge-small-en-v1.5",
+  "cache_checked": "%USERPROFILE%\\.cache\\huggingface\\hub",
+  "cache_result": "directory not present",
+  "documents_indexed": 0,
+  "elapsed_seconds": 0,
+  "download_attempted": false,
+  "api_calls": 0,
+  "note": "Skipped per Run 1 rule; no Tier A embedder was cached locally."
+}

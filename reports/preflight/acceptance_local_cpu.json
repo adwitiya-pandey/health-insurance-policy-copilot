@@ -1,0 +1,281 @@
+{
+  "profile": "local_cpu",
+  "stage": "acceptance",
+  "generated_at": "2026-12-31T15:43:27.750149+00:00",
+  "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "branch": "feat/vs1-corpus-foundation",
+  "corpus_root": "D:\\projects\\health-insurance-copilot\\data\\raw",
+  "checks": [
+    {
+      "check_id": "git_feature_branch",
+      "status": "pass",
+      "expected": "not main",
+      "observed": "feat/vs1-corpus-foundation",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_pythonutf8",
+      "status": "pass",
+      "expected": "1",
+      "observed": "1",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_git_pager",
+      "status": "pass",
+      "expected": "cat",
+      "observed": "cat",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_hf_hub_offline",
+      "status": "pass",
+      "expected": "1",
+      "observed": "1",
+      "blocking": true
+    },
+    {
+      "check_id": "environment_transformers_offline",
+      "status": "pass",
+      "expected": "1",
+      "observed": "1",
+      "blocking": true
+    },
+    {
+      "check_id": "utf8_smoke",
+      "status": "pass",
+      "expected": "round trip",
+      "observed": "₹ ✓ √ देवनागरी",
+      "blocking": true
+    },
+    {
+      "check_id": "sqlite_fts5",
+      "status": "pass",
+      "expected": "create and query FTS5",
+      "observed": [
+        "clause evidence"
+      ],
+      "blocking": true
+    },
+    {
+      "check_id": "corpus_pdf_split",
+      "status": "pass",
+      "expected": {
+        "hdfc_ergo": 92,
+        "irdai": 6,
+        "total": 98
+      },
+      "observed": {
+        "hdfc_ergo": 92,
+        "irdai": 6,
+        "total": 98
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "corpus_count_delta_from_frozen_baseline",
+      "status": "advisory",
+      "expected": "original baseline 83; launch override 98",
+      "observed": "98 expected by Run 1 override; requirements.md remains unchanged",
+      "blocking": false
+    },
+    {
+      "check_id": "skill_frontmatter",
+      "status": "pass",
+      "expected": "both skill files with YAML frontmatter",
+      "observed": [
+        ".agents\\skills\\code-review\\SKILL.md",
+        ".agents\\skills\\evaluation\\SKILL.md"
+      ],
+      "blocking": true
+    },
+    {
+      "check_id": "uv_lock_present",
+      "status": "pass",
+      "expected": "uv.lock exists",
+      "observed": true,
+      "blocking": true
+    },
+    {
+      "check_id": "uv_lock_consistency",
+      "status": "pass",
+      "expected": "uv lock --check --offline exits 0",
+      "observed": {
+        "returncode": 0,
+        "output": "Resolved 25 packages in 7ms\n"
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "profile_configs",
+      "status": "pass",
+      "expected": "valid base and profile YAML",
+      "observed": [
+        "configs\\base.yaml",
+        "configs\\local_cpu.yaml"
+      ],
+      "blocking": true
+    },
+    {
+      "check_id": "platform",
+      "status": "pass",
+      "expected": "native Windows",
+      "observed": {
+        "platform": "Windows-10-10.0.19045-SP0",
+        "windows_version": "10.0.19045"
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "python",
+      "status": "pass",
+      "expected": "supported Python",
+      "observed": {
+        "version": "3.12.14",
+        "executable": "D:\\projects\\health-insurance-copilot\\.venv\\Scripts\\python.exe"
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "memory",
+      "status": "pass",
+      "expected": "host memory recorded",
+      "observed": {
+        "total_bytes": 8500912128,
+        "available_bytes": 1521496064
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "cpu",
+      "status": "pass",
+      "expected": "physical and logical core count",
+      "observed": {
+        "physical": 4,
+        "logical": 8
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "disk_space",
+      "status": "pass",
+      "expected": "free disk space recorded",
+      "observed": {
+        "total_bytes": 241171427328,
+        "free_bytes": 151022845952
+      },
+      "blocking": false
+    },
+    {
+      "check_id": "avx2",
+      "status": "advisory",
+      "expected": "detected without adding dependency or unknown",
+      "observed": "not probed; no supported built-in Windows API in this script",
+      "blocking": false
+    },
+    {
+      "check_id": "ide_hosted_agent_cli",
+      "status": "advisory",
+      "expected": "inspect only if explicitly configured",
+      "observed": "No CLAUSE_ASSIST_AGENT_CLI configured; IDE-hosted agent",
+      "blocking": false
+    },
+    {
+      "check_id": "manifest_coverage_hash_audit",
+      "status": "pass",
+      "expected": "98 exact files with SHA-256 and audit status",
+      "observed": {
+        "documents": 98,
+        "actual_files": 98,
+        "dataset_hash": "94c475140c21e7f9a72236e84a2c280f048c4320eee5f408980090b8afc8dede"
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "profile_index_pointer",
+      "status": "fail",
+      "expected": "ready, profile-scoped pointer matching corpus and non-empty chunk set",
+      "observed": {
+        "profile": "local_cpu",
+        "status": "blocked_no_audited_chunks",
+        "corpus_version": "corpus-v1.0",
+        "chunking_version": "clause-exception-bundle-v1",
+        "embedding_revision": null,
+        "lexical_configuration": "sqlite_fts5:unicode61",
+        "reranker_revision": null,
+        "index_path": "artifacts\\indexes\\local_cpu.sqlite",
+        "chunk_count": 0,
+        "integrity_check": "pass",
+        "created_at": "2026-12-31T15:42:08.609378+00:00"
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "no_unresolved_duplicate_exposure",
+      "status": "pass",
+      "expected": "no duplicate identity exposed to retrieval",
+      "observed": [],
+      "blocking": true
+    },
+    {
+      "check_id": "lexical_index_file",
+      "status": "pass",
+      "expected": "pointer target exists",
+      "observed": "D:\\projects\\health-insurance-copilot\\artifacts\\indexes\\local_cpu.sqlite",
+      "blocking": true
+    },
+    {
+      "check_id": "retrievable_chunk_metadata",
+      "status": "fail",
+      "expected": "every retrievable chunk has doc_id/source/qualified section/clause/page",
+      "observed": {
+        "chunk_count": 0,
+        "invalid_lines": []
+      },
+      "blocking": true
+    },
+    {
+      "check_id": "generated_schema_drift",
+      "status": "pass",
+      "expected": "all generated schema files match Pydantic contracts",
+      "observed": true,
+      "blocking": true
+    },
+    {
+      "check_id": "field_schema_loads",
+      "status": "pass",
+      "expected": "field_schema.yaml parses with version 1",
+      "observed": true,
+      "blocking": true
+    },
+    {
+      "check_id": "tier_a_embedder_cache",
+      "status": "SKIPPED_NOT_CACHED",
+      "expected": "only check local cache; no download",
+      "observed": "no BAAI/bge-small-en-v1.5 cache found",
+      "blocking": false
+    },
+    {
+      "check_id": "prompt_files",
+      "status": "fail",
+      "expected": "prompt files present with hashes",
+      "observed": [],
+      "blocking": true
+    },
+    {
+      "check_id": "generator_model",
+      "status": "fail",
+      "expected": "pinned local model file configured and hash-verified",
+      "observed": "Run 1 does not configure or cache a generator model",
+      "blocking": true
+    },
+    {
+      "check_id": "offline_network_smoke",
+      "status": "fail",
+      "expected": "zero external requests evidenced",
+      "observed": "not run in Run 1",
+      "blocking": true
+    }
+  ],
+  "passed": false
+}

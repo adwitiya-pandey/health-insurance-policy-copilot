@@ -1,0 +1,140 @@
+{
+  "adr": "ADR-03",
+  "created_at": "2026-12-31T15:40:50.470908+00:00",
+  "status": "measured_owner_quality_review_required",
+  "dataset_hash": "44ea50efa3ec1aad78b90860816ea367cd02c6f55d141bbb3b01535000ec822c",
+  "config_hash": "ce888f0c333675cddd8aa1d9cb0a515edb198c30a86e6a852508445191d9725a",
+  "versions": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "pdfplumber": "0.11.9",
+    "rank_bm25": "0.2.2"
+  },
+  "torture_set": [
+    {
+      "doc_id": "policy:day2day-pw-476258543812",
+      "filename": "day2day-pw-476258543812.pdf",
+      "sha256": "d11b96bc9f142291c2784cd9dba00bd3105a9c1463137a26827eb0da972407c1",
+      "page_count": 20
+    },
+    {
+      "doc_id": "policy:critical-illness-policy-wordings-361994503788",
+      "filename": "critical-illness-policy-wordings-361994503788.pdf",
+      "sha256": "ce8681156a1deb176ca95e1d6b1c66e82152c54d0adb12e03ff52d739ce75769",
+      "page_count": 23
+    },
+    {
+      "doc_id": "regulatory:irdai-insurance-products-regulations-2024",
+      "filename": "IRDAI--Insurance-Products--Regulations--2024.pdf",
+      "sha256": "fa6a9e43832d0fe0c4d2b329532efff46485b261cbc7b70b82e8878a5fa2ffa8",
+      "page_count": 18
+    }
+  ],
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+    "command": "uv run --frozen --python 3.12 python scripts/chunk_lexical_spike.py",
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "design": "Four pure-Python chunkers; lexical timing only, no relevance labels."
+  },
+  "provisional_winners": {
+    "chunking": "clause_exception_bundle",
+    "lexical": "sqlite_fts5",
+    "basis": "Bundle-oriented candidate aligns with locked clause/exception completeness; FTS5 provides embedded persistence and metadata filtering. No claim of superior retrieval quality."
+  },
+  "options_matrix": {
+    "clause_boundary": {
+      "chunk_count": 78,
+      "mean_chars": 2213.51,
+      "max_chars": 55827,
+      "exception_marker_chunks": 16,
+      "chunks_with_clause_id": 75,
+      "chunks_with_section_path": 72,
+      "lexical": {
+        "sqlite_fts5": {
+          "build_seconds": 0.004577,
+          "query_seconds": 0.005248,
+          "query_count": 78
+        },
+        "rank_bm25": {
+          "build_seconds": 0.010653,
+          "query_seconds": 0.008966,
+          "query_count": 78
+        },
+        "quality_comparison": "not measurable without independent relevance labels"
+      }
+    },
+    "clause_exception_bundle": {
+      "chunk_count": 74,
+      "mean_chars": 2333.22,
+      "max_chars": 55827,
+      "exception_marker_chunks": 16,
+      "chunks_with_clause_id": 71,
+      "chunks_with_section_path": 68,
+      "lexical": {
+        "sqlite_fts5": {
+          "build_seconds": 0.003774,
+          "query_seconds": 0.006101,
+          "query_count": 74
+        },
+        "rank_bm25": {
+          "build_seconds": 0.013309,
+          "query_seconds": 0.008739,
+          "query_count": 74
+        },
+        "quality_comparison": "not measurable without independent relevance labels"
+      }
+    },
+    "section_window": {
+      "chunk_count": 175,
+      "mean_chars": 986.69,
+      "max_chars": 1200,
+      "exception_marker_chunks": 57,
+      "chunks_with_clause_id": 0,
+      "chunks_with_section_path": 0,
+      "lexical": {
+        "sqlite_fts5": {
+          "build_seconds": 0.005527,
+          "query_seconds": 0.020265,
+          "query_count": 175
+        },
+        "rank_bm25": {
+          "build_seconds": 0.012521,
+          "query_seconds": 0.041821,
+          "query_count": 175
+        },
+        "quality_comparison": "not measurable without independent relevance labels"
+      }
+    },
+    "table_aware_rule": {
+      "chunk_count": 115,
+      "mean_chars": 1745.2,
+      "max_chars": 55827,
+      "exception_marker_chunks": 24,
+      "chunks_with_clause_id": 71,
+      "chunks_with_section_path": 68,
+      "lexical": {
+        "sqlite_fts5": {
+          "build_seconds": 0.005121,
+          "query_seconds": 0.010695,
+          "query_count": 115
+        },
+        "rank_bm25": {
+          "build_seconds": 0.012366,
+          "query_seconds": 0.019705,
+          "query_count": 115
+        },
+        "quality_comparison": "not measurable without independent relevance labels"
+      }
+    }
+  },
+  "limitations": [
+    "Clause and section recognition is heuristic; all chunks in this spike are for comparison only and are not retrieval evidence.",
+    "No owner-labelled bundle or relevance set exists; quality metrics are not reported.",
+    "Source documents remain quarantined pending audit; full-corpus chunking is gated on that review.",
+    "Metrics are limited to mechanically selected 18-24 page documents."
+  ]
+}

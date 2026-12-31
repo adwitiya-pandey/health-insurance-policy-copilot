@@ -1,0 +1,17 @@
+app:
+  name: Cashless Pre-authorisation Clause Assist
+  corpus_version: corpus-v1.0
+  chunking_version: clause-bundle-v1
+paths:
+  corpus: data/raw
+  manifest: artifacts/corpus/manifest.json
+  chunks: artifacts/corpus/chunks.jsonl
+  lexical_index: artifacts/indexes/local_cpu.sqlite
+runtime:
+  profile: local_cpu
+  offline: true
+  max_memory_gb: 6
+  generation_timeout_seconds: 240
+retrieval:
+  lexical_backend: sqlite_fts5
+  max_results: 10

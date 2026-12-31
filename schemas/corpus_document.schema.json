@@ -1,0 +1,307 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "policy",
+        "regulatory"
+      ],
+      "title": "Source Type",
+      "type": "string"
+    },
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "page_count": {
+      "minimum": 0,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Language"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "acquisition_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Acquisition Date"
+    },
+    "product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Product"
+    },
+    "uin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uin"
+    },
+    "wording_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wording Version"
+    },
+    "revision_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision Date"
+    },
+    "effective_period": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Period"
+    },
+    "plan_variants": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Plan Variants",
+      "type": "array"
+    },
+    "optional_covers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Optional Covers",
+      "type": "array"
+    },
+    "audit_status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "audited",
+        "rejected"
+      ],
+      "title": "Audit Status",
+      "type": "string"
+    },
+    "quarantined": {
+      "default": true,
+      "title": "Quarantined",
+      "type": "boolean"
+    },
+    "quarantine_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Quarantine Reasons",
+      "type": "array"
+    },
+    "document_role": {
+      "anyOf": [
+        {
+          "enum": [
+            "base_retail_health",
+            "standalone_rider_addon",
+            "insurer_addendum",
+            "group_policy",
+            "non_health_out_of_scope"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Role"
+    },
+    "line_of_business": {
+      "default": "unknown",
+      "enum": [
+        "health",
+        "life",
+        "general",
+        "unknown"
+      ],
+      "title": "Line Of Business",
+      "type": "string"
+    },
+    "policy_type_scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Policy Type Scope"
+    },
+    "lob_applicability": {
+      "anyOf": [
+        {
+          "enum": [
+            "health",
+            "common",
+            "life_out_of_scope",
+            "general_property_out_of_scope",
+            "outsourcing_sandbox_out_of_scope"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lob Applicability"
+    },
+    "authority_tier": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Authority Tier"
+    },
+    "mandatory_language": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mandatory Language"
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Superseded By"
+    },
+    "transitional_rule": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transitional Rule"
+    },
+    "text_layer_density": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text Layer Density"
+    },
+    "extraction_defects": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Extraction Defects",
+      "type": "array"
+    },
+    "corpus_version": {
+      "title": "Corpus Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_id",
+    "source_type",
+    "filename",
+    "sha256",
+    "page_count",
+    "corpus_version"
+  ],
+  "title": "CorpusDocument",
+  "type": "object"
+}

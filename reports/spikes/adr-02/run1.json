@@ -1,0 +1,266 @@
+{
+  "adr": "ADR-02",
+  "created_at": "2026-12-31T15:42:44.661107+00:00",
+  "status": "measured_owner_quality_review_required",
+  "provisional_winner": "pdfplumber_thin_border",
+  "decision_reason": "Thin-border table strategy exposed 41 tables versus 0 with pdfplumber default and had no page extraction errors. Table correctness is not owner-validated.",
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "command": "uv run --frozen --python 3.12 python scripts/loader_spike.py"
+  },
+  "dataset_hash": "94c475140c21e7f9a72236e84a2c280f048c4320eee5f408980090b8afc8dede",
+  "torture_set": [
+    {
+      "doc_id": "policy:day2day-pw-476258543812",
+      "sha256": "d11b96bc9f142291c2784cd9dba00bd3105a9c1463137a26827eb0da972407c1",
+      "page_count": 20
+    },
+    {
+      "doc_id": "policy:critical-illness-policy-wordings-361994503788",
+      "sha256": "ce8681156a1deb176ca95e1d6b1c66e82152c54d0adb12e03ff52d739ce75769",
+      "page_count": 23
+    },
+    {
+      "doc_id": "regulatory:irdai-insurance-products-regulations-2024",
+      "sha256": "fa6a9e43832d0fe0c4d2b329532efff46485b261cbc7b70b82e8878a5fa2ffa8",
+      "page_count": 18
+    }
+  ],
+  "config_hash": "df2bb8344499f17220de8f635a7317df73b2071174e61998516e334d30e41ed2",
+  "options_matrix": {
+    "pdfplumber_thin_border": {
+      "candidate": {
+        "library": "pdfplumber",
+        "description": "Default text plus explicit line-based table detection",
+        "settings": {
+          "vertical_strategy": "lines",
+          "horizontal_strategy": "lines"
+        }
+      },
+      "package": {
+        "version": "0.11.9",
+        "license_metadata": null,
+        "license_classifiers": [
+          "OSI Approved :: MIT License"
+        ],
+        "license_source": "installed distribution metadata; primary-source verification remains an owner review item"
+      },
+      "documents": [
+        {
+          "page_count": 20,
+          "nonempty_pages": 20,
+          "extracted_characters": 53624,
+          "table_count": 16,
+          "table_cells": 191,
+          "errors": [],
+          "elapsed_seconds": 5.5284,
+          "doc_id": "policy:day2day-pw-476258543812"
+        },
+        {
+          "page_count": 23,
+          "nonempty_pages": 23,
+          "extracted_characters": 55805,
+          "table_count": 14,
+          "table_cells": 187,
+          "errors": [],
+          "elapsed_seconds": 4.9511,
+          "doc_id": "policy:critical-illness-policy-wordings-361994503788"
+        },
+        {
+          "page_count": 18,
+          "nonempty_pages": 18,
+          "extracted_characters": 63242,
+          "table_count": 11,
+          "table_cells": 109,
+          "errors": [],
+          "elapsed_seconds": 5.4644,
+          "doc_id": "regulatory:irdai-insurance-products-regulations-2024"
+        }
+      ],
+      "gates": {
+        "expected_page_count": 61,
+        "processed_page_count": 61,
+        "complete_page_processing": true,
+        "page_error_count": 0,
+        "zero_page_errors": true,
+        "table_detection": "observed",
+        "content_fidelity": "owner page review required"
+      }
+    },
+    "pdfplumber_default": {
+      "candidate": {
+        "library": "pdfplumber",
+        "description": "Default pdfplumber page text extraction",
+        "settings": {}
+      },
+      "package": {
+        "version": "0.11.9",
+        "license_metadata": null,
+        "license_classifiers": [
+          "OSI Approved :: MIT License"
+        ],
+        "license_source": "installed distribution metadata; primary-source verification remains an owner review item"
+      },
+      "documents": [
+        {
+          "page_count": 20,
+          "nonempty_pages": 20,
+          "extracted_characters": 53624,
+          "table_count": 0,
+          "table_cells": 0,
+          "errors": [],
+          "elapsed_seconds": 4.6988,
+          "doc_id": "policy:day2day-pw-476258543812"
+        },
+        {
+          "page_count": 23,
+          "nonempty_pages": 23,
+          "extracted_characters": 55805,
+          "table_count": 0,
+          "table_cells": 0,
+          "errors": [],
+          "elapsed_seconds": 4.9005,
+          "doc_id": "policy:critical-illness-policy-wordings-361994503788"
+        },
+        {
+          "page_count": 18,
+          "nonempty_pages": 18,
+          "extracted_characters": 63242,
+          "table_count": 0,
+          "table_cells": 0,
+          "errors": [],
+          "elapsed_seconds": 5.2251,
+          "doc_id": "regulatory:irdai-insurance-products-regulations-2024"
+        }
+      ],
+      "gates": {
+        "expected_page_count": 61,
+        "processed_page_count": 61,
+        "complete_page_processing": true,
+        "page_error_count": 0,
+        "zero_page_errors": true,
+        "table_detection": "not provided by this loader configuration",
+        "content_fidelity": "owner page review required"
+      }
+    },
+    "pypdf": {
+      "candidate": {
+        "library": "pypdf",
+        "description": "Page text extraction",
+        "settings": {}
+      },
+      "package": {
+        "version": "6.21.4",
+        "license_metadata": "BSD-3-Clause",
+        "license_classifiers": [],
+        "license_source": "installed distribution metadata; primary-source verification remains an owner review item"
+      },
+      "documents": [
+        {
+          "page_count": 20,
+          "nonempty_pages": 20,
+          "extracted_characters": 54968,
+          "table_count": null,
+          "table_cells": null,
+          "errors": [],
+          "elapsed_seconds": 1.7216,
+          "doc_id": "policy:day2day-pw-476258543812"
+        },
+        {
+          "page_count": 23,
+          "nonempty_pages": 23,
+          "extracted_characters": 57131,
+          "table_count": null,
+          "table_cells": null,
+          "errors": [],
+          "elapsed_seconds": 1.6147,
+          "doc_id": "policy:critical-illness-policy-wordings-361994503788"
+        },
+        {
+          "page_count": 18,
+          "nonempty_pages": 18,
+          "extracted_characters": 64650,
+          "table_count": null,
+          "table_cells": null,
+          "errors": [],
+          "elapsed_seconds": 2.0381,
+          "doc_id": "regulatory:irdai-insurance-products-regulations-2024"
+        }
+      ],
+      "gates": {
+        "expected_page_count": 61,
+        "processed_page_count": 61,
+        "complete_page_processing": true,
+        "page_error_count": 0,
+        "zero_page_errors": true,
+        "table_detection": "not provided by this loader configuration",
+        "content_fidelity": "owner page review required"
+      }
+    },
+    "pypdfium2": {
+      "candidate": {
+        "library": "pypdfium2",
+        "description": "Native PDFium text extraction",
+        "settings": {}
+      },
+      "package": {
+        "version": "4.30.0",
+        "license_metadata": "(Apache-2.0 OR BSD-3-Clause) AND LicenseRef-PdfiumThirdParty",
+        "license_classifiers": [],
+        "license_source": "installed distribution metadata; primary-source verification remains an owner review item"
+      },
+      "documents": [
+        {
+          "page_count": 20,
+          "nonempty_pages": 20,
+          "extracted_characters": 55006,
+          "table_count": null,
+          "table_cells": null,
+          "errors": [],
+          "elapsed_seconds": 0.1733,
+          "doc_id": "policy:day2day-pw-476258543812"
+        },
+        {
+          "page_count": 23,
+          "nonempty_pages": 23,
+          "extracted_characters": 57090,
+          "table_count": null,
+          "table_cells": null,
+          "errors": [],
+          "elapsed_seconds": 0.2222,
+          "doc_id": "policy:critical-illness-policy-wordings-361994503788"
+        },
+        {
+          "page_count": 18,
+          "nonempty_pages": 18,
+          "extracted_characters": 64657,
+          "table_count": null,
+          "table_cells": null,
+          "errors": [],
+          "elapsed_seconds": 0.2932,
+          "doc_id": "regulatory:irdai-insurance-products-regulations-2024"
+        }
+      ],
+      "gates": {
+        "expected_page_count": 61,
+        "processed_page_count": 61,
+        "complete_page_processing": true,
+        "page_error_count": 0,
+        "zero_page_errors": true,
+        "table_detection": "not provided by this loader configuration",
+        "content_fidelity": "owner page review required"
+      }
+    }
+  },
+  "failures": [],
+  "limitations": [
+    "Torture set is selected mechanically from 18-24 page PDFs; page-level layout hazards are not owner-labelled.",
+    "Package licence values come from installed distribution metadata and require primary-source verification.",
+    "The provisional winner is based on table extraction coverage and lack of observed page errors, not audited content fidelity."
+  ]
+}

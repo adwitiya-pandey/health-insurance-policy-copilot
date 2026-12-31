@@ -1,0 +1,3 @@
+runtime:
+  profile: colab_t4
+  device: cuda
