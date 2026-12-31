@@ -19,7 +19,7 @@ Autonomous runs mark gate-passing Must tasks `ready_for_review`. Owner review pr
 | VS1-06 | Run ADR-03 chunking and lexical spike | R17, R24 | ready_for_review | `reports/spikes/adr-03/run1.json` | `clause_exception_bundle` and SQLite FTS5 provisional; heuristic quality and oversized chunks require review |
 | VS1-07 | Build full SQLite FTS5 lexical index for non-quarantined documents | R03, R18 | blocked | `artifacts/indexes/current_local_cpu.json` | Empty FTS5 index only; 0 audited chunks, retrieval preflight fails |
 | VS1-08 | Build capped vector smoke index on 5 to 8 flagship PDFs plus in-scope IRDAI, maximum 10 minutes, or log `SKIPPED_NOT_CACHED` | R03, R18 | ready_for_review | `reports/runs/vector_smoke_run1.json` | `SKIPPED_NOT_CACHED`; no BAAI/bge-small-en-v1.5 found locally |
-| VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | in_progress | Run 1 handoff | Checkpoint commit and final handoff pending |
+| VS1-09 | Write `reports/runs/run1_handoff.md` and update this tracker | R22, R25 | ready_for_review | `reports/runs/run1_handoff.md` |  |
 
 Run 1 exit gate: inventory covers 98 of 98 documents and records hashes/status; quarantine review report exists but owner classification is pending; extraction reports 0 admitted documents; ADR spikes are provisional; full-corpus FTS5 is blocked by zero audited chunks; vector smoke is explicitly `SKIPPED_NOT_CACHED`; bootstrap passed, retrieval preflight fails with the audit blocker; tests green; checkpoint commit and handoff remain required. Requirements v1.1 remains unchanged: the Run 1 override is 92 HDFC ERGO + 6 IRDAI (98 total), 15 above the frozen 83-document estimate.
 
