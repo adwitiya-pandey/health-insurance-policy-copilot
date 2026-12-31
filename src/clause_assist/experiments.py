@@ -18,19 +18,19 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 class Component(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
-    status: Literal["implemented", "optional_dependency_missing", "planned_only"]
+    status: Literal["implemented", "optional_dependency_missing"]
     implemented: bool = False
 
 
 REGISTRY: dict[str, dict[str, Component]] = {
     "parser": {
-        "pdfplumber_thin_border": Component(name="pdfplumber_thin_border", status="planned_only"),
+        "pdfplumber_thin_border": Component(name="pdfplumber_thin_border", status="implemented"),
         "pdfplumber_default": Component(name="pdfplumber_default", status="implemented"),
         "pypdf": Component(name="pypdf", status="implemented"),
         "pypdfium2": Component(name="pypdfium2", status="implemented"),
-        "pymupdf": Component(name="pymupdf", status="optional_dependency_missing"),
+        "pymupdf": Component(name="pymupdf", status="implemented"),
         "infinity": Component(name="infinity", status="optional_dependency_missing"),
-        "docling": Component(name="docling", status="planned_only"),
+        "docling": Component(name="docling", status="optional_dependency_missing"),
     },
     "chunker": {
         "clause_exception_bundle": Component(name="clause_exception_bundle", status="implemented"),
@@ -50,7 +50,7 @@ REGISTRY: dict[str, dict[str, Component]] = {
     },
     "lexical_index": {
         "qdrant_bm25": Component(name="qdrant_bm25", status="implemented"),
-        "sqlite_fts5_bm25": Component(name="sqlite_fts5_bm25", status="planned_only"),
+        "sqlite_fts5_bm25": Component(name="sqlite_fts5_bm25", status="implemented"),
         "rank_bm25_okapi": Component(name="rank_bm25_okapi", status="implemented"),
         "rank_bm25_l": Component(name="rank_bm25_l", status="implemented"),
         "rank_bm25_plus": Component(name="rank_bm25_plus", status="implemented"),
@@ -60,13 +60,13 @@ REGISTRY: dict[str, dict[str, Component]] = {
         "qdrant_hnsw": Component(name="qdrant_hnsw", status="implemented"),
         "qdrant_exact": Component(name="qdrant_exact", status="implemented"),
         "numpy_exact": Component(name="numpy_exact", status="implemented"),
-        "faiss_flat": Component(name="faiss_flat", status="planned_only"),
-        "faiss_hnsw": Component(name="faiss_hnsw", status="planned_only"),
-        "faiss_ivf": Component(name="faiss_ivf", status="planned_only"),
-        "pgvector_hnsw": Component(name="pgvector_hnsw", status="planned_only"),
-        "pgvector_ivfflat": Component(name="pgvector_ivfflat", status="planned_only"),
-        "chroma": Component(name="chroma", status="planned_only"),
-        "lancedb": Component(name="lancedb", status="planned_only"),
+        "faiss_flat": Component(name="faiss_flat", status="implemented"),
+        "faiss_hnsw": Component(name="faiss_hnsw", status="implemented"),
+        "faiss_ivf": Component(name="faiss_ivf", status="implemented"),
+        "pgvector_hnsw": Component(name="pgvector_hnsw", status="implemented"),
+        "pgvector_ivfflat": Component(name="pgvector_ivfflat", status="implemented"),
+        "chroma": Component(name="chroma", status="implemented"),
+        "lancedb": Component(name="lancedb", status="implemented"),
     },
     "retrieval": {
         "dense_only": Component(name="dense_only", status="implemented"),
@@ -76,9 +76,9 @@ REGISTRY: dict[str, dict[str, Component]] = {
     },
     "reranker": {
         "none": Component(name="none", status="implemented"),
-        "BAAI/bge-reranker-v2-m3": Component(name="BAAI/bge-reranker-v2-m3", status="planned_only"),
-        "Qwen3-Reranker-0.6B": Component(name="Qwen3-Reranker-0.6B", status="planned_only"),
-        "gte-reranker-modernbert-base": Component(name="gte-reranker-modernbert-base", status="planned_only"),
+        "BAAI/bge-reranker-v2-m3": Component(name="BAAI/bge-reranker-v2-m3", status="optional_dependency_missing"),
+        "Qwen3-Reranker-0.6B": Component(name="Qwen3-Reranker-0.6B", status="optional_dependency_missing"),
+        "gte-reranker-modernbert-base": Component(name="gte-reranker-modernbert-base", status="optional_dependency_missing"),
     },
     "augmenter": {
         "policy_first": Component(name="policy_first", status="implemented"),
@@ -87,8 +87,8 @@ REGISTRY: dict[str, dict[str, Component]] = {
     },
     "generator": {
         "exact_sompoa_gguf": Component(name="exact_sompoa_gguf", status="optional_dependency_missing"),
-        "stock_qwen35_gguf": Component(name="stock_qwen35_gguf", status="planned_only"),
-        "smaller_qwen_gguf": Component(name="smaller_qwen_gguf", status="planned_only"),
+        "stock_qwen35_gguf": Component(name="stock_qwen35_gguf", status="optional_dependency_missing"),
+        "smaller_qwen_gguf": Component(name="smaller_qwen_gguf", status="optional_dependency_missing"),
         "evidence_only": Component(name="evidence_only", status="implemented"),
         "mock": Component(name="mock", status="implemented"),
     },
@@ -139,8 +139,6 @@ def load_experiment(path: str | Path) -> ExperimentConfig:
             allowed = REGISTRY[stage]
         if value not in allowed:
             raise ValueError(f"Invalid {stage} switch: {value}")
-        if allowed[value].status == "planned_only":
-            raise ValueError(f"{stage} switch '{value}' is planned only")
     return config
 
 
@@ -200,7 +198,6 @@ def run_manifest(config: ExperimentConfig, run_kind: str, output_dir: str | Path
         "memory_reading": {"rss_bytes": psutil.Process().memory_info().rss},
         "output_paths": [str(destination)],
         "implemented_components": [],
-        "planned_only_components": [],
     }
     path = destination / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
