@@ -11,7 +11,9 @@ function SelectControl({ field, value, onChange }) {
     <select value={value || "Select"} onChange={(event) => onChange(event.target.value)}>
       <option value="Select">Select</option>
       {options.map((option) => (
-        <option key={option} value={option}>{option.replaceAll("_", " ")}</option>
+        <option key={String(option)} value={String(option)}>
+          {typeof option === "boolean" ? (option ? "Yes" : "No") : String(option).replaceAll("_", " ")}
+        </option>
       ))}
       {field.unknown_allowed && <option value="Unknown">Unknown</option>}
       {field.include_none && <option value="None">None</option>}
