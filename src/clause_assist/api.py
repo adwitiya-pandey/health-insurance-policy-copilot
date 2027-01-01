@@ -301,6 +301,19 @@ def ask(request: AskRequest):
                 "code": "INVALID_GENERATOR_CITATION",
                 "message": "Generator returned a citation alias that is not in the retrieved evidence.",
             })
+    audit_note_lines = [
+        "HEALTH INSURANCE AGENT COPILOT AUDIT NOTE",
+        "",
+        "Evidence excerpts:",
+    ]
+    for item in packed_evidence:
+        source_label = "IRDAI" if item["source_type"] == "irdai" else "Policy"
+        audit_note_lines.extend([
+            f'[{item["alias"]}] {source_label} · {item.get("clause_id") or "Section not specified"} (PDF p. {item.get("page") if item.get("page") is not None else "N/A"})',
+            f'"{item["excerpt"]}"',
+            "",
+        ])
+    audit_note_lines.append("Clause assistance only. Final claim decision remains with the TPA and insurer.")
     return {
         "state": generated.get("state", "evidence_only" if generator_type == "evidence_only" else "normal"),
         "answer": generated["answer"],
@@ -309,7 +322,7 @@ def ask(request: AskRequest):
         "irdai_position": "Regulatory evidence is retrieved in a separate pool; human review is required.",
         "citations": generated.get("citations", []),
         "evidence": packed_evidence,
-        "audit_note": "Synthetic audited fixture. Human TPA agent and insurer retain the claim decision.",
+        "audit_note": "\n".join(audit_note_lines),
         "generator_mode": generator_type,
     }
 

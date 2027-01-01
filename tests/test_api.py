@@ -51,6 +51,25 @@ def test_quarantine_rejected_and_synthetic_ask_allowed():
         assert allowed.json()["state"] == "evidence_only"
 
 
+def test_audit_note_contains_the_same_retrieved_evidence_excerpts():
+    with TestClient(app) as client:
+        session = client.post("/api/session").json()["session_id"]
+        response = client.post("/api/ask", json={
+            "session_id": session,
+            "doc_id": "policy:synthetic-audited-001",
+            "question": "What are the conditions?",
+            "mode": "clause_lookup",
+        })
+
+        assert response.status_code == 200
+        data = response.json()
+        note = data["audit_note"]
+        assert all(item["excerpt"] in note for item in data["evidence"])
+        assert all(f'[{item["alias"]}]' in note for item in data["evidence"])
+        assert "Synthetic audited fixture." not in note
+        assert "Final claim decision remains with the TPA and insurer." in note
+
+
 def test_claim_triage_requires_schema_fields_and_rejects_identifiers():
     with TestClient(app) as client:
         session = client.post("/api/session").json()["session_id"]

@@ -22,6 +22,7 @@ Invoke-RestMethod http://127.0.0.1:8000/api/documents
 
 Do not enter patient identifiers or patient data into the console. The server retains only ephemeral in-memory session state.
 The left panel has a prominent **Claim triage / Clause lookup** mode switch. Claim triage expands schema-defined fields; clause lookup requires only policy identity and a question.
+Questions and responses remain visible in the current ephemeral chat, with independently scrollable conversation and case-context panes and the composer kept in view. **Copy Audit Note** copies the displayed evidence excerpts with their citation and page details, rather than a generic fixture message. The IRDAI evidence badge uses the same style as **Evidence Only**.
 
 The default experiment is deliberately `evidence_only`; it does not invoke an LLM. To enable the local llama.cpp model, set the verified local paths before starting FastAPI:
 
